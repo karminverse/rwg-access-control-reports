@@ -110,6 +110,36 @@
       return dec; // decoded path; the browser re-encodes on fetch/navigation
     }
 
+    // In-report links (the Contents list at the top of a weekly checkup, e.g. #rexyz-reusd).
+    // marked does not write ids on headings, so give each heading the id GitHub gives it: lower
+    // case, every character other than a letter, digit, space, hyphen or underscore dropped,
+    // each space to a hyphen; a repeated heading gets -1, -2. The report is rendered after the
+    // page loads, so the browser's own jump to the opening hash found nothing: go there now.
+    // External links (Etherscan) open in a new tab, so the report stays open.
+    function linkHeadings() {
+      const seen = {};
+      docEl.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((h) => {
+        const base = h.textContent.trim().toLowerCase().replace(/[^a-z0-9 _-]/g, "").replace(/ /g, "-");
+        if (!base) return;
+        const n = seen[base] || 0;
+        seen[base] = n + 1;
+        const id = n ? base + "-" + n : base;
+        if (!document.getElementById(id)) h.id = id;
+      });
+      docEl.querySelectorAll('a[href^="http"]').forEach((a) => {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      });
+      goToHash();
+    }
+    function goToHash() {
+      let id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (_) { return; }
+      const el = id ? document.getElementById(id) : null;
+      if (el && docEl.contains(el)) el.scrollIntoView();
+    }
+    window.addEventListener("hashchange", goToHash);
+
     (async function () {
       const params = new URLSearchParams(location.search);
       const file = safeFile(params.get("file"));
@@ -136,6 +166,7 @@
           docEl.innerHTML = (typeof DOMPurify !== "undefined")
             ? DOMPurify.sanitize(rawHtml, { ADD_TAGS: ["details", "summary"], ADD_ATTR: ["open"] })
             : rawHtml;
+          linkHeadings();
         } else {
           const pre = document.createElement("pre");
           pre.textContent = text;
