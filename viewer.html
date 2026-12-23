@@ -86,8 +86,8 @@
     </footer>
   </div>
 
-  <script src="marked.min.js"></script>
-  <script src="purify.min.js"></script>
+  <script src="/marked.min.js"></script>
+  <script src="/purify.min.js"></script>
   <script>
     const docEl = document.getElementById("doc");
     const crumbEl = document.getElementById("crumb-file");
@@ -140,9 +140,17 @@
     }
     window.addEventListener("hashchange", goToHash);
 
+    // Clean addresses (2026-12-21): /weekly/2026-12-21 and /collateral/DOLA are served by this page (vercel.json
+    // rewrites) and name the report by the path alone: no "?" and no encoded characters in a link. The older form
+    // /viewer.html?file=/reports/weekly/2026-12-21.md still works, so links already shared keep working.
+    function fileFromPath(pathname) {
+      const m = /^\/(weekly|collateral)\/([A-Za-z0-9._-]+?)(?:\.md)?\/?$/.exec(pathname || "");
+      return m ? "/reports/" + m[1] + "/" + m[2] + ".md" : null;
+    }
+
     (async function () {
       const params = new URLSearchParams(location.search);
-      const file = safeFile(params.get("file"));
+      const file = safeFile(params.get("file") || fileFromPath(location.pathname));
       if (!file) {
         docEl.innerHTML = '<div class="state err">No valid report specified. Return to the <a href="/">directory</a>.</div>';
         crumbEl.textContent = "—";
