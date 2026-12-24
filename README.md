@@ -113,8 +113,9 @@ No Vercel dashboard steps, ever, and nothing to regenerate. Drop the files in an
   from the header line, the key points from the report's bold **Net:** paragraph, and the changed assets with
   their verdicts (WATCH / NOTE / LENDER-NEUTRAL) from its Risk Highlights list. Nothing is hand-written.
   Every week shows one name, "Weekly Access Control Checkup", with its date.
-- **Cover image.** To show a week's cover on the Latest card, drop it as `reports/weekly/<date>.png`. With no
-  such file the card simply has no image (and no gap).
+- **Cover image.** Not used (the analyst, 2026-12-24: the cover repeated the card's own lines). The code still shows
+  `reports/weekly/<date>.png` on the Latest card if one is dropped in; with no such file the card has no image and no
+  gap.
 - **Key developments.** Drop the week's Discord message as `reports/weekly/<date>.message.md`: the Latest card then
   lists its "Key developments" lines (the same lines as the cover). With no such file the card lists the report's
   Net paragraph instead.
