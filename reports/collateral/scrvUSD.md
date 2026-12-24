@@ -13,7 +13,7 @@
 | ERC-4626 Vault | ✅ Underlying: `0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E` |
 | Control Surface | ✅ Fully on-chain |
 | Scan Integrity | ✅ No issues detected |
-| Report Date | 2026-06-29 21:55 UTC |
+| Report Date | 2026-12-21 18:22 UTC |
 
 ### Surface Summary
 
@@ -27,7 +27,7 @@
 
 ## Changes Since Last Scan
 
-> Comparing **2026-06-22T15:49:38Z** (block 25374132) → **2026-06-29T21:55:12Z** (block 25426138).
+> Comparing **2026-12-14T19:33:44Z** (block 26630616) → **2026-12-21T18:21:20Z** (block 26680490).
 
 > ✅ No changes to roles, parameters, contracts, or findings.
 
@@ -47,6 +47,18 @@
 - Operational roles are SPLIT and minimal (only 2 holders): RewardsHandler holds REPORTING+PROFIT_UNLOCK (the yield engine); a 2-of-5 Safe holds DEPOSIT_LIMIT+EMERGENCY (can pause deposits / shutdown WITHOUT a DAO vote). All 10 other Yearn V3 roles are UNASSIGNED — the strategy/accountant/withdraw-gate/debt powers are ungranted today.
 - scrvUSD PPS (pricePerShare / convertToAssets) is a SOFT, manipulable exchange rate — NOT a hardened oracle. The reward weight is set by a TWA whose snapshots are permissionless; ChainSecurity documents (and Curve ACCEPTS) that flashloan-sandwiched deposits/withdrawals can skew the TWA over many snapshots to game the yield RATE. This is a yield-rate manipulation, not a principal-theft vector — but any FiRM integration must NOT treat scrvUSD share-price growth as a trusted oracle input.
 - FiRM-lens observation context (2026-06-02): scrvUSD is the yield-bearing sibling of crvUSD, which was OFFBOARDED from Inverse FiRM on 2026-02-18 (GovernorMills #350) amid crvUSD peg instability + the Yield Basis 1B crvUSD credit line. scrvUSD is fully backed by and redeemable into crvUSD, so any crvUSD depeg / bad-debt event flows STRAIGHT THROUGH to scrvUSD principal — its dominant risk is INHERITED crvUSD backing risk, not vault-specific. The RWG is in an OBSERVATION PHASE for both assets; this recon/scan is an architecture-observation checkpoint, NOT a re-onboarding. See decisions[] + profiles/crvUSD.yaml.
+
+**Referenced material**
+
+- **[GOVERNANCE]** [Curve DAO Ownership Agent (Aragon Agent)](https://etherscan.io/address/0x40907540d8a6c65c637785e8f8b742ae6b0b9968)
+- **[AUDIT]** [ChainSecurity scrvUSD audit 2024-12-03](https://raw.githubusercontent.com/curvefi/scrvusd/main/audits/ChainSecurity_Curve_scrvUSD_audit.pdf)
+- **[AUDIT]** [ChainSecurity Yearn V3 Vaults base audit 2023-05-04](https://reports.chainsecurity.com/Yearn/ChainSecurity_Yearn_V3Vaults_Audit.pdf)
+- **[AUDIT]** [yAcademy/yAudit Yearn V3 review 2023-07 (v3.0.1-beta)](https://github.com/yearn/yearn-security/blob/master/audits/20240601_YAcademy_Yearn_V3/06-2023-Yearn-Vault-V3_yAcademy_Reports.pdf)
+- **[AUDIT]** [ChainSecurity Curve FeeSplitter audit 2024-09-25](https://reports.chainsecurity.com/Curve/ChainSecurity_Curve_FeeSplitter_Audit.pdf)
+- **[DOCS]** [Curve Resources scrvUSD](https://resources.curve.finance/crvusd/scrvusd/)
+- **[DOCS]** [Curve tech docs](https://docs.curve.finance/scrvusd/RewardsHandler/)
+- **[DOCS]** [Curve's own stated scrvUSD risks](https://resources.curve.finance/risks-security/risks/scrvusd/)
+- **[GOVERNANCE]** [Inverse GovernorMills #350 (2026-02-18)](https://www.inverse.finance/governance/proposals/mills/350)
 
 </details>
 
@@ -89,39 +101,39 @@
 
 <a id="sec-critical-params"></a>
 <details>
-<summary><strong>🎚️ Critical Parameter Levers</strong></summary>
+<summary><strong>🎚️ Critical Parameter Levers</strong> — the one-tx risk levers to watch</summary>
 
 > *6 on-chain parameter levers that are curated as high-impact for lender-side risk (direct dilution / safety-mechanism closure / authority transfer / oracle repointing). Each entry shows current value, the threshold that triggers the impact, and the role-holder controlling the lever.*
 
-- **`transfer_role_manager(address role_manager)`** 🔴 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
+- **1. `transfer_role_manager(address role_manager)`** 🔴 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
     - *Role gate:* role_manager() = Curve DAO Ownership Agent 0x40907540d8a6C65c637785e8f8B742ae6b0b9968 (Aragon Agent)
     - *Live current value (as of block 21,150,731):* `0x40907540d8a6C65c637785e8f8B742ae6b0b9968`
     - *Recorded changes:* 1 historical event(s); last setter `0x40907540d8a6C65c637785e8f8B742ae6b0b9968`
     - *Profile-declared value (verified at block 25,238,745):* `role_manager = Curve DAO Ownership Agent; future_role_manager = 0x0 (no pending transfer)`
     - *Threshold:* Any rotation hands the meta-authority (grant/revoke every role) to a new address.
     - *Impact:* AUTHORITY / META (lender-critical capability). The root of the vault's control tree. A captured role_manager can grant itself the strategy/debt roles and route idle crvUSD out, or grant a withdraw-limit module to freeze exits. Likelihood gated by Curve DAO Ownership vote (~7-day window) — the SAME governance as crvUSD. No separate timelock contract.
-- **`add_strategy(address new_strategy, bool add_to_queue) + update_debt(address strategy, uint256 target_debt, uint256 max_loss)`** 🟠 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
+- **2. `add_strategy(address new_strategy, bool add_to_queue) + update_debt(address strategy, uint256 target_debt, uint256 max_loss)`** 🟠 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
     - *Role gate:* ADD_STRATEGY_MANAGER + DEBT_MANAGER (both currently UNASSIGNED — no holder)
     - *Profile-declared value (verified at block 25,238,745):* `No strategies registered (get_default_queue=[], totalDebt=0). Manager roles unassigned. The custody-flow path is ungranted + unused.`
     - *Threshold:* Registering a strategy + allocating debt is the ONLY path by which depositor crvUSD leaves the idle vault.
     - *Impact:* CUSTODY / principal (lender-HIGH if activated). A malicious or lossy strategy could impair principal; force_revoke_strategy can realize a strategy loss onto the vault (PPS hit). Currently inert — requires a Curve DAO role grant (~7-day vote) to even begin. OBSERVATION-PHASE WATCH-ITEM: flag any StrategyChanged(ADDED) or RoleSet granting these roles.
-- **`set_withdraw_limit_module(address withdraw_limit_module)`** 🟠 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
+- **3. `set_withdraw_limit_module(address withdraw_limit_module)`** 🟠 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
     - *Role gate:* WITHDRAW_LIMIT_MANAGER (currently UNASSIGNED)
     - *Profile-declared value (verified at block 25,238,745):* `withdraw_limit_module = 0x0 (none). Role unassigned. Redemptions are unconditionally serviceable from idle crvUSD.`
     - *Threshold:* Installing a module whose available_withdraw_limit() returns 0 would block redemptions.
     - *Impact:* REDEMPTION FREEZE (lender-HIGH if activated). The only on-chain path to halt scrvUSD→crvUSD exit — directly relevant to FiRM liquidation. No freeze surface today (no module, role unassigned). Activation requires a DAO role grant. OBSERVATION-PHASE WATCH-ITEM.
-- **`shutdown_vault()`** 🟡 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
+- **4. `shutdown_vault()`** 🟡 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
     - *Role gate:* EMERGENCY_MANAGER = 2/5 Gnosis Safe 0xe286b81d16FC7e87eD9dc2a80dd93b1816F4Dcf2
     - *Profile-declared value (verified at block 25,238,745):* `isShutdown = False`
     - *Threshold:* Single call irreversibly freezes new deposits (deposit_limit→0). Withdrawals remain open.
     - *Impact:* PAUSE (deposit-side only; lender-MEDIUM). Exercisable by a 2/5 multisig WITHOUT a DAO vote or delay. Principal EXIT is preserved (V3 does not pause withdrawals), so low FiRM-liquidation concern; surfaced because emergency authority sits in a multisig of EOA signers outside the DAO gate.
-- **`setProfitMaxUnlockTime(uint256 new_profit_max_unlock_time)`** 🟡 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
+- **5. `setProfitMaxUnlockTime(uint256 new_profit_max_unlock_time)`** 🟡 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
     - *Role gate:* PROFIT_UNLOCK_MANAGER = RewardsHandler 0xe8D1e2531761406AF1615a6764b0d5fF52736F56
     - *Live current value:* `604800`
     - *Profile-declared value (verified at block 25,238,745):* `profitMaxUnlockTime = 604800 (7 days)`
     - *Threshold:* 0 instantly unlocks all locked profit (PPS jump); too-small values enable yield-gaming (exit/enter around reports).
     - *Impact:* PPS / yield-fairness (lender-MEDIUM). Not a principal lever. Reinforces that scrvUSD pricePerShare is a SOFT, manipulable rate — do NOT use as a trusted oracle. Held by the RewardsHandler contract (RATE/admin roles Curve-DAO-held).
-- **`set_accountant(address new_accountant)`** 🟡 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
+- **6. `set_accountant(address new_accountant)`** 🟡 on [**scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367)
     - *Role gate:* ACCOUNTANT_MANAGER (currently UNASSIGNED)
     - *Profile-declared value (verified at block 25,238,745):* `accountant = 0x0 (no accountant; no fees charged at the vault level)`
     - *Threshold:* Setting a hostile accountant enables fee minting (share dilution) + refund pulls; process_report reentrancy is intentionally enabled on accountant-trust.
@@ -141,28 +153,56 @@
 5. [EOA Exposure Summary](#eoa-exposure-summary)
 6. [✅ Scan Integrity](#scan-integrity)
 
-## Analyst Focus Areas
+## Analyst Focus Areas &nbsp;&nbsp;☑ Profile reviewed
 
 > **Observational findings — not risk determinations.** Each item below is a focus point for the Risk Analyst to interpret against collateralization context and the protocol's stated intent. Attention levels (CRITICAL / HIGH / LOW) reflect the scanner's heuristic weight — not a realized risk to FiRM. These observations support future risk assessments; they do not constitute one.
 
-> **1 critical-attention** and **5 high-attention** observation(s) across 4 contract(s).
+> **1 critical-attention** and **9 high-attention** observation(s) across 4 contract(s).
+
+<details>
+<summary><strong>View findings (collapsed — profile reviewed)</strong></summary>
 
 
 ### 🔴 CRITICAL (1)
 
 - 🎚️ [**Observed: 6 critical parameter levers (CRITICAL: 1, HIGH: 2, MEDIUM: 3)**](#sec-critical-params) — Asset has 6 on-chain parameter levers curated as high-impact for lender-side risk. See the 🎚️ Critical Parameter Levers section for the role gate, current value, threshold, and impact of each. These are singular setters / function calls that flip risk surface in one tx — direct dilution, safety-mechanism closure, authority transfer, or oracle repointing. Verify role-gate identities and threshold distance-to-trigger against current operating posture.
 
-### 🟠 HIGH (5)
+### 🟠 HIGH (9)
 
-- 💰 **Observed: 2 role(s) with supply-altering capability** — Supply-altering surface detected: `PROFIT_UNLOCK_MANAGER` on Yearn V3 Vault, `REPORTING_MANAGER` on Yearn V3 Vault. Assess each holder's custody and governance.
-- ⏸️ **Observed: 1 role(s) with pause capability** — Pause surface detected: `EMERGENCY_MANAGER` on Yearn V3 Vault. Assess pause authority governance.
+
+<details>
+<summary>💰 **Observed: 2 role(s) with supply-altering capability** — Supply-altering surface — assess each holder's custody and governance. Expand for all roles (each links to its contract card).</summary>
+
+- 💰 [**`PROFIT_UNLOCK_MANAGER` on Yearn V3 Vault**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367) — 0x0655...4367 — held by 0xE8d1...6F56 — open the role card for holder identities & admin chain.
+- 💰 [**`REPORTING_MANAGER` on Yearn V3 Vault**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367) — 0x0655...4367 — held by 0xE8d1...6F56 — open the role card for holder identities & admin chain.
+
+</details>
+
+
+<details>
+<summary>⏸️ **Observed: 1 role(s) with pause capability** — Pause surface — assess pause-authority governance. Expand for all roles (each links to its contract card).</summary>
+
+- ⏸️ [**`EMERGENCY_MANAGER` on Yearn V3 Vault**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367) — 0x0655...4367 — held by 0xe286...Dcf2 — open the role card for holder identities & admin chain.
+
+</details>
+
 - 🔗 [**Observed: supply authority chain on Rewards Handler**](#c-0xe8d1e2531761406af1615a6764b0d5ff52736f56) — Chain: Yearn V3 Vault → `REPORTING_MANAGER` → Rewards Handler. Controlled by: `DEFAULT_ADMIN_ROLE`, `LENS_MANAGER`, `RATE_MANAGER`. Assess custody — compromise of this chain could affect root token supply.
+
+<details>
+<summary>🔓 **2 No-Timelock-in-admin-chain supply finding(s) across 1 contract(s)** — Supply-capable roles with no Timelock in the direct admin chain — a supply-altering call can land in one block once the holder's governance threshold is met. Expand to review each role + holder and verify whether it is a real supply path or a transitive getter-pointer edge. FiRM-lens: no analyst-observable buffer between decision and action.</summary>
+
 - ⚠️ [**No Timelock in admin chain: `REPORTING_MANAGER` on Yearn V3 Vault**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367) — `REPORTING_MANAGER` has SUPPLY capability and is held by: `0xE8d1...6F56` (Contract). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
 - ⚠️ [**No Timelock in admin chain: `PROFIT_UNLOCK_MANAGER` on Yearn V3 Vault**](#c-0x0655977feb2f289a4ab78af67bab0d17aab84367) — `PROFIT_UNLOCK_MANAGER` has SUPPLY capability and is held by: `0xE8d1...6F56` (Contract). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
+
+</details>
+
 
 ### 🟢 LOW (1)
 
 - 🟢 [**Observed: Aragon-gated upgrade path on Agent**](#c-0x40907540d8a6c65c637785e8f8b742ae6b0b9968) — Upgrades go through the aragonOS Kernel ACL (`APP_MANAGER_ROLE`) held by Curve: Ownership Agent (`0x40907540d8a6C65c637785e8f8B742ae6b0b9968`) — enacted only via a DAO governance vote. The vote period is the on-chain observation window; there is no separate TimelockController contract.
+
+</details>
+
 
 > **Standard review checklist:** Verify role-holder identities, timelock delays, multisig quorum and signers, upgrade-path custody, and parameter bounds against current protocol spec — regardless of findings above.
 
@@ -376,7 +416,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > > ✅ **Proxy — immutable** (Proxy (ERC-1967), impl exposes no upgrade function) — impl: `0x3A93C17FC82CC33420d1809dDA9Fb715cc89dd37`
 
-> 🔒 **Immutable References:** `getEVMScriptRegistry()` → AppProxyPinned, `kernel()` → KernelProxy
+> 🔒 **Immutable References:** `kernel()` → KernelProxy, `getEVMScriptRegistry()` → AppProxyPinned
 
 ### > 🟢 `upgradeability (Proxy (ERC-1967))`
 
@@ -411,7 +451,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > > 💰 **Inherited supply authority** — holds `REPORTING_MANAGER` on **Yearn V3 Vault**. Access controls on this contract gate root token supply.
 
-> 🔒 **Immutable References:** `stablecoinLens()` → StablecoinLens, `vault()` → scrvUSD (Yearn V3 Vault), `stablecoin_lens()` → StablecoinLens
+> 🔒 **Immutable References:** `stablecoin_lens()` → StablecoinLens, `vault()` → scrvUSD (Yearn V3 Vault), `stablecoinLens()` → StablecoinLens
 
 ### > 🟢 `DEFAULT_ADMIN_ROLE`
 
@@ -498,8 +538,8 @@ Controls **2 role(s)** across **1 contract(s)**
 
 | Source | Status |
 |---|---|
-| OFAC SDN | ✅ OFAC SDN screened (97 ETH addresses, cache: 2026-06-29) |
-| Chainalysis | ✅ Chainalysis screened |
+| OFAC SDN | ✅ OFAC SDN screened (127 ETH addresses, cache: 2026-12-21) |
+| Chainalysis | — Chainalysis not configured (no API key) |
 | **Result** | 12 addresses screened · ✅ 0 flagged |
 
 ---

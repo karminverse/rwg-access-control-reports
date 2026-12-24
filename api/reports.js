@@ -315,9 +315,27 @@ module.exports = async (req, res) => {
       byBase.set(base, filename);
     }
 
+    // reports/collateral/assessed/ keeps the earlier report, unchanged, under the same
+    // basename, when a newer weekly scan has replaced it. Those files never become cards (listFiles
+    // reads files only, so the subfolder is not listed above); they hang off their asset's card.
+    const assessedDir = path.join(collateralDir, "assessed");
+    const assessedHtmlByLower = new Map((await listFiles(assessedDir, /\.html?$/i)).map((n) => [n.toLowerCase(), n]));
+    const assessedMdByLower = new Map((await listFiles(assessedDir, /\.md$/i)).map((n) => [n.toLowerCase(), n]));
+
     const collateral = await Promise.all([...byBase.entries()].map(async ([base, filename]) => {
       const realMd = collMdByLower.get(`${base}.md`.toLowerCase());
       const report = realMd ? await parseReportHead(path.join(collateralDir, realMd)) : null;
+      const oldMd = assessedMdByLower.get(`${base}.md`.toLowerCase());
+      let assessed = null;
+      if (oldMd) {
+        const oldHtml = assessedHtmlByLower.get(`${base}.html`.toLowerCase()) || assessedHtmlByLower.get(`${base}.htm`.toLowerCase());
+        const oldReport = await parseReportHead(path.join(assessedDir, oldMd));
+        assessed = {
+          href: oldHtml ? `/reports/collateral/assessed/${encodeURIComponent(oldHtml)}` : null,
+          md: `/reports/collateral/assessed/${encodeURIComponent(oldMd)}`,
+          reportDate: (oldReport && oldReport.reportDate) || ""
+        };
+      }
       const meta = manifest.collateral[base]
         || (realMd ? await metaFromReport(path.join(collateralDir, realMd), report) : null);
       // The asset's logo, only if reports/logos/<basename>.png exists (same rule as the weekly covers).
@@ -330,7 +348,8 @@ module.exports = async (req, res) => {
         md: realMd ? `/reports/collateral/${encodeURIComponent(realMd)}` : null,
         logo,
         report,
-        meta
+        meta,
+        ...(assessed ? { assessed } : {})
       };
     }));
 

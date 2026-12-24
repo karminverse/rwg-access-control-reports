@@ -95,6 +95,11 @@ No Vercel dashboard steps, ever, and nothing to regenerate. Drop the files in an
    - *(optional)* that week's cover → `reports/weekly/<YYYY-MM-DD>.png` (same date as the checkup)
 2. `git add . && git commit -m "add <asset or week>" && git push`
 
+**Weekly refresh.** The reports in `reports/collateral/` for the assets in the weekly checkup are replaced with
+each checkup by the newest scan. The earlier report (the version shown before the refresh) stays
+unchanged, same name, in `reports/collateral/assessed/`; its card links it ("Earlier report: <date>") and it never
+becomes a card itself.
+
 **The card fills itself.** The function reads every report on each request:
 
 - **Access control report.** The stats (contracts, privileged functions, EOA holders, critical roles,
@@ -163,6 +168,7 @@ the same in the name table (exact match, so Resupply reUSD and re.xyz reUSD neve
     ├── manifest.json       # Optional per-report PROSE overlay (name, subtitle, protocol, summary, status, order)
     ├── assessments_fallback.json  # Saved GitHub file list (used when GitHub cannot be reached) + upload dates
     ├── collateral/         # Access control reports  →  drop <Asset>.html + <Asset>.md
+    │   └── assessed/       # The earlier report, kept unchanged (same <Asset> names)
     └── weekly/             # Weekly checkups          →  drop YYYY-MM-DD.md (and optionally YYYY-MM-DD.png)
 ```
 

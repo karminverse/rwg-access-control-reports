@@ -13,7 +13,7 @@
 | ERC-4626 Vault | — |
 | Control Surface | — |
 | Scan Integrity | ✅ No issues detected |
-| Report Date | 2026-12-01 20:18 UTC |
+| Report Date | 2026-12-21 18:35 UTC |
 
 ### Surface Summary
 
@@ -27,9 +27,13 @@
 
 ## Changes Since Last Scan
 
-> Comparing **2026-12-01T19:30:02Z** (block 26537287) → **2026-12-01T20:15:53Z** (block 26537525).
+> Comparing **2026-12-14T19:45:45Z** (block 26630614) → **2026-12-21T18:33:23Z** (block 26680488).
 
-> ✅ No changes to roles, parameters, contracts, or findings.
+### Roles
+- 🔄 `benefactor()` on **EthenaMinting** (`0xe34902…62d3`)
+    - member ➕ `0x598277…f04f`
+    - member ➕ `0x5ed846…7c60`
+    - member ➕ `0x6b0cfb…182d`
 
 
 ## 📋 Protocol Context
@@ -93,14 +97,14 @@
 
 > *Ethena sells PT at an entry yield and rests a YT sell order that PT holders exit through: Pendle matches a PT sale against that order and pays USDe. Ethena agreed to keep the exit order at or below 10%. FiRM's feed values each PT at 1 minus 10% a year of the time left, a linear discount, so a sale lands at or above the feed price while the exit yield stays at or under the breakeven yield shown here. The orders are off chain commitments that Ethena can change or cancel at any time.*
 >
-> *Read at block 26,537,580, 2026-12-01 20:13 UTC. Pendle API read 2026-12-01 20:14 UTC. Tracked in Changes Since: **Exit yield**, **Entry yield**. The other columns are live readings, stored for the weekly checkup and not diffed.*
+> *Read at block 26,680,565, 2026-12-21 18:30 UTC. Pendle API read 2026-12-21 18:31 UTC. Tracked in Changes Since: **Exit yield**, **Entry yield**. The other columns are live readings, stored for the weekly checkup and not diffed.*
 
 | Maturity | Exit yield | Breakeven yield | Sale price | Feed price | Headroom | Liquidator margin | Entry yield |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **28 Feb 2027** (88 days) | 10.00% | 10.59% | 0.9772 | 0.9758 | +0.13% | +4.14% | 5.25% |
-| **31 May 2027** (180 days) | 10.00% | 10.77% | 0.9540 | 0.9506 | +0.35% | +4.36% | 5.50% |
-| **31 Aug 2027** (272 days) | 10.00% | 10.93% | 0.9314 | 0.9254 | +0.63% | +4.66% | 5.75% |
-| **30 Nov 2027** (363 days) | 10.00% | 11.09% | 0.9095 | 0.9005 | +0.99% | +5.03% | 6.00% |
+| **28 Feb 2027** (68 days) | 10.00% | 10.59% | 0.9823 | 0.9813 | +0.10% | +4.10% | 5.25% |
+| **31 May 2027** (160 days) | 10.00% | 10.75% | 0.9590 | 0.9561 | +0.30% | +4.31% | 5.50% |
+| **31 Aug 2027** (252 days) | 10.00% | 10.91% | 0.9363 | 0.9309 | +0.57% | +4.59% | 5.75% |
+| **30 Nov 2027** (343 days) | 10.00% | 11.07% | 0.9143 | 0.9060 | +0.91% | +4.95% | 6.00% |
 
 <details><summary>Reading this table</summary>
 
@@ -130,16 +134,14 @@
 
 > *Ethena sizes its exit order to the PT it has sold and resizes it by hand. Depth is what can be sold at the sale price now; beyond it a sale goes to the thin AMM or waits for maturity. FiRM's need is the PT a liquidator would sell to clear all FiRM debt in the market.*
 >
-> *Read at block 26,537,580, 2026-12-01 20:13 UTC. Pendle API read 2026-12-01 20:14 UTC. Tracked in Changes Since: **Covers FiRM**, **Exit order**. The other columns are live readings, stored for the weekly checkup and not diffed.*
+> *Read at block 26,680,565, 2026-12-21 18:30 UTC. Pendle API read 2026-12-21 18:31 UTC. Tracked in Changes Since: **Covers FiRM**, **Exit order**. The other columns are live readings, stored for the weekly checkup and not diffed.*
 
 | Maturity | PT sold by Ethena | FiRM needs | Exit depth | Covers FiRM | Covers PT sold | Exit order | Last resize |
 |---|---:|---:|---:|---|---:|---|---:|
-| **28 Feb 2027** (88 days) | 1.13M | no FiRM debt | 234,575 | yes | 20.7% ◆ | live | 8.1 days |
-| **31 May 2027** (180 days) | 622,821 | no FiRM debt | 60,166 | yes | 9.7% ◆ | live | 8.1 days |
-| **31 Aug 2027** (272 days) | 178,844 | no FiRM debt | 12,688 | yes | 7.1% ◆ | live | 8.1 days |
-| **30 Nov 2027** (363 days) | 4.50M | no FiRM debt | 2.55M | yes | 56.6% ◆ | live | 8.1 days |
-
-*Flags in this table now: ◆ Order smaller than PT sold*
+| **28 Feb 2027** (68 days) | 5.40M | 2.51M | 5.40M | yes | 100.0% | live | 7 hours |
+| **31 May 2027** (160 days) | 708,032 | no FiRM debt | 708,033 | yes | 100.0% | live | 7.2 days |
+| **31 Aug 2027** (252 days) | 1.23M | 983,288 | 1.23M | yes | 100.0% | live | 7 hours |
+| **30 Nov 2027** (343 days) | 6.38M | 840,638 | 6.38M | yes | 100.0% | live | 7 hours |
 
 > *Chart in the HTML report: Exit depth as a share of PT sold by Ethena, last 30 days.*
 
@@ -172,14 +174,14 @@
 
 > *A sale through Ethena's order pays SY, and SY redeems for USDe only while the SY holds it. The SY is credit backed: Ethena minted its 50M PT and YT per maturity on credit, without USDe behind them, buyers' USDe stays in the SY, and the gap to par is Ethena's to fund by maturity. The other columns are switches that can change FiRM's price or stop a sale.*
 >
-> *Read at block 26,537,580, 2026-12-01 20:13 UTC. Tracked in Changes Since: **Backing at feed value**, **SY**, **Feed stage**, **Borrow halt**, **Halt limit**, **Pendle fee**. The other columns are live readings, stored for the weekly checkup and not diffed.*
+> *Read at block 26,680,565, 2026-12-21 18:30 UTC. Tracked in Changes Since: **Backing at feed value**, **SY**, **Feed stage**, **Borrow halt**, **Halt limit**, **Pendle fee**. The other columns are live readings, stored for the weekly checkup and not diffed.*
 
 | Maturity | Backing at feed value | Owed by Ethena at maturity | SY | Feed stage | Borrow halt | Halt limit | Pendle fee |
 |---|---:|---:|---|---|---|---:|---:|
-| **28 Feb 2027** (88 days) | 101.09% | 15,066 | active | NAV | off | 1.00% | 0.0005% |
-| **31 May 2027** (180 days) | 102.33% | 16,793 | active | NAV | off | 1.00% | 0.0005% |
-| **31 Aug 2027** (272 days) | 103.46% | 7,456 | active | NAV | off | 1.00% | 0.0006% |
-| **30 Nov 2027** (363 days) | 104.60% | 261,499 | active | NAV | off | 1.00% | 0.0006% |
+| **28 Feb 2027** (68 days) | 100.89% | 53,802 | active | NAV | off | 1.00% | 0.0005% |
+| **31 May 2027** (160 days) | 101.99% | 17,459 | active | NAV | off | 1.00% | 0.0005% |
+| **31 Aug 2027** (252 days) | 103.30% | 47,090 | active | NAV | off | 1.00% | 0.0006% |
+| **30 Nov 2027** (343 days) | 104.28% | 351,668 | active | NAV | off | 1.00% | 0.0006% |
 
 <details><summary>Reading this table</summary>
 
@@ -245,12 +247,28 @@
 - 🔴 [**Observed: EOA holds `EXECUTOR_ROLE` on EthenaTimelockController**](#c-0xe8dc0fab349ea169283c48ccfd09d797e6db7c94) — `0x352040dC5F272563A2d6e0eF7ABcd567A7440E8f` (EOA) — single key controls a role whose functions (`execute`, `executeBatch`) may reach inherited [SUPPLY] authority via USDe. Inheritance is a dependency-graph edge — verify these functions actually exercise it before treating it as a confirmed path. Assess custody and intent.
 
 <details>
-<summary>🔴 **4 EOA holder(s) of `GATEKEEPER_ROLE` on EthenaMinting** — 4 separate private keys hold `GATEKEEPER_ROLE` on the same contract. Any ONE of them can act alone — the count raises the compromise surface, it does not dilute it. Expand to review each holder's address and assess custody.</summary>
+<summary>🔴 **20 EOA holder(s) of `MINTER_ROLE` on EthenaMinting** — 20 separate private keys hold `MINTER_ROLE` on the same contract. Any ONE of them can act alone — the count raises the compromise surface, it does not dilute it. Expand to review each holder's address and assess custody.</summary>
 
-- 🔴 [**Observed: EOA holds `GATEKEEPER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x0F566cC38677239Bed459047065925654b6d5BD9` (EOA) — single key controls [PAUSE, SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `GATEKEEPER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x496011675b197CC136B48BC19D848FE26D3a8996` (EOA) — single key controls [PAUSE, SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `GATEKEEPER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xAB9110d36B030bAe812CD3BB7B9dE805A64AA7dC` (EOA) — single key controls [PAUSE, SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `GATEKEEPER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xb6ECaE7413A3E78a3e10f15aFE3066e79566CCA3` (EOA) — single key controls [PAUSE, SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x03984DDEF40850bB9862Ec09037853630d7b6Ae4` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x0B23d23939A1731289EAA04f62BA1dd4Ecdd5c7d` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x24bE9948466FEcEB22A9B77b19e404F2119fb962` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x4d394F45dFaDef5522759c511702Db97690A5C12` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x57093ffEdC2F49Eb3a5A11b63C0f4Ca1B75C5CB7` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x57FefB75863cc64fECF11ac99d7A5b60EBE0080f` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x64004ae464f49C30a188C34E01B0dC66c8bEb21E` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x655a1B0124b39B2d7C7F62a99627a891faD93B7B` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x661Ca83074b8Ec630825D4604455325499F951a1` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x6F1d2df2ACc5f2dA3167Ad1967b648207cfC63DB` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x6FD5ffEe1220b0458c2114d6ce7fB4dE2BC8fEE6` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x71C95AAA22696d745E378486b769eE47cA23797c` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x7d69817Ea29244504c1A97B66E2C990F25DF7599` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x950c886CC6B9d420455985c3D31090AA060e96C8` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x9b6889199627f78470EA230cC7Df974239e0a5e5` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xA22C29b20f9Be2C809979Ed606b24Fe5286AC8F2` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xD0899998CCEB5B3df5cdcFaAdd43e53B8e1d553e` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xb229D6dB056750E22499191156Bf4c3654DF3826` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xc3309fDDFC8297c39A38d5D872a37222f98DAd37` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xcD992cFB025014C01EBc2f2311c3F87aA8411d9c` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
 
 </details>
 
@@ -283,28 +301,12 @@
 
 
 <details>
-<summary>🔴 **20 EOA holder(s) of `MINTER_ROLE` on EthenaMinting** — 20 separate private keys hold `MINTER_ROLE` on the same contract. Any ONE of them can act alone — the count raises the compromise surface, it does not dilute it. Expand to review each holder's address and assess custody.</summary>
+<summary>🔴 **4 EOA holder(s) of `GATEKEEPER_ROLE` on EthenaMinting** — 4 separate private keys hold `GATEKEEPER_ROLE` on the same contract. Any ONE of them can act alone — the count raises the compromise surface, it does not dilute it. Expand to review each holder's address and assess custody.</summary>
 
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x03984DDEF40850bB9862Ec09037853630d7b6Ae4` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x0B23d23939A1731289EAA04f62BA1dd4Ecdd5c7d` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x24bE9948466FEcEB22A9B77b19e404F2119fb962` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x4d394F45dFaDef5522759c511702Db97690A5C12` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x57093ffEdC2F49Eb3a5A11b63C0f4Ca1B75C5CB7` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x57FefB75863cc64fECF11ac99d7A5b60EBE0080f` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x64004ae464f49C30a188C34E01B0dC66c8bEb21E` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x655a1B0124b39B2d7C7F62a99627a891faD93B7B` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x661Ca83074b8Ec630825D4604455325499F951a1` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x6F1d2df2ACc5f2dA3167Ad1967b648207cfC63DB` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x6FD5ffEe1220b0458c2114d6ce7fB4dE2BC8fEE6` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x71C95AAA22696d745E378486b769eE47cA23797c` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x7d69817Ea29244504c1A97B66E2C990F25DF7599` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x950c886CC6B9d420455985c3D31090AA060e96C8` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x9b6889199627f78470EA230cC7Df974239e0a5e5` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xA22C29b20f9Be2C809979Ed606b24Fe5286AC8F2` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xD0899998CCEB5B3df5cdcFaAdd43e53B8e1d553e` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xb229D6dB056750E22499191156Bf4c3654DF3826` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xc3309fDDFC8297c39A38d5D872a37222f98DAd37` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
-- 🔴 [**Observed: EOA holds `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xcD992cFB025014C01EBc2f2311c3F87aA8411d9c` (EOA) — single key controls [SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `GATEKEEPER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x0F566cC38677239Bed459047065925654b6d5BD9` (EOA) — single key controls [PAUSE, SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `GATEKEEPER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0x496011675b197CC136B48BC19D848FE26D3a8996` (EOA) — single key controls [PAUSE, SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `GATEKEEPER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xAB9110d36B030bAe812CD3BB7B9dE805A64AA7dC` (EOA) — single key controls [PAUSE, SUPPLY] capability. Assess custody and intent.
+- 🔴 [**Observed: EOA holds `GATEKEEPER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `0xb6ECaE7413A3E78a3e10f15aFE3066e79566CCA3` (EOA) — single key controls [PAUSE, SUPPLY] capability. Assess custody and intent.
 
 </details>
 
@@ -341,9 +343,9 @@
 <summary>🔓 **4 No-Timelock-in-admin-chain supply finding(s) across 2 contract(s)** — Supply-capable roles with no Timelock in the direct admin chain — a supply-altering call can land in one block once the holder's governance threshold is met. Expand to review each role + holder and verify whether it is a real supply path or a transitive getter-pointer edge. FiRM-lens: no analyst-observable buffer between decision and action.</summary>
 
 - ⚠️ [**No Timelock in admin chain: `minter()` on USDe**](#c-0x4c9edd5852cd905f086c759e8383e09bff1e68b3) — `minter()` has SUPPLY capability and is held by: `0xe349...62D3` (Contract). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
-- ⚠️ [**No Timelock in admin chain: `GATEKEEPER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `GATEKEEPER_ROLE` has SUPPLY capability and is held by: `0x0F56...5BD9` (EOA), `0x4960...8996` (EOA), `0xAB91...A7dC` (EOA) +1 more. No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
-- ⚠️ [**No Timelock in admin chain: `REDEEMER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `REDEEMER_ROLE` has SUPPLY capability and is held by: `0x0398...6Ae4` (EOA), `0x0B23...5c7d` (EOA), `0x24bE...b962` (EOA) +17 more. No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
 - ⚠️ [**No Timelock in admin chain: `MINTER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `MINTER_ROLE` has SUPPLY capability and is held by: `0x0398...6Ae4` (EOA), `0x0B23...5c7d` (EOA), `0x24bE...b962` (EOA) +17 more. No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
+- ⚠️ [**No Timelock in admin chain: `REDEEMER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `REDEEMER_ROLE` has SUPPLY capability and is held by: `0x0398...6Ae4` (EOA), `0x0B23...5c7d` (EOA), `0x24bE...b962` (EOA) +17 more. No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
+- ⚠️ [**No Timelock in admin chain: `GATEKEEPER_ROLE` on EthenaMinting**](#c-0xe3490297a08d6fc8da46edb7b6142e4f461b62d3) — `GATEKEEPER_ROLE` has SUPPLY capability and is held by: `0x0F56...5BD9` (EOA), `0x4960...8996` (EOA), `0xAB91...A7dC` (EOA) +1 more. No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
 
 </details>
 
@@ -435,14 +437,14 @@
 | Gated by | `owner()` |
 | Tags | `SUPPLY` |
 | Last changed | 2024-07-08 |
-| Changed by | `0x3B0A...1862` (Gnosis Safe 5/10) |
+| Changed by | `0x3B0A...1862` (GnosisSafeProxy) |
 | Total changes | 2 |
 
 **Recent changes:**
 
 | # | Value | Set By | Date |
 |---|---|---|---|
-| 1 | `newMinter=0xe3490297a08d6fC8Da46Edb7B6142E4F461b62D3` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2024-07-08 |
+| 1 | `newMinter=0xe3490297a08d6fC8Da46Edb7B6142E4F461b62D3` | `0x3B0A...1862` (GnosisSafeProxy) | 2024-07-08 |
 | 2 | `0x2CC440b721d2CaFd6D64908D6d8C4aCC57F8Afc3` | `0x2CC4...Afc3` | 2023-11-15 |
 
 #### 💰 Supply Actions
@@ -495,9 +497,9 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | Gnosis Safe 5/10 | 🟢 LOW | 2026-06-12 | Events only · hasRole ✓ | 5/10 signers |
+> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | GnosisSafeProxy | 🟢 LOW | 2026-06-12 | Events only · hasRole ✓ | 5/10 signers |
 
-> **Signers of `Gnosis Safe 5/10` (0x3B0A...1862):**
+> **Signers of `GnosisSafeProxy` (0x3B0A...1862):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
@@ -531,10 +533,10 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
 > | `0x352040dC5F272563A2d6e0eF7ABcd567A7440E8f` | EOA | 🔴 CRITICAL | 2026-06-12 | Events only · hasRole ✓ | ⚠️ Single private key |
-> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | Gnosis Safe 5/10 | 🟢 LOW | 2026-06-12 | Events only · hasRole ✓ | 5/10 signers |
+> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | GnosisSafeProxy | 🟢 LOW | 2026-06-12 | Events only · hasRole ✓ | 5/10 signers |
 > | `0xA07591b02fBD07d03df21ED9a574F058Bf45C344` | Gnosis Safe 3/6 | 🟢 LOW | 2026-06-12 | Events only · hasRole ✓ | 3/6 signers |
 
-> **Signers of `Gnosis Safe 5/10` (0x3B0A...1862):**
+> **Signers of `GnosisSafeProxy` (0x3B0A...1862):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
@@ -578,9 +580,9 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | Gnosis Safe 5/10 | 🟢 LOW | 2026-06-12 | Events only · hasRole ✓ | 5/10 signers |
+> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | GnosisSafeProxy | 🟢 LOW | 2026-06-12 | Events only · hasRole ✓ | 5/10 signers |
 
-> **Signers of `Gnosis Safe 5/10` (0x3B0A...1862):**
+> **Signers of `GnosisSafeProxy` (0x3B0A...1862):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
@@ -613,9 +615,9 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | Gnosis Safe 5/10 | 🟢 LOW | 2026-06-12 | Events only · hasRole ✓ | 5/10 signers |
+> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | GnosisSafeProxy | 🟢 LOW | 2026-06-12 | Events only · hasRole ✓ | 5/10 signers |
 
-> **Signers of `Gnosis Safe 5/10` (0x3B0A...1862):**
+> **Signers of `GnosisSafeProxy` (0x3B0A...1862):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
@@ -652,8 +654,8 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | EthenaMinting `0xe349...62d3` | `removeCollateralManagerRole(address)` | blocked: needs `GATEKEEPER_ROLE`, which the timelock does not hold; one delayed grant would unblock it |
 > | EthenaMinting `0xe349...62d3` | `removeMinterRole(address)` | blocked: needs `GATEKEEPER_ROLE`, which the timelock does not hold; one delayed grant would unblock it |
 > | EthenaMinting `0xe349...62d3` | `removeRedeemerRole(address)` | blocked: needs `GATEKEEPER_ROLE`, which the timelock does not hold; one delayed grant would unblock it |
-> | `0x5d3a...ef34`, holds 1,759.99M USDe, 36.2% of its supply | `setPeer(uint32,bytes32)` | owned by the timelock; outside this scan, its gate is not checked |
-> | `0x9d39...3497`, holds 1,065.52M USDe, 21.9% of its supply | `addToBlacklist(address,bool)` | owned by the timelock; outside this scan, its gate is not checked |
+> | `0x5d3a...ef34`, holds 2,216.30M USDe, 45.0% of its supply | `setPeer(uint32,bytes32)` | owned by the timelock; outside this scan, its gate is not checked |
+> | `0x9d39...3497`, holds 810.15M USDe, 16.4% of its supply | `addToBlacklist(address,bool)` | owned by the timelock; outside this scan, its gate is not checked |
 
 > _Not checked, outside this scan: 46 more function(s) on `0x211c...e5d2`, `0x5853...0133`, `0x5d05...ec7c`, `0x73e3...3728`, `0x8be3...b3b9`._
 
@@ -679,13 +681,13 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94` | TimelockController (1d) | 🟢 LOW | 2026-11-11 🆕 | Events only · hasRole ✓ | 1d delay (⚠ changed 1x); transferToCustody skips the delay (Safe 5/10 `0x3B0A...1862` via executeWhitelisted) |
+> | `0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94` | TimelockController (1d) | 🟢 LOW | 2026-11-11 | Events only · hasRole ✓ | 1d delay (⚠ changed 1x); transferToCustody skips the delay (Safe 5/10 `0x3B0A...1862` via executeWhitelisted) |
 
 > **🕘 Previous Holders (1)** _(verified inactive — `hasRole`/`is` returned false)_:
 
 > | Address | Name / Type | Granted | Status |
 > |---|---|---|---|
-> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | Gnosis Safe 5/10 | 2025-02-04 | 🕘 HISTORICAL |
+> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | GnosisSafeProxy | 2025-02-04 | 🕘 HISTORICAL |
 
 
 > **Delay history for `TimelockController (1d)` (0xE8Dc...7c94):** 1d → 1d
@@ -723,7 +725,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Address | Name / Type | Granted | Status |
 > |---|---|---|---|
-> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | Gnosis Safe 5/10 | 2024-06-21 | 🕘 HISTORICAL |
+> | `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` | GnosisSafeProxy | 2024-06-21 | 🕘 HISTORICAL |
 > | `0x8dE54b1cefEdeAB1766b947c7D9A9963436E8FaE` | EOA | 2024-06-21 | 🕘 HISTORICAL |
 
 
@@ -871,13 +873,13 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 ### > 🔴 `benefactor()` · 👤 user
 
 
-> **Members: 630** _(KYC-whitelisted participants — individual addresses omitted)_
+> **Members: 636** _(KYC-whitelisted participants — individual addresses omitted)_
 
 
 ### > 🔴 `beneficiary()` · 👤 user
 
 
-> **Members: 22** _(KYC-whitelisted participants — individual addresses omitted)_
+> **Members: 24** _(KYC-whitelisted participants — individual addresses omitted)_
 
 
 ### > 🔴 `delegatedSigner()` · 👤 user
@@ -926,16 +928,16 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | Gated by | `DEFAULT_ADMIN_ROLE` |
 > | Tags | `SUPPLY` |
 > | Last changed | 2025-07-25 |
-> | Changed by | `0x3B0A...1862` (Gnosis Safe 5/10) |
+> | Changed by | `0x3B0A...1862` (GnosisSafeProxy) |
 > | Total changes | 3 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `_globalMaxMintPerBlock=200000000000000000000000000 (200,000,000.000000e18)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2025-07-25 |
-> | 2 | `_globalMaxMintPerBlock=20000000000000000000000000 (20,000,000.000000e18)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2025-05-16 |
-> | 3 | `_globalMaxMintPerBlock=10200000000000000000000000 (10,200,000.000000e18)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2024-11-28 |
+> | 1 | `_globalMaxMintPerBlock=200000000000000000000000000 (200,000,000.000000e18)` | `0x3B0A...1862` (GnosisSafeProxy) | 2025-07-25 |
+> | 2 | `_globalMaxMintPerBlock=20000000000000000000000000 (20,000,000.000000e18)` | `0x3B0A...1862` (GnosisSafeProxy) | 2025-05-16 |
+> | 3 | `_globalMaxMintPerBlock=10200000000000000000000000 (10,200,000.000000e18)` | `0x3B0A...1862` (GnosisSafeProxy) | 2024-11-28 |
 
 > **`globalConfig.globalMaxRedeemPerBlock`** 🔄 **ACTIVE** (5 changes)
 
@@ -948,18 +950,18 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | Gated by | `DEFAULT_ADMIN_ROLE` |
 > | Tags | `SUPPLY` |
 > | Last changed | 2025-08-05 |
-> | Changed by | `0x3B0A...1862` (Gnosis Safe 5/10) |
+> | Changed by | `0x3B0A...1862` (GnosisSafeProxy) |
 > | Total changes | 5 🔄 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `_globalMaxRedeemPerBlock=10000000000000000000000000 (10,000,000.000000e18)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2025-08-05 |
-> | 2 | `_globalMaxRedeemPerBlock=2000000000000000000000000 (2,000,000.000000e18)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2025-03-04 |
-> | 3 | `_globalMaxRedeemPerBlock=10000000000000000000000000 (10,000,000.000000e18)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2025-02-25 |
-> | 4 | `_globalMaxRedeemPerBlock=2000000000000000000000000 (2,000,000.000000e18)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2025-02-13 |
-> | 5 | `_globalMaxRedeemPerBlock=10200000000000000000000000 (10,200,000.000000e18)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2025-02-11 |
+> | 1 | `_globalMaxRedeemPerBlock=10000000000000000000000000 (10,000,000.000000e18)` | `0x3B0A...1862` (GnosisSafeProxy) | 2025-08-05 |
+> | 2 | `_globalMaxRedeemPerBlock=2000000000000000000000000 (2,000,000.000000e18)` | `0x3B0A...1862` (GnosisSafeProxy) | 2025-03-04 |
+> | 3 | `_globalMaxRedeemPerBlock=10000000000000000000000000 (10,000,000.000000e18)` | `0x3B0A...1862` (GnosisSafeProxy) | 2025-02-25 |
+> | 4 | `_globalMaxRedeemPerBlock=2000000000000000000000000 (2,000,000.000000e18)` | `0x3B0A...1862` (GnosisSafeProxy) | 2025-02-13 |
+> | 5 | `_globalMaxRedeemPerBlock=10200000000000000000000000 (10,200,000.000000e18)` | `0x3B0A...1862` (GnosisSafeProxy) | 2025-02-11 |
 
 > **`stablesDeltaLimit`** ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
 
@@ -1098,32 +1100,32 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > |---|---|---|---|---|
 > | 1 | USAT (TransparentUpgradeableProxy) | `—` | `0x3520...0E8f` (EOA) | 2026-11-16 |
 > | 2 | RLUSD (StablecoinProxy) | `—` | `0x3520...0E8f` (EOA) | 2026-11-16 |
-> | 3 | USDG (ERC1967Proxy) | `_tokenConfig={tokenType: 0, isActive: True, maxMintPerBlock: 200000000000000000000000000 (200,000,000.000000e18), maxRedeemPerBlock: 10000000000000000000000000 (10,000,000.000000e18)}` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2026-05-10 |
-> | 4 | MegaUSD | `_tokenConfig={tokenType: 0, isActive: True, maxMintPerBlock: 200000000000000000000000000 (200,000,000.000000e18), maxRedeemPerBlock: 10000000000000000000000000 (10,000,000.000000e18)}` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2026-04-29 |
-> | 5 | PYUSD (AdminUpgradeabilityProxy) | `_tokenConfig={tokenType: 0, isActive: True, maxMintPerBlock: 200000000000000000000000000 (200,000,000.000000e18), maxRedeemPerBlock: 10000000000000000000000000 (10,000,000.000000e18)}` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2025-09-19 |
+> | 3 | USDG (ERC1967Proxy) | `_tokenConfig={tokenType: 0, isActive: True, maxMintPerBlock: 200000000000000000000000000 (200,000,000.000000e18), maxRedeemPerBlock: 10000000000000000000000000 (10,000,000.000000e18)}` | `0x3B0A...1862` (GnosisSafeProxy) | 2026-05-10 |
+> | 4 | MegaUSD | `_tokenConfig={tokenType: 0, isActive: True, maxMintPerBlock: 200000000000000000000000000 (200,000,000.000000e18), maxRedeemPerBlock: 10000000000000000000000000 (10,000,000.000000e18)}` | `0x3B0A...1862` (GnosisSafeProxy) | 2026-04-29 |
+> | 5 | PYUSD (AdminUpgradeabilityProxy) | `_tokenConfig={tokenType: 0, isActive: True, maxMintPerBlock: 200000000000000000000000000 (200,000,000.000000e18), maxRedeemPerBlock: 10000000000000000000000000 (10,000,000.000000e18)}` | `0x3B0A...1862` (GnosisSafeProxy) | 2025-09-19 |
 
-> **`mint`** 🔄 **ACTIVE** (397 changes)
+> **`mint`** 🔄 **ACTIVE** (460 changes)
 
-> > ⚠️ This parameter has been changed **397 times** — monitor for unexpected modifications.
+> > ⚠️ This parameter has been changed **460 times** — monitor for unexpected modifications.
 
 > | Field | Value |
 > |---|---|
 > | Setter | `mint(Order calldata order, Route calldata route, Signature calldata signature)` |
 > | Gated by | `MINTER_ROLE` |
 > | Tags | `SUPPLY` |
-> | Last called | 2026-12-01 |
-> | Called by | `0x515C...41A1` (EOA (EIP-7702 → 0x63c0c19a…)) |
-> | Total calls | 397 🔄 |
+> | Last called | 2026-12-21 |
+> | Called by | `0x5ed8...7C60` (EOA) |
+> | Total calls | ≥460 🔄 |
 
-> **Recent changes (showing last 5 of 397):**
+> **Recent changes (showing last 5 of 460):**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `0x6FD5ffEe1220b0458c2114d6ce7fB4dE2BC8fEE6` | `0x515C...41A1` (EOA (EIP-7702 → 0x63c0c19a…)) | 2026-12-01 |
-> | 2 | `0x7d69817Ea29244504c1A97B66E2C990F25DF7599` | `0x1288...729C` (EOA) | 2026-12-01 |
-> | 3 | `0x950c886CC6B9d420455985c3D31090AA060e96C8` | `0x1288...729C` (EOA) | 2026-12-01 |
-> | 4 | `0x64004ae464f49C30a188C34E01B0dC66c8bEb21E` | `0x515C...41A1` (EOA (EIP-7702 → 0x63c0c19a…)) | 2026-12-01 |
-> | 5 | `0x0B23d23939A1731289EAA04f62BA1dd4Ecdd5c7d` | `0x515C...41A1` (EOA (EIP-7702 → 0x63c0c19a…)) | 2026-12-01 |
+> | 1 | `0x57093ffEdC2F49Eb3a5A11b63C0f4Ca1B75C5CB7` | `0x5ed8...7C60` (EOA) | 2026-12-21 |
+> | 2 | `0xb229D6dB056750E22499191156Bf4c3654DF3826` | `0x5ed8...7C60` (EOA) | 2026-12-21 |
+> | 3 | `0xA22C29b20f9Be2C809979Ed606b24Fe5286AC8F2` | `0x5ed8...7C60` (EOA) | 2026-12-21 |
+> | 4 | `0x655a1B0124b39B2d7C7F62a99627a891faD93B7B` | `0x5ed8...7C60` (EOA) | 2026-12-21 |
+> | 5 | `0x655a1B0124b39B2d7C7F62a99627a891faD93B7B` | `0x5ed8...7C60` (EOA) | 2026-12-21 |
 
 > **`mintWETH`** ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
 
@@ -1140,28 +1142,28 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | Called by | — |
 > | Total calls | 0 ❄️ |
 
-> **`redeem`** 🔄 **ACTIVE** (564 changes)
+> **`redeem`** 🔄 **ACTIVE** (343 changes)
 
-> > ⚠️ This parameter has been changed **564 times** — monitor for unexpected modifications.
+> > ⚠️ This parameter has been changed **343 times** — monitor for unexpected modifications.
 
 > | Field | Value |
 > |---|---|
 > | Setter | `redeem(Order calldata order, Signature calldata signature)` |
 > | Gated by | `REDEEMER_ROLE` |
 > | Tags | `SUPPLY` |
-> | Last called | 2026-12-01 |
-> | Called by | `0xc468...4CA6` (EOA) |
-> | Total calls | 564 🔄 |
+> | Last called | 2026-12-21 |
+> | Called by | `0xdb9e...a0c3` (EOA) |
+> | Total calls | ≥343 🔄 |
 
-> **Recent changes (showing last 5 of 564):**
+> **Recent changes (showing last 5 of 343):**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `0x03984DDEF40850bB9862Ec09037853630d7b6Ae4` | `0xc468...4CA6` (EOA) | 2026-12-01 |
-> | 2 | `0x655a1B0124b39B2d7C7F62a99627a891faD93B7B` | `0xc468...4CA6` (EOA) | 2026-12-01 |
-> | 3 | `0x6F1d2df2ACc5f2dA3167Ad1967b648207cfC63DB` | `0xf70d...dbEF` (EOA) | 2026-12-01 |
-> | 4 | `0xcD992cFB025014C01EBc2f2311c3F87aA8411d9c` | `0x1288...729C` (EOA) | 2026-12-01 |
-> | 5 | `0x6F1d2df2ACc5f2dA3167Ad1967b648207cfC63DB` | `0xf70d...dbEF` (EOA) | 2026-12-01 |
+> | 1 | `0x7d69817Ea29244504c1A97B66E2C990F25DF7599` | `0xdb9e...a0c3` (EOA) | 2026-12-21 |
+> | 2 | `0x71C95AAA22696d745E378486b769eE47cA23797c` | `0xf70d...dbEF` (EOA) | 2026-12-21 |
+> | 3 | `0x57FefB75863cc64fECF11ac99d7A5b60EBE0080f` | `0x93e2...15A3` (EOA) | 2026-12-21 |
+> | 4 | `0x0B23d23939A1731289EAA04f62BA1dd4Ecdd5c7d` | `0x93e2...15A3` (EOA) | 2026-12-21 |
+> | 5 | `0x6F1d2df2ACc5f2dA3167Ad1967b648207cfC63DB` | `0xf70d...dbEF` (EOA) | 2026-12-21 |
 
 > **`removeCollateralManagerRole`** *(per-asset)* ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
 
@@ -1213,10 +1215,10 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | # | Asset | Value | Set By | Date |
 > |---|---|---|---|---|
 > | 1 | MegaUSD | `—` | `0x3520...0E8f` (EOA) | 2026-11-19 |
-> | 2 | stETH (AppProxyUpgradeable) | `(Safe-mediated)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2024-06-25 |
-> | 3 | Wrapped Ether | `(Safe-mediated)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2024-06-25 |
-> | 4 | EOA | `(Safe-mediated)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2024-06-25 |
-> | 5 | wBETH (FiatTokenProxy) | `(Safe-mediated)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2024-06-25 |
+> | 2 | EOA | `(Safe-mediated)` | `0x3B0A...1862` (GnosisSafeProxy) | 2024-06-25 |
+> | 3 | wBETH (FiatTokenProxy) | `(Safe-mediated)` | `0x3B0A...1862` (GnosisSafeProxy) | 2024-06-25 |
+> | 4 | mETH | `(Safe-mediated)` | `0x3B0A...1862` (GnosisSafeProxy) | 2024-06-25 |
+> | 5 | stETH (AppProxyUpgradeable) | `(Safe-mediated)` | `0x3B0A...1862` (GnosisSafeProxy) | 2024-06-25 |
 
 > **`transferToCustody`** *(per-asset)*
 
@@ -1226,17 +1228,17 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | Gated by | `COLLATERAL_MANAGER_ROLE` |
 > | Tags | `SUPPLY` |
 > | Last called | 2026-11-04 |
-> | Called by | `0x3B0A...1862` (Gnosis Safe 5/10) |
+> | Called by | `0x3B0A...1862` (GnosisSafeProxy) |
 > | Total calls | 4 |
 
 > **Recent changes:**
 
 > | # | Asset | Value | Set By | Date |
 > |---|---|---|---|---|
-> | 1 | EOA | `asset=0x6c3ea9036406852006290770BEdFcAbA0e23A0e8 · amount=50000000000000` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2026-11-04 |
-> | 2 | EOA | `asset=0xC139190F447e929f090Edeb554D95AbB8b18aC1C · amount=20000000000000000000000000 (20,000,000.000000e18)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2026-10-12 |
-> | 3 | EOA | `asset=0xEc2AF1C8B110a61fD9C3Fa6a554a031Ca9943926 · amount=17916606000000000000000000 (17,916,606.000000e18)` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2026-05-08 |
-> | 4 | EOA | `asset=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 · amount=17997119000000` | `0x3B0A...1862` (Gnosis Safe 5/10) | 2025-02-04 |
+> | 1 | EOA | `asset=0x6c3ea9036406852006290770BEdFcAbA0e23A0e8 · amount=50000000000000` | `0x3B0A...1862` (GnosisSafeProxy) | 2026-11-04 |
+> | 2 | EOA | `asset=0xC139190F447e929f090Edeb554D95AbB8b18aC1C · amount=20000000000000000000000000 (20,000,000.000000e18)` | `0x3B0A...1862` (GnosisSafeProxy) | 2026-10-12 |
+> | 3 | EOA | `asset=0xEc2AF1C8B110a61fD9C3Fa6a554a031Ca9943926 · amount=17916606000000000000000000 (17,916,606.000000e18)` | `0x3B0A...1862` (GnosisSafeProxy) | 2026-05-08 |
+> | 4 | EOA | `asset=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 · amount=17997119000000` | `0x3B0A...1862` (GnosisSafeProxy) | 2025-02-04 |
 
 > #### 📋 Tracked Whitelists
 
@@ -1307,12 +1309,18 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > **Whitelisted Benefactors** 
 > Managed by: `DEFAULT_ADMIN_ROLE` · via `addWhitelistedBenefactor` / `removeWhitelistedBenefactor`
 
-> **Active count: 630** _(individual addresses omitted — user role)_
+> **Active count: 636** _(individual addresses omitted — user role)_
 
-> **Change history (showing last 15 of 686):**
+> **Change history (showing last 15 of 692):**
 
 > | Action | Address | Set By | Date |
 > |---|---|---|---|
+> | ➕ Added | `0x5ed8...7C60` (EOA) | `0x3520...0E8f` | 2026-12-21 |
+> | ➕ Added | `0x6b0C...182d` (EOA) | `0x3520...0E8f` | 2026-12-18 |
+> | ➕ Added | `0x5982...F04f` (EOA) | `0x3520...0E8f` | 2026-12-15 |
+> | ➕ Added | `0xe0f6...b203` (EOA (EIP-7702 → 0xa34E1E38…)) | `0x3520...0E8f` | 2026-12-04 |
+> | ➕ Added | `0x3B6d...3C5B` (EOA) | `0x3520...0E8f` | 2026-12-04 |
+> | ➕ Added | `0x58d6...De31` (EOA (EIP-7702 → 0xa34E1E38…)) | `0x3520...0E8f` | 2026-12-04 |
 > | ➕ Added | `0x8f78...9d2B` (EOA) | `0x3520...0E8f` | 2026-12-01 |
 > | ➕ Added | `0xbeef...4E89` (BeaconProxy) | `0x3520...0E8f` | 2026-11-30 |
 > | ➕ Added | `0x3482...9BCA` (EOA) | `0x3520...0E8f` | 2026-11-30 |
@@ -1322,27 +1330,21 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | ➖ Removed | `0x5d41...809C` (EOA) | `0x3520...0E8f` | 2026-11-26 |
 > | ➖ Removed | `0x675f...cda5` | `0x3520...0E8f` | 2026-11-26 |
 > | ➕ Added | `0x64e5...D3bc` (EOA) | `0x3520...0E8f` | 2026-11-26 |
-> | ➕ Added | `0x0d6d...7bFa` (EOA) | `0x3520...0E8f` | 2026-11-26 |
-> | ➕ Added | `0xe3F0...D1c5` (EOA) | `0x3520...0E8f` | 2026-11-26 |
-> | ➕ Added | `0xDa51...Ba68` (EOA) | `0x3520...0E8f` | 2026-11-24 |
-> | ➕ Added | `0x9018...A259` (SafeProxy) | `0x3520...0E8f` | 2026-11-24 |
-> | ➕ Added | `0x9dc8...a175` (TransparentUpgradeableProxy) | `0x3520...0E8f` | 2026-11-20 |
-> | ➕ Added | `0x5847...9C3F` (EOA) | `0x3520...0E8f` | 2026-11-20 |
 
 ---
 ## ⚡ Authority Concentration
 
 The following addresses hold permissions across multiple contracts or roles in this dependency stack. Concentration of authority increases systemic risk — a single compromised key or colluding multisig can affect multiple systems.
 
-### 🟢 `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` — Gnosis Safe 5/10
+### 🟢 `0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862` — GnosisSafeProxy
 Controls **4 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaTimelockController `0xE8Dc...7c94` | `CANCELLER_ROLE` | `cancel(bytes32 id)` | 2026-06-12 |
-| EthenaTimelockController `0xE8Dc...7c94` | `WHITELISTED_EXECUTOR_ROLE` | `executeWhitelisted(address target, uint256 value, bytes calldata data)`, `executeWhitelistedBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads)` | 2026-06-12 |
-| EthenaTimelockController `0xE8Dc...7c94` | `EXECUTOR_ROLE` | `execute(address target, uint256 value, bytes calldata payload, bytes32 predecessor, bytes32 salt)`, `executeBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt)` | 2026-06-12 |
 | EthenaTimelockController `0xE8Dc...7c94` | `PROPOSER_ROLE` | `schedule(address target, uint256 value, bytes calldata data, bytes32 predecessor, bytes32 salt, uint256 delay)`, `scheduleBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt, uint256 delay)` | 2026-06-12 |
+| EthenaTimelockController `0xE8Dc...7c94` | `EXECUTOR_ROLE` | `execute(address target, uint256 value, bytes calldata payload, bytes32 predecessor, bytes32 salt)`, `executeBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt)` | 2026-06-12 |
+| EthenaTimelockController `0xE8Dc...7c94` | `WHITELISTED_EXECUTOR_ROLE` | `executeWhitelisted(address target, uint256 value, bytes calldata data)`, `executeWhitelistedBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads)` | 2026-06-12 |
+| EthenaTimelockController `0xE8Dc...7c94` | `CANCELLER_ROLE` | `cancel(bytes32 id)` | 2026-06-12 |
 
 ### 🟢 `0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94` — TimelockController (1d)
 Controls **3 role(s)** across **2 contract(s)**
@@ -1350,168 +1352,168 @@ Controls **3 role(s)** across **2 contract(s)**
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
 | USDe `0x4c9E...68B3` | `owner()` | `setMinter(address newMinter)`, `transferOwnership(address newOwner)`, `acceptOwnership()` | — |
-| EthenaMinting `0xe349...62D3` | `COLLATERAL_MANAGER_ROLE` | `transferToCustody(address wallet, address asset, uint128 amount)` | 2026-11-11 🆕 |
 | EthenaMinting `0xe349...62D3` | `DEFAULT_ADMIN_ROLE` | `setGlobalMaxMintPerBlock(uint128 _globalMaxMintPerBlock)`, `setGlobalMaxRedeemPerBlock(uint128 _globalMaxRedeemPerBlock)`, `removeSupportedAsset(address asset)`, `removeCustodianAddress(address custodian)` +12 more | 2026-07-13 |
+| EthenaMinting `0xe349...62D3` | `COLLATERAL_MANAGER_ROLE` | `transferToCustody(address wallet, address asset, uint128 amount)` | 2026-11-11 |
 
 ### 🔴 `0x03984DDEF40850bB9862Ec09037853630d7b6Ae4` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x0B23d23939A1731289EAA04f62BA1dd4Ecdd5c7d` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x24bE9948466FEcEB22A9B77b19e404F2119fb962` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x4d394F45dFaDef5522759c511702Db97690A5C12` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x57093ffEdC2F49Eb3a5A11b63C0f4Ca1B75C5CB7` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x57FefB75863cc64fECF11ac99d7A5b60EBE0080f` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x64004ae464f49C30a188C34E01B0dC66c8bEb21E` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x655a1B0124b39B2d7C7F62a99627a891faD93B7B` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x661Ca83074b8Ec630825D4604455325499F951a1` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x6F1d2df2ACc5f2dA3167Ad1967b648207cfC63DB` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x6FD5ffEe1220b0458c2114d6ce7fB4dE2BC8fEE6` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x71C95AAA22696d745E378486b769eE47cA23797c` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x7d69817Ea29244504c1A97B66E2C990F25DF7599` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x950c886CC6B9d420455985c3D31090AA060e96C8` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0x9b6889199627f78470EA230cC7Df974239e0a5e5` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0xA22C29b20f9Be2C809979Ed606b24Fe5286AC8F2` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0xD0899998CCEB5B3df5cdcFaAdd43e53B8e1d553e` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0xb229D6dB056750E22499191156Bf4c3654DF3826` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0xc3309fDDFC8297c39A38d5D872a37222f98DAd37` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 ### 🔴 `0xcD992cFB025014C01EBc2f2311c3F87aA8411d9c` — EOA
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 | EthenaMinting `0xe349...62D3` | `MINTER_ROLE` | `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)` | 2024-07-04 |
+| EthenaMinting `0xe349...62D3` | `REDEEMER_ROLE` | `redeem(Order calldata order, Signature calldata signature)` | 2024-07-08 |
 
 
 ---
@@ -1519,9 +1521,9 @@ Controls **2 role(s)** across **1 contract(s)**
 
 | Source | Status |
 |---|---|
-| OFAC SDN | ✅ OFAC SDN screened (127 ETH addresses, cache: 2026-12-01) |
+| OFAC SDN | ✅ OFAC SDN screened (127 ETH addresses, cache: 2026-12-21) |
 | Chainalysis | — Chainalysis not configured (no API key) |
-| **Result** | 723 addresses screened · ✅ 0 flagged |
+| **Result** | 735 addresses screened · ✅ 0 flagged |
 
 ---
 ## EOA Exposure Summary
@@ -1530,54 +1532,6 @@ The following roles are held by EOAs:
 
 - **EthenaTimelockController** → `EXECUTOR_ROLE` held by EOA `0x352040dC5F272563A2d6e0eF7ABcd567A7440E8f`
   Functions: `execute(address target, uint256 value, bytes calldata payload, bytes32 predecessor, bytes32 salt)`, `executeBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt)`
-- **EthenaMinting** → `GATEKEEPER_ROLE` held by EOA `0x0F566cC38677239Bed459047065925654b6d5BD9`
-  Functions: `disableMintRedeem()`, `removeMinterRole(address minter)`, `removeRedeemerRole(address redeemer)`
-- **EthenaMinting** → `GATEKEEPER_ROLE` held by EOA `0x496011675b197CC136B48BC19D848FE26D3a8996`
-  Functions: `disableMintRedeem()`, `removeMinterRole(address minter)`, `removeRedeemerRole(address redeemer)`
-- **EthenaMinting** → `GATEKEEPER_ROLE` held by EOA `0xAB9110d36B030bAe812CD3BB7B9dE805A64AA7dC`
-  Functions: `disableMintRedeem()`, `removeMinterRole(address minter)`, `removeRedeemerRole(address redeemer)`
-- **EthenaMinting** → `GATEKEEPER_ROLE` held by EOA `0xb6ECaE7413A3E78a3e10f15aFE3066e79566CCA3`
-  Functions: `disableMintRedeem()`, `removeMinterRole(address minter)`, `removeRedeemerRole(address redeemer)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x03984DDEF40850bB9862Ec09037853630d7b6Ae4`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x0B23d23939A1731289EAA04f62BA1dd4Ecdd5c7d`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x24bE9948466FEcEB22A9B77b19e404F2119fb962`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x4d394F45dFaDef5522759c511702Db97690A5C12`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x57093ffEdC2F49Eb3a5A11b63C0f4Ca1B75C5CB7`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x57FefB75863cc64fECF11ac99d7A5b60EBE0080f`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x64004ae464f49C30a188C34E01B0dC66c8bEb21E`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x655a1B0124b39B2d7C7F62a99627a891faD93B7B`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x661Ca83074b8Ec630825D4604455325499F951a1`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x6F1d2df2ACc5f2dA3167Ad1967b648207cfC63DB`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x6FD5ffEe1220b0458c2114d6ce7fB4dE2BC8fEE6`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x71C95AAA22696d745E378486b769eE47cA23797c`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x7d69817Ea29244504c1A97B66E2C990F25DF7599`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x950c886CC6B9d420455985c3D31090AA060e96C8`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x9b6889199627f78470EA230cC7Df974239e0a5e5`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0xA22C29b20f9Be2C809979Ed606b24Fe5286AC8F2`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0xD0899998CCEB5B3df5cdcFaAdd43e53B8e1d553e`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0xb229D6dB056750E22499191156Bf4c3654DF3826`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0xc3309fDDFC8297c39A38d5D872a37222f98DAd37`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
-- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0xcD992cFB025014C01EBc2f2311c3F87aA8411d9c`
-  Functions: `redeem(Order calldata order, Signature calldata signature)`
 - **EthenaMinting** → `MINTER_ROLE` held by EOA `0x03984DDEF40850bB9862Ec09037853630d7b6Ae4`
   Functions: `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)`
 - **EthenaMinting** → `MINTER_ROLE` held by EOA `0x0B23d23939A1731289EAA04f62BA1dd4Ecdd5c7d`
@@ -1618,6 +1572,54 @@ The following roles are held by EOAs:
   Functions: `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)`
 - **EthenaMinting** → `MINTER_ROLE` held by EOA `0xcD992cFB025014C01EBc2f2311c3F87aA8411d9c`
   Functions: `mint(Order calldata order, Route calldata route, Signature calldata signature)`, `mintWETH(Order calldata order, Route calldata route, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x03984DDEF40850bB9862Ec09037853630d7b6Ae4`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x0B23d23939A1731289EAA04f62BA1dd4Ecdd5c7d`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x24bE9948466FEcEB22A9B77b19e404F2119fb962`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x4d394F45dFaDef5522759c511702Db97690A5C12`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x57093ffEdC2F49Eb3a5A11b63C0f4Ca1B75C5CB7`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x57FefB75863cc64fECF11ac99d7A5b60EBE0080f`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x64004ae464f49C30a188C34E01B0dC66c8bEb21E`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x655a1B0124b39B2d7C7F62a99627a891faD93B7B`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x661Ca83074b8Ec630825D4604455325499F951a1`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x6F1d2df2ACc5f2dA3167Ad1967b648207cfC63DB`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x6FD5ffEe1220b0458c2114d6ce7fB4dE2BC8fEE6`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x71C95AAA22696d745E378486b769eE47cA23797c`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x7d69817Ea29244504c1A97B66E2C990F25DF7599`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x950c886CC6B9d420455985c3D31090AA060e96C8`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0x9b6889199627f78470EA230cC7Df974239e0a5e5`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0xA22C29b20f9Be2C809979Ed606b24Fe5286AC8F2`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0xD0899998CCEB5B3df5cdcFaAdd43e53B8e1d553e`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0xb229D6dB056750E22499191156Bf4c3654DF3826`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0xc3309fDDFC8297c39A38d5D872a37222f98DAd37`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `REDEEMER_ROLE` held by EOA `0xcD992cFB025014C01EBc2f2311c3F87aA8411d9c`
+  Functions: `redeem(Order calldata order, Signature calldata signature)`
+- **EthenaMinting** → `GATEKEEPER_ROLE` held by EOA `0x0F566cC38677239Bed459047065925654b6d5BD9`
+  Functions: `disableMintRedeem()`, `removeMinterRole(address minter)`, `removeRedeemerRole(address redeemer)`
+- **EthenaMinting** → `GATEKEEPER_ROLE` held by EOA `0x496011675b197CC136B48BC19D848FE26D3a8996`
+  Functions: `disableMintRedeem()`, `removeMinterRole(address minter)`, `removeRedeemerRole(address redeemer)`
+- **EthenaMinting** → `GATEKEEPER_ROLE` held by EOA `0xAB9110d36B030bAe812CD3BB7B9dE805A64AA7dC`
+  Functions: `disableMintRedeem()`, `removeMinterRole(address minter)`, `removeRedeemerRole(address redeemer)`
+- **EthenaMinting** → `GATEKEEPER_ROLE` held by EOA `0xb6ECaE7413A3E78a3e10f15aFE3066e79566CCA3`
+  Functions: `disableMintRedeem()`, `removeMinterRole(address minter)`, `removeRedeemerRole(address redeemer)`
 
 ---
 ## ✅ Scan Integrity

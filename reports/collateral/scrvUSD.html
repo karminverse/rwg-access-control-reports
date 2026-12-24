@@ -93,6 +93,37 @@ code{font-family:'SF Mono','Fira Code','Courier New',monospace;font-size:.82em;
 .toc-section-label{padding:.9rem 1.1rem .3rem;font-size:.62rem;
   text-transform:uppercase;letter-spacing:.12em;color:#5a7299;font-weight:700;
   font-family:'Consolas','Courier New',monospace}
+/* ── Contract-nav semantic groups (rendered only for large reports) ── */
+.toc-group{display:block}
+.toc-group-label{display:flex;align-items:center;gap:.5rem;
+  padding:.72rem 1.1rem .34rem;font-size:.6rem;text-transform:uppercase;
+  letter-spacing:.13em;color:#6b83aa;font-weight:700;
+  font-family:'Consolas','Courier New',monospace;-webkit-user-select:none;user-select:none}
+.toc-group + .toc-group > .toc-group-label{
+  margin-top:.12rem;border-top:1px solid rgba(103,232,249,.07)}
+.toc-group-label .g-dot{width:7px;height:7px;border-radius:2px;flex:0 0 auto;
+  background:currentColor;box-shadow:0 0 7px currentColor}
+.toc-group-label .g-name{flex:1 1 auto;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.toc-group-label .g-count{flex:0 0 auto;font-size:.58rem;color:#8ea4c5;
+  background:rgba(103,232,249,.06);border:1px solid rgba(103,232,249,.13);
+  border-radius:9px;padding:.02rem .42rem;font-weight:600;letter-spacing:.02em}
+.toc-group-label .g-caret{flex:0 0 auto;font-size:.55rem;color:#46607f;
+  transition:transform .16s ease}
+.toc-group.g-root .g-dot{color:#f472b6}
+.toc-group.g-authority .g-dot{color:#fbbf24}
+.toc-group.g-ops .g-dot{color:#67e8f9}
+.toc-group.g-oracle .g-dot{color:#c4b5fd}
+.toc-group.g-gov .g-dot{color:#a3e635}
+.toc-group.g-external .g-dot{color:#7f93b2}
+.toc-group.g-shared .g-dot{color:#7f93b2}
+.toc-group-items{list-style:none;padding:0;margin:0}
+.toc-group.ctx > .toc-group-label{cursor:pointer;color:#5a7299}
+.toc-group.ctx .toc-group-items a{opacity:.68}
+.toc-group.ctx > .toc-group-items{overflow:hidden;max-height:600px;
+  transition:max-height .2s ease}
+.toc-group.ctx.collapsed > .toc-group-items{max-height:0}
+.toc-group.ctx.collapsed > .toc-group-label .g-caret{transform:rotate(-90deg)}
 body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
 /* Anchor-target scroll padding so heading doesn't sit flush to top edge */
 [id]{scroll-margin-top:1.25rem}
@@ -165,6 +196,12 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .exec-summary.clean{border-color:rgba(74,222,128,.25)}
 .exec-summary h2{font-size:1rem;font-weight:700;color:#f8fafc;margin:0 0 .5rem 0}
+/* Reviewed-state checkbox badge next to the Analyst Focus heading. */
+.reviewed-badge{display:inline-flex;align-items:center;gap:.28rem;font-size:.72rem;
+  font-weight:600;padding:.12rem .5rem;border-radius:999px;vertical-align:middle;
+  margin-left:.55rem;letter-spacing:.02em;white-space:nowrap}
+.reviewed-yes{color:#86efac;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.38)}
+.reviewed-no{color:#fbbf24;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.32)}
 .exec-preamble{font-size:.78rem;color:#7f93b2;line-height:1.5;
   margin:0 0 .75rem 0;font-style:italic;
   border-left:2px solid rgba(103,232,249,.18);padding-left:.75rem}
@@ -174,6 +211,13 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   border:1px solid rgba(103,232,249,.08)}
 .exec-summary .exec-stats{font-size:.85rem;color:#94a3b8;margin-bottom:.75rem}
 .exec-summary .exec-stats strong{color:#f8fafc}
+.exec-findings > summary{cursor:pointer;list-style:none;font-size:.8rem;
+  color:#67e8f9;font-weight:600;padding:.15rem 0;user-select:none}
+.exec-findings > summary::-webkit-details-marker{display:none}
+.exec-findings > summary::before{content:"▸";color:#67e8f9;font-size:1.2rem;
+  font-weight:700;margin-right:.4rem;vertical-align:-2px;line-height:1}
+.exec-findings[open] > summary::before{content:"▾"}
+.exec-findings[open] > summary{margin-bottom:.25rem}
 .exec-finding{display:flex;align-items:flex-start;gap:.5rem;padding:.5rem 0;
   border-top:1px solid rgba(103,232,249,.08);font-size:.82rem;line-height:1.45}
 .exec-finding:first-of-type{border-top:none}
@@ -230,6 +274,13 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   box-shadow:0 18px 45px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.02)}
 .contract-card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;
   background:linear-gradient(180deg,rgba(103,232,249,.7),rgba(163,230,53,.55))}
+/* Left-stripe colour keyed to the card's sidebar nav group (large reports).
+   Cyan→lime default = Protocol Operations; each override matches the nav dot. */
+.contract-card.nav-g-authority::before{background:linear-gradient(180deg,rgba(251,191,36,.85),rgba(245,158,11,.6))}
+.contract-card.nav-g-oracle::before{background:linear-gradient(180deg,rgba(196,181,253,.85),rgba(139,92,246,.6))}
+.contract-card.nav-g-gov::before{background:linear-gradient(180deg,rgba(163,230,53,.8),rgba(132,204,22,.55))}
+.contract-card.nav-g-external::before{background:linear-gradient(180deg,rgba(127,147,178,.55),rgba(71,96,127,.4))}
+.contract-card.nav-g-shared::before{background:linear-gradient(180deg,rgba(127,147,178,.55),rgba(71,96,127,.4))}
 .contract-root-card{border-color:rgba(244,114,182,.42);
   box-shadow:0 22px 55px rgba(0,0,0,.36), 0 0 0 1px rgba(244,114,182,.12),
              inset 0 1px 0 rgba(255,255,255,.04)}
@@ -311,6 +362,9 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
 .profile-section:not([open]) > summary::after{transform:translateY(-50%) rotate(-90deg)}
 .profile-section > summary:hover{color:#67e8f9}
 .profile-section > summary strong{font-weight:700}
+/* Collapsed-visible one-line descriptor after each section name. */
+.profile-section > summary .section-sub{color:#94a3b8;font-weight:400;
+  font-size:.82rem;font-style:italic;margin-left:.3rem}
 .arch-list{margin:.4rem 0 0 0;padding:0;list-style:none}
 .arch-item{margin-bottom:.45rem;padding:.55rem .8rem .55rem .85rem;
   background:rgba(103,232,249,.035);border-left:2px solid rgba(103,232,249,.32);
@@ -319,6 +373,77 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   border-left-color:rgba(103,232,249,.55)}
 .arch-topic{color:#67e8f9;font-weight:700;font-size:.95rem;
   letter-spacing:.01em;margin-right:.15rem}
+/* Inline links inside architecture bullets: external URLs + on-chain
+   addresses (→ in-report contract card when in scope, else Etherscan). */
+.arch-item a.arch-link,.arch-item a.arch-addr{color:#7dd3fc;text-decoration:none;
+  border-bottom:1px dotted rgba(125,211,252,.5);word-break:break-word}
+.arch-item a.arch-link:hover,.arch-item a.arch-addr:hover{color:#bae6fd;
+  border-bottom-style:solid}
+.arch-item a.arch-addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.82em}
+/* "Referenced material" chip row at the foot of the Architecture section. */
+.arch-refs{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;
+  margin:.75rem 0 .1rem 0;padding:.65rem .2rem 0 .2rem;
+  border-top:1px dashed rgba(103,232,249,.18)}
+.arch-refs-label{width:100%;font-size:.7rem;text-transform:uppercase;
+  letter-spacing:.07em;color:#64748b;margin-bottom:.15rem}
+.arch-ref-chip{display:inline-flex;align-items:center;gap:.4rem;font-size:.77rem;
+  padding:.3rem .6rem;border-radius:999px;text-decoration:none;color:#cbd5e1;
+  background:rgba(103,232,249,.07);border:1px solid rgba(103,232,249,.2);
+  max-width:100%;transition:background .12s,border-color .12s,color .12s}
+.arch-ref-chip:hover{background:rgba(103,232,249,.14);
+  border-color:rgba(103,232,249,.42);color:#f1f5f9}
+.arch-ref-tag{font-size:.62rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.04em;color:#0b1220;background:#67e8f9;
+  padding:.06rem .32rem;border-radius:4px}
+/* Optional inline flow diagram at the top of the Architecture section. Scrolls
+   inside its own box so a wide diagram never widens the page. */
+.arch-diagram{margin:.15rem 0 .95rem 0;padding:.7rem .6rem;overflow-x:auto;
+  background:rgba(11,18,32,.5);border:1px solid rgba(103,232,249,.12);
+  border-radius:8px;text-align:center}
+.arch-diagram svg{max-width:100%;height:auto;display:inline-block}
+
+/* ── Risk-lever & off-chain-dependency cards ──────────────────────────
+   Shared card chrome for #sec-critical-params and #sec-off-chain-deps.
+   Severity left-stripe, muted uppercase field labels, emphasised takeaway
+   field. Namespaced .lvr-* — no overlap with .exec-*/.profile-section/
+   .badge-*/.risk-border-*. */
+.lvr-list{display:flex;flex-direction:column;gap:.7rem;margin:.5rem 0 0 0}
+/* Reference number badge on each Off-Chain / Critical-Lever item (e.g. "OCD 3"). */
+.item-num{display:inline-flex;align-items:center;justify-content:center;
+  min-width:1.3rem;height:1.3rem;padding:0 .32rem;margin-right:.5rem;
+  font-size:.7rem;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:#67e8f9;background:rgba(103,232,249,.10);border:1px solid rgba(103,232,249,.30);
+  border-radius:999px;flex:0 0 auto;vertical-align:middle}
+.lvr-card{position:relative;background:rgba(19,29,47,.55);
+  border:1px solid rgba(103,232,249,.10);border-left:3px solid #4ade80;
+  border-radius:0 8px 8px 0;padding:.85rem 1rem .9rem 1.05rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.02);transition:background .15s,border-color .15s}
+.lvr-card:hover{background:rgba(19,29,47,.78);border-color:rgba(103,232,249,.20)}
+.lvr-critical{border-left-color:#f87171;background:linear-gradient(90deg,rgba(248,113,113,.06),rgba(19,29,47,.55) 58%)}
+.lvr-high    {border-left-color:#fb923c;background:linear-gradient(90deg,rgba(251,146,60,.055),rgba(19,29,47,.55) 58%)}
+.lvr-medium  {border-left-color:#fbbf24;background:linear-gradient(90deg,rgba(251,191,36,.05),rgba(19,29,47,.55) 58%)}
+.lvr-low     {border-left-color:#4ade80;background:linear-gradient(90deg,rgba(74,222,128,.04),rgba(19,29,47,.55) 58%)}
+.lvr-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}
+.lvr-fn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.9rem;font-weight:700;color:#f1f5f9;letter-spacing:.01em;word-break:break-word}
+.lvr-fn--plain{font-family:inherit;letter-spacing:.02em;text-transform:capitalize}
+.lvr-loc{flex-basis:100%;margin-top:.05rem;font-size:.74rem;color:#7f93b2;line-height:1.45}
+.lvr-loc a{color:#8bb8e8;text-decoration:none;border-bottom:1px dashed rgba(139,184,232,.35)}
+.lvr-loc a:hover{color:#a5f3fc;border-bottom-color:rgba(165,243,252,.55)}
+.lvr-fields{display:flex;flex-direction:column;gap:.5rem}
+.lvr-field{padding-left:.7rem;border-left:2px solid rgba(103,232,249,.10)}
+.lvr-label{display:block;font-size:.63rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:#6b82a0;margin-bottom:.15rem}
+.lvr-value{font-size:.82rem;line-height:1.55;color:#cdd8e8}
+.lvr-value code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.76rem;color:#a5f3fc;background:rgba(103,232,249,.06);
+  padding:.05rem .3rem;border-radius:3px;word-break:break-word}
+.lvr-field--emphasis{border-left-color:rgba(251,191,36,.42);
+  background:rgba(251,191,36,.035);border-radius:0 5px 5px 0;
+  padding:.4rem .6rem .45rem .7rem}
+.lvr-field--emphasis .lvr-label{color:#e0b64a}
+.lvr-field--emphasis .lvr-value{color:#efe4c8}
 
 /* ── Roles ── */
 .roles-container{padding:1.1rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
@@ -369,6 +494,19 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
 .fn-table tr:hover td,.members-table tr:hover td{background:rgba(103,232,249,.045)}
 .fn-sig{word-break:break-all;font-size:.82em}
 .fn-desc{color:#9cb1cd;font-style:italic;font-size:.8rem}
+/* In-page cross-reference link (member name -> its contract card). Distinct
+   from the external Etherscan address link by a leading jump glyph + dotted
+   cyan underline. */
+.xref{color:var(--cyan);text-decoration:none;
+  border-bottom:1px dotted rgba(103,232,249,.35)}
+.xref:hover{border-bottom-color:var(--cyan)}
+.xref::before{content:"↳";margin-right:.2em;opacity:.55;font-size:.9em}
+/* Terms glossary (opt-in profile.glossary) */
+.gloss-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem}
+.gloss-item{font-size:.82rem;line-height:1.5}
+.gloss-term{font-family:'Consolas','Courier New',monospace;color:var(--cyan);
+  font-weight:700;margin-right:.35rem}
+.gloss-def{color:var(--text-soft)}
 .mut-badge{font-size:.68rem;padding:.12em .45em;border-radius:4px;
   font-weight:700;white-space:nowrap}
 .mut-write  {background:rgba(120,53,15,.24);color:#fde68a;border:1px solid rgba(245,158,11,.28)}
@@ -481,7 +619,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
         <span class="sep">·</span>
         <span class="control-surface control-surface-on_chain">✅ Fully on-chain</span>
         <span class="sep">·</span>
-        <span>2026-06-29 21:55 UTC</span>
+        <span>2026-12-21 18:21 UTC</span>
       </div>
     </div>
     <div class="header-right">
@@ -516,16 +654,18 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     <span class="legend-item"><span class="badge badge-info">⚪ INFO</span> Reference</span>
   </div>
 
-  <div class="section" id="sec-changes-since"><h2>Changes Since Last Scan</h2><p>Comparing <code>2026-06-22T15:49:38Z</code> (block 25374132) → <code>2026-06-29T21:55:12Z</code> (block 25426138).</p><p>✅ No changes to roles, parameters, contracts, or findings.</p></div>
+  <div class="section" id="sec-changes-since"><h2>Changes Since Last Scan</h2><p>Comparing <code>2026-12-14T19:33:44Z</code> (block 26630616) → <code>2026-12-21T18:21:20Z</code> (block 26680490).</p><p>✅ No changes to roles, parameters, contracts, or findings.</p></div>
 
   
 <div class="exec-summary" id="sec-exec-summary">
-  <h2>Analyst Focus Areas</h2>
+  <h2>Analyst Focus Areas <span class="reviewed-badge reviewed-yes">&#9745; Profile reviewed</span></h2>
   <p class="exec-preamble">Observational findings — not risk determinations. Each item is a focus point
   for the Risk Analyst to interpret against collateralization context and the protocol's stated intent.
   Attention levels reflect heuristic weight, not realized risk to FiRM.</p>
-  <div class="exec-stats"><strong>1 critical-attention</strong> and <strong>5 high-attention</strong> observation(s) across 4 contract(s).</div>
-  <h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🔴 CRITICAL <span style="color:#64748b;font-weight:400">(1)</span></h3><div class="exec-finding"><span class="ef-icon">🎚️</span><span><a href="#sec-critical-params" class="ef-title-link"><span class="ef-title">Observed: 6 critical parameter levers (CRITICAL: 1, HIGH: 2, MEDIUM: 3)</span></a> <span class="ef-detail">— Asset has 6 on-chain parameter levers curated as high-impact for lender-side risk. See the 🎚️ Critical Parameter Levers section for the role gate, current value, threshold, and impact of each. These are singular setters / function calls that flip risk surface in one tx — direct dilution, safety-mechanism closure, authority transfer, or oracle repointing. Verify role-gate identities and threshold distance-to-trigger against current operating posture.</span></span></div><h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🟠 HIGH <span style="color:#64748b;font-weight:400">(5)</span></h3><div class="exec-finding"><span class="ef-icon">💰</span><span><span class="ef-title">Observed: 2 role(s) with supply-altering capability</span> <span class="ef-detail">— Supply-altering surface detected: <code>PROFIT_UNLOCK_MANAGER</code> on Yearn V3 Vault, <code>REPORTING_MANAGER</code> on Yearn V3 Vault. Assess each holder&#x27;s custody and governance.</span></span></div><div class="exec-finding"><span class="ef-icon">⏸️</span><span><span class="ef-title">Observed: 1 role(s) with pause capability</span> <span class="ef-detail">— Pause surface detected: <code>EMERGENCY_MANAGER</code> on Yearn V3 Vault. Assess pause authority governance.</span></span></div><div class="exec-finding"><span class="ef-icon">🔗</span><span><a href="#c-0xe8d1e2531761406af1615a6764b0d5ff52736f56" class="ef-title-link"><span class="ef-title">Observed: supply authority chain on Rewards Handler</span></a> <span class="ef-detail">— Chain: Yearn V3 Vault → <code>REPORTING_MANAGER</code> → Rewards Handler. Controlled by: <code>DEFAULT_ADMIN_ROLE</code>, <code>LENS_MANAGER</code>, <code>RATE_MANAGER</code>. Assess custody — compromise of this chain could affect root token supply.</span></span></div><div class="exec-finding"><span class="ef-icon">⚠️</span><span><a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367" class="ef-title-link"><span class="ef-title">No Timelock in admin chain: <code>REPORTING_MANAGER</code> on Yearn V3 Vault</span></a> <span class="ef-detail">— <code>REPORTING_MANAGER</code> has SUPPLY capability and is held by: <code>0xE8d1...6F56</code> (Contract). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder&#x27;s governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.</span></span></div><div class="exec-finding"><span class="ef-icon">⚠️</span><span><a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367" class="ef-title-link"><span class="ef-title">No Timelock in admin chain: <code>PROFIT_UNLOCK_MANAGER</code> on Yearn V3 Vault</span></a> <span class="ef-detail">— <code>PROFIT_UNLOCK_MANAGER</code> has SUPPLY capability and is held by: <code>0xE8d1...6F56</code> (Contract). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder&#x27;s governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.</span></span></div><h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🟢 LOW <span style="color:#64748b;font-weight:400">(1)</span></h3><div class="exec-finding"><span class="ef-icon">🟢</span><span><a href="#c-0x40907540d8a6c65c637785e8f8b742ae6b0b9968" class="ef-title-link"><span class="ef-title">Observed: Aragon-gated upgrade path on Agent</span></a> <span class="ef-detail">— Upgrades go through the aragonOS Kernel ACL (<code>APP_MANAGER_ROLE</code>) held by Curve: Ownership Agent (<code>0x40907540d8a6C65c637785e8f8B742ae6b0b9968</code>) — enacted only via a DAO governance vote. The vote period is the on-chain observation window; there is no separate TimelockController contract.</span></span></div>
+  <div class="exec-stats"><strong>1 critical-attention</strong> and <strong>9 high-attention</strong> observation(s) across 4 contract(s).</div>
+  <details class="exec-findings"><summary class="exec-findings-summary">View findings (collapsed — profile reviewed)</summary>
+  <h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🔴 CRITICAL <span style="color:#64748b;font-weight:400">(1)</span></h3><div class="exec-finding"><span class="ef-icon">🎚️</span><span><a href="#sec-critical-params" class="ef-title-link"><span class="ef-title">Observed: 6 critical parameter levers (CRITICAL: 1, HIGH: 2, MEDIUM: 3)</span></a> <span class="ef-detail">— Asset has 6 on-chain parameter levers curated as high-impact for lender-side risk. See the 🎚️ Critical Parameter Levers section for the role gate, current value, threshold, and impact of each. These are singular setters / function calls that flip risk surface in one tx — direct dilution, safety-mechanism closure, authority transfer, or oracle repointing. Verify role-gate identities and threshold distance-to-trigger against current operating posture.</span></span></div><h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🟠 HIGH <span style="color:#64748b;font-weight:400">(9)</span></h3><details class="exec-cluster"><summary class="exec-finding cluster-header"><span class="ef-icon">💰</span><span><span class="ef-title">Observed: 2 role(s) with supply-altering capability</span> <span class="ef-detail">— Supply-altering surface — assess each holder&#x27;s custody and governance. Expand for all roles (each links to its contract card).</span></span></summary><div class="cluster-children"><div class="exec-finding cluster-child"><span class="ef-icon">💰</span><span><a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367" class="ef-title-link"><span class="ef-title"><code>PROFIT_UNLOCK_MANAGER</code> on Yearn V3 Vault</span></a> <span class="ef-detail">— 0x0655...4367 — held by 0xE8d1...6F56 — open the role card for holder identities &amp; admin chain.</span></span></div><div class="exec-finding cluster-child"><span class="ef-icon">💰</span><span><a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367" class="ef-title-link"><span class="ef-title"><code>REPORTING_MANAGER</code> on Yearn V3 Vault</span></a> <span class="ef-detail">— 0x0655...4367 — held by 0xE8d1...6F56 — open the role card for holder identities &amp; admin chain.</span></span></div></div></details><details class="exec-cluster"><summary class="exec-finding cluster-header"><span class="ef-icon">⏸️</span><span><span class="ef-title">Observed: 1 role(s) with pause capability</span> <span class="ef-detail">— Pause surface — assess pause-authority governance. Expand for all roles (each links to its contract card).</span></span></summary><div class="cluster-children"><div class="exec-finding cluster-child"><span class="ef-icon">⏸️</span><span><a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367" class="ef-title-link"><span class="ef-title"><code>EMERGENCY_MANAGER</code> on Yearn V3 Vault</span></a> <span class="ef-detail">— 0x0655...4367 — held by 0xe286...Dcf2 — open the role card for holder identities &amp; admin chain.</span></span></div></div></details><div class="exec-finding"><span class="ef-icon">🔗</span><span><a href="#c-0xe8d1e2531761406af1615a6764b0d5ff52736f56" class="ef-title-link"><span class="ef-title">Observed: supply authority chain on Rewards Handler</span></a> <span class="ef-detail">— Chain: Yearn V3 Vault → <code>REPORTING_MANAGER</code> → Rewards Handler. Controlled by: <code>DEFAULT_ADMIN_ROLE</code>, <code>LENS_MANAGER</code>, <code>RATE_MANAGER</code>. Assess custody — compromise of this chain could affect root token supply.</span></span></div><details class="exec-cluster"><summary class="exec-finding cluster-header"><span class="ef-icon">🔓</span><span><span class="ef-title">2 No-Timelock-in-admin-chain supply finding(s) across 1 contract(s)</span> <span class="ef-detail">— Supply-capable roles with no Timelock in the direct admin chain — a supply-altering call can land in one block once the holder&#x27;s governance threshold is met. Expand to review each role + holder and verify whether it is a real supply path or a transitive getter-pointer edge. FiRM-lens: no analyst-observable buffer between decision and action.</span></span></summary><div class="cluster-children"><div class="exec-finding cluster-child"><span class="ef-icon">⚠️</span><span><a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367" class="ef-title-link"><span class="ef-title">No Timelock in admin chain: <code>REPORTING_MANAGER</code> on Yearn V3 Vault</span></a> <span class="ef-detail">— <code>REPORTING_MANAGER</code> has SUPPLY capability and is held by: <code>0xE8d1...6F56</code> (Contract). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder&#x27;s governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.</span></span></div><div class="exec-finding cluster-child"><span class="ef-icon">⚠️</span><span><a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367" class="ef-title-link"><span class="ef-title">No Timelock in admin chain: <code>PROFIT_UNLOCK_MANAGER</code> on Yearn V3 Vault</span></a> <span class="ef-detail">— <code>PROFIT_UNLOCK_MANAGER</code> has SUPPLY capability and is held by: <code>0xE8d1...6F56</code> (Contract). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder&#x27;s governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.</span></span></div></div></details><h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🟢 LOW <span style="color:#64748b;font-weight:400">(1)</span></h3><div class="exec-finding"><span class="ef-icon">🟢</span><span><a href="#c-0x40907540d8a6c65c637785e8f8b742ae6b0b9968" class="ef-title-link"><span class="ef-title">Observed: Aragon-gated upgrade path on Agent</span></a> <span class="ef-detail">— Upgrades go through the aragonOS Kernel ACL (<code>APP_MANAGER_ROLE</code>) held by Curve: Ownership Agent (<code>0x40907540d8a6C65c637785e8f8B742ae6b0b9968</code>) — enacted only via a DAO governance vote. The vote period is the on-chain observation window; there is no separate TimelockController contract.</span></span></div>
+  </details>
   <p class="exec-checklist">Standard review checklist: Verify role-holder identities, timelock delays,
   multisig quorum &amp; signers, upgrade-path custody, and parameter bounds against current protocol spec.</p>
 </div>
@@ -541,12 +681,15 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   <h2 style="font-size:1rem;margin:0 0 .5rem 0">📋 Protocol Context</h2>
   <p class="muted" style="margin-bottom:.75rem;font-size:.82rem">
     From protocol profile: Curve Finance (Savings crvUSD) / scrvUSD (Yield-bearing Stablecoin (ERC-4626 vault))</p>
-  <details class="profile-section"><summary><strong>Architecture</strong></summary><div class="arch-list"><div class="arch-item"><span class="arch-topic">Architectural shape:</span> UNMODIFIED Yearn V3 `VaultV3.vy` (Vyper 0.3.7, apiVersion 3.0.4, ERC-4626), deployed via the Yearn Vault Factory (0x770d0d1fb036483ed4abb6d53c1c88fb277d812f). NOT a proxy — immutable bytecode, no upgrade function (Etherscan Proxy=0). asset() = crvUSD (0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E). Token name &#x27;Savings crvUSD&#x27;, symbol &#x27;scrvUSD&#x27;, 18 decimals.</div><div class="arch-item">IDLE / DONATION vault — NOT strategy-allocating. On-chain (2026-06-02 recon): totalDebt()=0, get_default_queue()=[] (empty, no strategies ever registered — StrategyChanged history is empty), accountant()=0x0, deposit_limit_module()=0x0, withdraw_limit_module()=0x0. 100% of crvUSD sits idle in the vault (totalAssets≈totalIdle≈20.2M crvUSD at recon; pricePerShare≈1.10, TVL time-varying — scanner reads live). Curve&#x27;s own repo states the vault &#x27;doesn&#x27;t contain any strategies&#x27; and uses Yearn v3&#x27;s &#x27;report on self&#x27;. CONSEQUENCE: no external strategy custody, no strategy-loss vector, and redemptions are ALWAYS serviceable from idle — there is no withdrawal-freeze surface today.</div><div class="arch-item">Yield source = crvUSD BORROW (admin) FEES, not an external strategy. crvUSD minting-market controllers (9) accrue interest; the Curve FeeSplitter (0x2dfd89449faFF8a532790667baB21Cf733C064f2, v0.1.0) claims those fees (multiclaim, n_controllers=9) and splits crvUSD across receivers: receivers[0] = scrvUSD RewardsHandler (dynamic weight, hard 50% cap = 5000 bps), receivers[1]/excess = Curve FeeCollector 0xa2Bcd1a4Efbd04B63cd03f5aFf2561106ebCCE00 (the veCRV burn pipeline). The fee share to scrvUSD is DYNAMIC: 5% floor (RewardsHandler minimum_weight=500/scaling=10000), 50% cap, TWA-weighted by (crvUSD-in-vault / crvUSD-circulating-supply); current weight ≈26% (2629/10000).</div><div class="arch-item">Yield delivery = DONATION + SELF-REPORT (no CowSwap into the vault). RewardsHandler.process_rewards() does `crvUSD.transfer(vault, balance)` then `vault.process_report(vault)` — crvUSD is donated to the vault and booked as profit on the vault&#x27;s own (self) strategy, then streamed into pricePerShare over profitMaxUnlockTime = 604800s (7 days). process_rewards()/take_snapshot() are PERMISSIONLESS; crvUSD sent to the RewardsHandler is irrecoverable (recover_erc20 rescues every token EXCEPT crvUSD) — it can only add yield, never remove principal.</div><div class="arch-item"><span class="arch-topic">Governance / authority:</span> role_manager = Curve DAO Ownership Agent (0x40907540…9968, Aragon Agent) — the SAME ultimate authority as crvUSD. Control flow: Curve Community/Ownership DAO vote → Aragon Voting → Aragon Agent → vault. Ownership-tier votes: 30% quorum, 51% support, 1-week voting window that cannot execute until the full week elapses (this is the &#x27;~7-day timelock&#x27; — a voting/execution delay, NOT a separate TimelockController). The deployer&#x27;s bootstrap admin was granted+revoked in the same block (clean handoff).</div><div class="arch-item">Operational roles are SPLIT and minimal (only 2 holders): RewardsHandler holds REPORTING+PROFIT_UNLOCK (the yield engine); a 2-of-5 Safe holds DEPOSIT_LIMIT+EMERGENCY (can pause deposits / shutdown WITHOUT a DAO vote). All 10 other Yearn V3 roles are UNASSIGNED — the strategy/accountant/withdraw-gate/debt powers are ungranted today.</div><div class="arch-item">scrvUSD PPS (pricePerShare / convertToAssets) is a SOFT, manipulable exchange rate — NOT a hardened oracle. The reward weight is set by a TWA whose snapshots are permissionless; ChainSecurity documents (and Curve ACCEPTS) that flashloan-sandwiched deposits/withdrawals can skew the TWA over many snapshots to game the yield RATE. This is a yield-rate manipulation, not a principal-theft vector — but any FiRM integration must NOT treat scrvUSD share-price growth as a trusted oracle input.</div><div class="arch-item">FiRM-lens observation context (2026-06-02): scrvUSD is the yield-bearing sibling of crvUSD, which was OFFBOARDED from Inverse FiRM on 2026-02-18 (GovernorMills #350) amid crvUSD peg instability + the Yield Basis 1B crvUSD credit line. scrvUSD is fully backed by and redeemable into crvUSD, so any crvUSD depeg / bad-debt event flows STRAIGHT THROUGH to scrvUSD principal — its dominant risk is INHERITED crvUSD backing risk, not vault-specific. The RWG is in an OBSERVATION PHASE for both assets; this recon/scan is an architecture-observation checkpoint, NOT a re-onboarding. See decisions[] + profiles/crvUSD.yaml.</div></div></details>
+  <details class="profile-section"><summary><strong>Architecture</strong><span class="section-sub">&mdash; how the asset works</span></summary><div class="arch-list"><div class="arch-item"><span class="arch-topic">Architectural shape:</span> UNMODIFIED Yearn V3 `VaultV3.vy` (Vyper 0.3.7, apiVersion 3.0.4, ERC-4626), deployed via the Yearn Vault Factory (<a class="arch-addr" href="https://etherscan.io/address/0x770d0d1fb036483ed4abb6d53c1c88fb277d812f" target="_blank" rel="noopener noreferrer">0x770d0d1fb036483ed4abb6d53c1c88fb277d812f</a>). NOT a proxy — immutable bytecode, no upgrade function (Etherscan Proxy=0). asset() = crvUSD (<a class="arch-addr" href="https://etherscan.io/address/0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E" target="_blank" rel="noopener noreferrer">0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E</a>). Token name &#x27;Savings crvUSD&#x27;, symbol &#x27;scrvUSD&#x27;, 18 decimals.</div><div class="arch-item">IDLE / DONATION vault — NOT strategy-allocating. On-chain (2026-06-02 recon): totalDebt()=0, get_default_queue()=[] (empty, no strategies ever registered — StrategyChanged history is empty), accountant()=0x0, deposit_limit_module()=0x0, withdraw_limit_module()=0x0. 100% of crvUSD sits idle in the vault (totalAssets≈totalIdle≈20.2M crvUSD at recon; pricePerShare≈1.10, TVL time-varying — scanner reads live). Curve&#x27;s own repo states the vault &#x27;doesn&#x27;t contain any strategies&#x27; and uses Yearn v3&#x27;s &#x27;report on self&#x27;. CONSEQUENCE: no external strategy custody, no strategy-loss vector, and redemptions are ALWAYS serviceable from idle — there is no withdrawal-freeze surface today.</div><div class="arch-item">Yield source = crvUSD BORROW (admin) FEES, not an external strategy. crvUSD minting-market controllers (9) accrue interest; the Curve FeeSplitter (<a class="arch-addr" href="https://etherscan.io/address/0x2dfd89449faFF8a532790667baB21Cf733C064f2" target="_blank" rel="noopener noreferrer">0x2dfd89449faFF8a532790667baB21Cf733C064f2</a>, v0.1.0) claims those fees (multiclaim, n_controllers=9) and splits crvUSD across receivers: receivers[0] = scrvUSD RewardsHandler (dynamic weight, hard 50% cap = 5000 bps), receivers[1]/excess = Curve FeeCollector <a class="arch-addr" href="https://etherscan.io/address/0xa2Bcd1a4Efbd04B63cd03f5aFf2561106ebCCE00" target="_blank" rel="noopener noreferrer">0xa2Bcd1a4Efbd04B63cd03f5aFf2561106ebCCE00</a> (the veCRV burn pipeline). The fee share to scrvUSD is DYNAMIC: 5% floor (RewardsHandler minimum_weight=500/scaling=10000), 50% cap, TWA-weighted by (crvUSD-in-vault / crvUSD-circulating-supply); current weight ≈26% (2629/10000).</div><div class="arch-item">Yield delivery = DONATION + SELF-REPORT (no CowSwap into the vault). RewardsHandler.process_rewards() does `crvUSD.transfer(vault, balance)` then `vault.process_report(vault)` — crvUSD is donated to the vault and booked as profit on the vault&#x27;s own (self) strategy, then streamed into pricePerShare over profitMaxUnlockTime = 604800s (7 days). process_rewards()/take_snapshot() are PERMISSIONLESS; crvUSD sent to the RewardsHandler is irrecoverable (recover_erc20 rescues every token EXCEPT crvUSD) — it can only add yield, never remove principal.</div><div class="arch-item"><span class="arch-topic">Governance / authority:</span> role_manager = Curve DAO Ownership Agent (0x40907540…9968, Aragon Agent) — the SAME ultimate authority as crvUSD. Control flow: Curve Community/Ownership DAO vote → Aragon Voting → Aragon Agent → vault. Ownership-tier votes: 30% quorum, 51% support, 1-week voting window that cannot execute until the full week elapses (this is the &#x27;~7-day timelock&#x27; — a voting/execution delay, NOT a separate TimelockController). The deployer&#x27;s bootstrap admin was granted+revoked in the same block (clean handoff).</div><div class="arch-item">Operational roles are SPLIT and minimal (only 2 holders): RewardsHandler holds REPORTING+PROFIT_UNLOCK (the yield engine); a 2-of-5 Safe holds DEPOSIT_LIMIT+EMERGENCY (can pause deposits / shutdown WITHOUT a DAO vote). All 10 other Yearn V3 roles are UNASSIGNED — the strategy/accountant/withdraw-gate/debt powers are ungranted today.</div><div class="arch-item">scrvUSD PPS (pricePerShare / convertToAssets) is a SOFT, manipulable exchange rate — NOT a hardened oracle. The reward weight is set by a TWA whose snapshots are permissionless; ChainSecurity documents (and Curve ACCEPTS) that flashloan-sandwiched deposits/withdrawals can skew the TWA over many snapshots to game the yield RATE. This is a yield-rate manipulation, not a principal-theft vector — but any FiRM integration must NOT treat scrvUSD share-price growth as a trusted oracle input.</div><div class="arch-item">FiRM-lens observation context (2026-06-02): scrvUSD is the yield-bearing sibling of crvUSD, which was OFFBOARDED from Inverse FiRM on 2026-02-18 (GovernorMills #350) amid crvUSD peg instability + the Yield Basis 1B crvUSD credit line. scrvUSD is fully backed by and redeemable into crvUSD, so any crvUSD depeg / bad-debt event flows STRAIGHT THROUGH to scrvUSD principal — its dominant risk is INHERITED crvUSD backing risk, not vault-specific. The RWG is in an OBSERVATION PHASE for both assets; this recon/scan is an architecture-observation checkpoint, NOT a re-onboarding. See decisions[] + profiles/crvUSD.yaml.</div></div><div class="arch-refs"><span class="arch-refs-label">Referenced material</span><a class="arch-ref-chip" href="https://etherscan.io/address/0x40907540d8a6c65c637785e8f8b742ae6b0b9968" target="_blank" rel="noopener noreferrer"><span class="arch-ref-tag">GOVERNANCE</span>Curve DAO Ownership Agent (Aragon Agent)</a><a class="arch-ref-chip" href="https://raw.githubusercontent.com/curvefi/scrvusd/main/audits/ChainSecurity_Curve_scrvUSD_audit.pdf" target="_blank" rel="noopener noreferrer"><span class="arch-ref-tag">AUDIT</span>ChainSecurity scrvUSD audit 2024-12-03</a><a class="arch-ref-chip" href="https://reports.chainsecurity.com/Yearn/ChainSecurity_Yearn_V3Vaults_Audit.pdf" target="_blank" rel="noopener noreferrer"><span class="arch-ref-tag">AUDIT</span>ChainSecurity Yearn V3 Vaults base audit 2023-05-04</a><a class="arch-ref-chip" href="https://github.com/yearn/yearn-security/blob/master/audits/20240601_YAcademy_Yearn_V3/06-2023-Yearn-Vault-V3_yAcademy_Reports.pdf" target="_blank" rel="noopener noreferrer"><span class="arch-ref-tag">AUDIT</span>yAcademy/yAudit Yearn V3 review 2023-07 (v3.0.1-beta)</a><a class="arch-ref-chip" href="https://reports.chainsecurity.com/Curve/ChainSecurity_Curve_FeeSplitter_Audit.pdf" target="_blank" rel="noopener noreferrer"><span class="arch-ref-tag">AUDIT</span>ChainSecurity Curve FeeSplitter audit 2024-09-25</a><a class="arch-ref-chip" href="https://resources.curve.finance/crvusd/scrvusd/" target="_blank" rel="noopener noreferrer"><span class="arch-ref-tag">DOCS</span>Curve Resources scrvUSD</a><a class="arch-ref-chip" href="https://docs.curve.finance/scrvusd/RewardsHandler/" target="_blank" rel="noopener noreferrer"><span class="arch-ref-tag">DOCS</span>Curve tech docs</a><a class="arch-ref-chip" href="https://resources.curve.finance/risks-security/risks/scrvusd/" target="_blank" rel="noopener noreferrer"><span class="arch-ref-tag">DOCS</span>Curve&#x27;s own stated scrvUSD risks</a><a class="arch-ref-chip" href="https://www.inverse.finance/governance/proposals/mills/350" target="_blank" rel="noopener noreferrer"><span class="arch-ref-tag">GOVERNANCE</span>Inverse GovernorMills #350 (2026-02-18)</a></div></details>
+  
   <details class="profile-section"><summary><strong>Function Interaction Paths</strong></summary><div style="margin-bottom:.5rem"><code>transfer_role_manager(addr) → accept_role_manager()</code> <span class="muted">(role_manager() = Curve DAO Ownership Agent)</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>2-step rotation of the META-AUTHORITY. A new role_manager can grant itself every operational role bit.</li><li>Currently held by the Curve DAO Agent → rotation requires a Curve Ownership vote (~7-day window).</li><li style="color:#fde68a;font-style:italic">⚠️ The ultimate control lever. A malicious/compromised role_manager could grant itself ADD_STRATEGY + DEBT + MAX_DEBT and route the idle crvUSD out (see next path). Likelihood is gated by Curve DAO governance (same trust as crvUSD), not a single key.</li></ul></div><div style="margin-bottom:.5rem"><code>add_strategy(s) → update_max_debt_for_strategy(s, X) → update_debt(s, X)</code> <span class="muted">(ADD_STRATEGY_MANAGER + MAX_DEBT_MANAGER + DEBT_MANAGER (all currently UNASSIGNED))</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Registers an ERC-4626 strategy (must have asset()==crvUSD) and moves idle crvUSD INTO it — the only path by which depositor crvUSD leaves the vault.</li><li>Today: totalDebt=0, no strategies, and these manager roles have NO holder → the path is ungranted + unused.</li><li style="color:#fde68a;font-style:italic">⚠️ The latent custody/withdrawal-risk path. Activating it requires role_manager (Curve DAO, ~7-day vote) to FIRST grant the strategy/debt roles, THEN add a strategy. A malicious or lossy strategy could impair principal. OBSERVATION-PHASE WATCH-ITEM: any strategy registration or role grant here is a material change.</li></ul></div><div style="margin-bottom:.5rem"><code>set_withdraw_limit_module(module)</code> <span class="muted">(WITHDRAW_LIMIT_MANAGER (currently UNASSIGNED; withdraw_limit_module = 0x0))</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Installs a module whose available_withdraw_limit() gates redemptions — a module returning 0 would BLOCK withdrawals.</li><li style="color:#fde68a;font-style:italic">⚠️ The only on-chain path to a redemption FREEZE on scrvUSD (FiRM-critical: liquidations must be able to exit scrvUSD→crvUSD). Currently no module is set and the role is unassigned → no freeze surface today. Activation requires a DAO role grant. OBSERVATION-PHASE WATCH-ITEM.</li></ul></div><div style="margin-bottom:.5rem"><code>shutdown_vault()</code> <span class="muted">(EMERGENCY_MANAGER = 2/5 Safe 0xe286…Dcf2)</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Irreversibly sets shutdown=true + deposit_limit=0 (freezes NEW deposits) and grants the caller DEBT_MANAGER.</li><li>Withdrawals/redemptions REMAIN OPEN — shutdown only pulls funds, never blocks exit.</li><li style="color:#fde68a;font-style:italic">⚠️ Deposit-freeze, exercisable by a 2/5 multisig WITHOUT a DAO vote. Low FiRM concern: principal exit is preserved (V3 emergency design does not pause withdrawals).</li></ul></div><div style="margin-bottom:.5rem"><code>set_deposit_limit(0) / set_deposit_limit_module(m)</code> <span class="muted">(DEPOSIT_LIMIT_MANAGER = 2/5 Safe 0xe286…Dcf2)</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Caps or halts new deposits (0 = no new deposits). Does not affect existing holders&#x27; redemptions.</li><li style="color:#fde68a;font-style:italic">⚠️ Inflow control by the 2/5 Safe without a DAO vote. Doesn&#x27;t touch principal exit. MEDIUM/LOW.</li></ul></div><div style="margin-bottom:.5rem"><code>setProfitMaxUnlockTime(t)</code> <span class="muted">(PROFIT_UNLOCK_MANAGER = RewardsHandler 0xe8D1…6F56)</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Controls the profit-unlock stream. Setting to 0 instantly unlocks all locked profit → immediate PPS jump; mis-setting enables yield-gaming (exit-before / enter-after a report).</li><li style="color:#fde68a;font-style:italic">⚠️ PPS-smoothness / yield-fairness lever, not a principal lever. Reinforces that scrvUSD PPS is a soft rate. Held by the RewardsHandler contract (whose RATE/admin roles are Curve-DAO-held).</li></ul></div><div style="margin-bottom:.5rem"><code>set_accountant(a)</code> <span class="muted">(ACCOUNTANT_MANAGER (currently UNASSIGNED; accountant = 0x0))</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Sets the fee assessor. A hostile accountant could charge fees (minted as shares = dilution) and pull approved refunds; process_report reentrancy was intentionally left enabled on the assumption the accountant is trusted.</li><li style="color:#fde68a;font-style:italic">⚠️ Latent fee/dilution + reentrancy-trust surface. Currently no accountant and the role is unassigned → no fees charged today. Activation requires a DAO grant. HIGH if activated.</li></ul></div><div style="margin-bottom:.5rem"><code>FeeSplitter.set_receivers(...) / receiver weight change</code> <span class="muted">(FeeSplitter.owner() = Curve DAO Ownership Admin (0x40907540…9968))</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Curve DAO can cut scrvUSD&#x27;s fee share to the 5% floor (or change the receiver set) — reduces scrvUSD APR.</li><li style="color:#fde68a;font-style:italic">⚠️ Upstream yield-rate lever (on the FeeSplitter dependency, not the vault). Affects yield, not principal. LOW for lenders.</li></ul></div><div style="margin-bottom:.5rem"><code>RewardsHandler RATE_MANAGER weight tuning: set_minimum_weight / set_scaling_factor / set_twa_window / set_twa_snapshot_dt / set_distribution_time (+ LENS_MANAGER set_stablecoin_lens)</code> <span class="muted">(RATE_MANAGER + LENS_MANAGER on RewardsHandler — both = Curve DAO Ownership Agent (0x40907540…9968), the SAME authority as role_manager)</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Tunes the DYNAMIC fee weight() the FeeSplitter reads (the 5%–50% share) and the profit-unlock distribution window — i.e. scrvUSD&#x27;s APR and PPS-smoothness. [discovered_by_scan + debrief 2026-06-03 — cycle-1 RewardsHandler full source read]</li><li>Confirms the fee-weight lever lives on BOTH sides: the FeeSplitter (cap/receivers, entry above) AND the RewardsHandler (the dynamic-weight formula params). Both gated by the same Curve DAO Agent.</li><li style="color:#fde68a;font-style:italic">⚠️ Vault-side yield-rate lever. Reinforces that scrvUSD PPS / APR is a SOFT, Curve-DAO-tunable + TWA-manipulable rate (do NOT use as a trusted oracle). YIELD, not principal — LOW for lenders. NOT enumerated as separate critical_parameters entries (see decisions[] &#x27;RewardsHandler yield-rate levers — documented as surface, not enumerated&#x27;).</li></ul></div></details>
   
   
   
-  <details id="sec-critical-params" class="profile-section"><summary><strong>🎚️ Critical Parameter Levers</strong></summary><p class="muted" style="margin:.25rem 0 .5rem 0;font-size:.78rem">6 on-chain parameter levers curated as high-impact for lender-side risk. Each are a singular setter / function call that flips the asset's risk surface — direct dilution, safety-mechanism closure, authority transfer, or oracle repointing.</p><div style="margin-bottom:.6rem"><code>transfer_role_manager(address role_manager)</code> <span class="badge badge-critical">🔴 CRITICAL</span> <span class="muted">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li><em>Role gate:</em> role_manager() = Curve DAO Ownership Agent 0x40907540d8a6C65c637785e8f8B742ae6b0b9968 (Aragon Agent)</li><li><em>Live current value (as of block 21,150,731):</em> <code>0x40907540d8a6C65c637785e8f8B742ae6b0b9968</code></li><li><em>Recorded changes:</em> 1 historical event(s); last setter <code>0x40907540d8a6C65c637785e8f8B742ae6b0b9968</code></li><li><em>Profile-declared value (verified at block 25,238,745):</em> <code>role_manager = Curve DAO Ownership Agent; future_role_manager = 0x0 (no pending transfer)</code></li><li><em>Threshold:</em> Any rotation hands the meta-authority (grant/revoke every role) to a new address.</li><li><em>Impact:</em> AUTHORITY / META (lender-critical capability). The root of the vault&#x27;s control tree. A captured role_manager can grant itself the strategy/debt roles and route idle crvUSD out, or grant a withdraw-limit module to freeze exits. Likelihood gated by Curve DAO Ownership vote (~7-day window) — the SAME governance as crvUSD. No separate timelock contract.</li></ul></div><div style="margin-bottom:.6rem"><code>add_strategy(address new_strategy, bool add_to_queue) + update_debt(address strategy, uint256 target_debt, uint256 max_loss)</code> <span class="badge badge-high">🟠 HIGH</span> <span class="muted">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li><em>Role gate:</em> ADD_STRATEGY_MANAGER + DEBT_MANAGER (both currently UNASSIGNED — no holder)</li><li><em>Profile-declared value (verified at block 25,238,745):</em> <code>No strategies registered (get_default_queue=[], totalDebt=0). Manager roles unassigned. The custody-flow path is ungranted + unused.</code></li><li><em>Threshold:</em> Registering a strategy + allocating debt is the ONLY path by which depositor crvUSD leaves the idle vault.</li><li><em>Impact:</em> CUSTODY / principal (lender-HIGH if activated). A malicious or lossy strategy could impair principal; force_revoke_strategy can realize a strategy loss onto the vault (PPS hit). Currently inert — requires a Curve DAO role grant (~7-day vote) to even begin. OBSERVATION-PHASE WATCH-ITEM: flag any StrategyChanged(ADDED) or RoleSet granting these roles.</li></ul></div><div style="margin-bottom:.6rem"><code>set_withdraw_limit_module(address withdraw_limit_module)</code> <span class="badge badge-high">🟠 HIGH</span> <span class="muted">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li><em>Role gate:</em> WITHDRAW_LIMIT_MANAGER (currently UNASSIGNED)</li><li><em>Profile-declared value (verified at block 25,238,745):</em> <code>withdraw_limit_module = 0x0 (none). Role unassigned. Redemptions are unconditionally serviceable from idle crvUSD.</code></li><li><em>Threshold:</em> Installing a module whose available_withdraw_limit() returns 0 would block redemptions.</li><li><em>Impact:</em> REDEMPTION FREEZE (lender-HIGH if activated). The only on-chain path to halt scrvUSD→crvUSD exit — directly relevant to FiRM liquidation. No freeze surface today (no module, role unassigned). Activation requires a DAO role grant. OBSERVATION-PHASE WATCH-ITEM.</li></ul></div><div style="margin-bottom:.6rem"><code>shutdown_vault()</code> <span class="badge badge-info">🟡 MEDIUM</span> <span class="muted">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li><em>Role gate:</em> EMERGENCY_MANAGER = 2/5 Gnosis Safe 0xe286b81d16FC7e87eD9dc2a80dd93b1816F4Dcf2</li><li><em>Profile-declared value (verified at block 25,238,745):</em> <code>isShutdown = False</code></li><li><em>Threshold:</em> Single call irreversibly freezes new deposits (deposit_limit→0). Withdrawals remain open.</li><li><em>Impact:</em> PAUSE (deposit-side only; lender-MEDIUM). Exercisable by a 2/5 multisig WITHOUT a DAO vote or delay. Principal EXIT is preserved (V3 does not pause withdrawals), so low FiRM-liquidation concern; surfaced because emergency authority sits in a multisig of EOA signers outside the DAO gate.</li></ul></div><div style="margin-bottom:.6rem"><code>setProfitMaxUnlockTime(uint256 new_profit_max_unlock_time)</code> <span class="badge badge-info">🟡 MEDIUM</span> <span class="muted">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li><em>Role gate:</em> PROFIT_UNLOCK_MANAGER = RewardsHandler 0xe8D1e2531761406AF1615a6764b0d5fF52736F56</li><li><em>Live current value:</em> <code>604800</code></li><li><em>Profile-declared value (verified at block 25,238,745):</em> <code>profitMaxUnlockTime = 604800 (7 days)</code></li><li><em>Threshold:</em> 0 instantly unlocks all locked profit (PPS jump); too-small values enable yield-gaming (exit/enter around reports).</li><li><em>Impact:</em> PPS / yield-fairness (lender-MEDIUM). Not a principal lever. Reinforces that scrvUSD pricePerShare is a SOFT, manipulable rate — do NOT use as a trusted oracle. Held by the RewardsHandler contract (RATE/admin roles Curve-DAO-held).</li></ul></div><div style="margin-bottom:.6rem"><code>set_accountant(address new_accountant)</code> <span class="badge badge-info">🟡 MEDIUM</span> <span class="muted">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li><em>Role gate:</em> ACCOUNTANT_MANAGER (currently UNASSIGNED)</li><li><em>Profile-declared value (verified at block 25,238,745):</em> <code>accountant = 0x0 (no accountant; no fees charged at the vault level)</code></li><li><em>Threshold:</em> Setting a hostile accountant enables fee minting (share dilution) + refund pulls; process_report reentrancy is intentionally enabled on accountant-trust.</li><li><em>Impact:</em> FEE / dilution (lender-HIGH if activated). Currently inert (no accountant, role unassigned). Activation requires a DAO grant. The audited trust model assumes the accountant is fully trusted and holds no other role.</li></ul></div></details>
+  
+  
+  <details id="sec-critical-params" class="profile-section"><summary><strong>🎚️ Critical Parameter Levers</strong><span class="section-sub">&mdash; the one-tx risk levers to watch</span></summary><p class="muted" style="margin:.25rem 0 .5rem 0;font-size:.78rem">6 on-chain parameter levers curated as high-impact for lender-side risk. Each is a singular setter / function call that flips the asset's risk surface — direct dilution, safety-mechanism closure, authority transfer, or oracle repointing.</p><div class="lvr-list"><div class="lvr-card lvr-critical"><div class="lvr-head"><span class="item-num">1</span><code class="lvr-fn">transfer_role_manager(address role_manager)</code> <span class="badge badge-critical">🔴 CRITICAL</span><span class="lvr-loc">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span></div><div class="lvr-fields"><div class="lvr-field"><span class="lvr-label">Role gate</span><div class="lvr-value">role_manager() = Curve DAO Ownership Agent 0x40907540d8a6C65c637785e8f8B742ae6b0b9968 (Aragon Agent)</div></div><div class="lvr-field"><span class="lvr-label">Live current value (as of block 21,150,731)</span><div class="lvr-value"><code>0x40907540d8a6C65c637785e8f8B742ae6b0b9968</code><br><span class="muted" style="font-size:.78rem">1 recorded change(s); last setter <code>0x40907540d8a6C65c637785e8f8B742ae6b0b9968</code></span></div></div><div class="lvr-field"><span class="lvr-label">Profile-declared value (verified at block 25,238,745)</span><div class="lvr-value"><code>role_manager = Curve DAO Ownership Agent; future_role_manager = 0x0 (no pending transfer)</code></div></div><div class="lvr-field"><span class="lvr-label">Threshold</span><div class="lvr-value">Any rotation hands the meta-authority (grant/revoke every role) to a new address.</div></div><div class="lvr-field lvr-field--emphasis"><span class="lvr-label">Impact</span><div class="lvr-value">AUTHORITY / META (lender-critical capability). The root of the vault&#x27;s control tree. A captured role_manager can grant itself the strategy/debt roles and route idle crvUSD out, or grant a withdraw-limit module to freeze exits. Likelihood gated by Curve DAO Ownership vote (~7-day window) — the SAME governance as crvUSD. No separate timelock contract.</div></div></div></div><div class="lvr-card lvr-high"><div class="lvr-head"><span class="item-num">2</span><code class="lvr-fn">add_strategy(address new_strategy, bool add_to_queue) + update_debt(address strategy, uint256 target_debt, uint256 max_loss)</code> <span class="badge badge-high">🟠 HIGH</span><span class="lvr-loc">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span></div><div class="lvr-fields"><div class="lvr-field"><span class="lvr-label">Role gate</span><div class="lvr-value">ADD_STRATEGY_MANAGER + DEBT_MANAGER (both currently UNASSIGNED — no holder)</div></div><div class="lvr-field"><span class="lvr-label">Profile-declared value (verified at block 25,238,745)</span><div class="lvr-value"><code>No strategies registered (get_default_queue=[], totalDebt=0). Manager roles unassigned. The custody-flow path is ungranted + unused.</code></div></div><div class="lvr-field"><span class="lvr-label">Threshold</span><div class="lvr-value">Registering a strategy + allocating debt is the ONLY path by which depositor crvUSD leaves the idle vault.</div></div><div class="lvr-field lvr-field--emphasis"><span class="lvr-label">Impact</span><div class="lvr-value">CUSTODY / principal (lender-HIGH if activated). A malicious or lossy strategy could impair principal; force_revoke_strategy can realize a strategy loss onto the vault (PPS hit). Currently inert — requires a Curve DAO role grant (~7-day vote) to even begin. OBSERVATION-PHASE WATCH-ITEM: flag any StrategyChanged(ADDED) or RoleSet granting these roles.</div></div></div></div><div class="lvr-card lvr-high"><div class="lvr-head"><span class="item-num">3</span><code class="lvr-fn">set_withdraw_limit_module(address withdraw_limit_module)</code> <span class="badge badge-high">🟠 HIGH</span><span class="lvr-loc">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span></div><div class="lvr-fields"><div class="lvr-field"><span class="lvr-label">Role gate</span><div class="lvr-value">WITHDRAW_LIMIT_MANAGER (currently UNASSIGNED)</div></div><div class="lvr-field"><span class="lvr-label">Profile-declared value (verified at block 25,238,745)</span><div class="lvr-value"><code>withdraw_limit_module = 0x0 (none). Role unassigned. Redemptions are unconditionally serviceable from idle crvUSD.</code></div></div><div class="lvr-field"><span class="lvr-label">Threshold</span><div class="lvr-value">Installing a module whose available_withdraw_limit() returns 0 would block redemptions.</div></div><div class="lvr-field lvr-field--emphasis"><span class="lvr-label">Impact</span><div class="lvr-value">REDEMPTION FREEZE (lender-HIGH if activated). The only on-chain path to halt scrvUSD→crvUSD exit — directly relevant to FiRM liquidation. No freeze surface today (no module, role unassigned). Activation requires a DAO role grant. OBSERVATION-PHASE WATCH-ITEM.</div></div></div></div><div class="lvr-card lvr-medium"><div class="lvr-head"><span class="item-num">4</span><code class="lvr-fn">shutdown_vault()</code> <span class="badge badge-info">🟡 MEDIUM</span><span class="lvr-loc">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span></div><div class="lvr-fields"><div class="lvr-field"><span class="lvr-label">Role gate</span><div class="lvr-value">EMERGENCY_MANAGER = 2/5 Gnosis Safe 0xe286b81d16FC7e87eD9dc2a80dd93b1816F4Dcf2</div></div><div class="lvr-field"><span class="lvr-label">Profile-declared value (verified at block 25,238,745)</span><div class="lvr-value"><code>isShutdown = False</code></div></div><div class="lvr-field"><span class="lvr-label">Threshold</span><div class="lvr-value">Single call irreversibly freezes new deposits (deposit_limit→0). Withdrawals remain open.</div></div><div class="lvr-field lvr-field--emphasis"><span class="lvr-label">Impact</span><div class="lvr-value">PAUSE (deposit-side only; lender-MEDIUM). Exercisable by a 2/5 multisig WITHOUT a DAO vote or delay. Principal EXIT is preserved (V3 does not pause withdrawals), so low FiRM-liquidation concern; surfaced because emergency authority sits in a multisig of EOA signers outside the DAO gate.</div></div></div></div><div class="lvr-card lvr-medium"><div class="lvr-head"><span class="item-num">5</span><code class="lvr-fn">setProfitMaxUnlockTime(uint256 new_profit_max_unlock_time)</code> <span class="badge badge-info">🟡 MEDIUM</span><span class="lvr-loc">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span></div><div class="lvr-fields"><div class="lvr-field"><span class="lvr-label">Role gate</span><div class="lvr-value">PROFIT_UNLOCK_MANAGER = RewardsHandler 0xe8D1e2531761406AF1615a6764b0d5fF52736F56</div></div><div class="lvr-field"><span class="lvr-label">Live current value</span><div class="lvr-value"><code>604800</code></div></div><div class="lvr-field"><span class="lvr-label">Profile-declared value (verified at block 25,238,745)</span><div class="lvr-value"><code>profitMaxUnlockTime = 604800 (7 days)</code></div></div><div class="lvr-field"><span class="lvr-label">Threshold</span><div class="lvr-value">0 instantly unlocks all locked profit (PPS jump); too-small values enable yield-gaming (exit/enter around reports).</div></div><div class="lvr-field lvr-field--emphasis"><span class="lvr-label">Impact</span><div class="lvr-value">PPS / yield-fairness (lender-MEDIUM). Not a principal lever. Reinforces that scrvUSD pricePerShare is a SOFT, manipulable rate — do NOT use as a trusted oracle. Held by the RewardsHandler contract (RATE/admin roles Curve-DAO-held).</div></div></div></div><div class="lvr-card lvr-medium"><div class="lvr-head"><span class="item-num">6</span><code class="lvr-fn">set_accountant(address new_accountant)</code> <span class="badge badge-info">🟡 MEDIUM</span><span class="lvr-loc">on <a href="#c-0x0655977feb2f289a4ab78af67bab0d17aab84367">scrvUSD (0x0655977FEb2f289A4aB78af67BAB0d17aAb84367)</a></span></div><div class="lvr-fields"><div class="lvr-field"><span class="lvr-label">Role gate</span><div class="lvr-value">ACCOUNTANT_MANAGER (currently UNASSIGNED)</div></div><div class="lvr-field"><span class="lvr-label">Profile-declared value (verified at block 25,238,745)</span><div class="lvr-value"><code>accountant = 0x0 (no accountant; no fees charged at the vault level)</code></div></div><div class="lvr-field"><span class="lvr-label">Threshold</span><div class="lvr-value">Setting a hostile accountant enables fee minting (share dilution) + refund pulls; process_report reentrancy is intentionally enabled on accountant-trust.</div></div><div class="lvr-field lvr-field--emphasis"><span class="lvr-label">Impact</span><div class="lvr-value">FEE / dilution (lender-HIGH if activated). Currently inert (no accountant, role unassigned). Activation requires a DAO grant. The audited trust model assumes the accountant is fully trusted and holds no other role.</div></div></div></div></div></details>
 </div>
 
   <div id="contracts">
@@ -666,6 +809,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   
   
   
+  
   <table class="members-table">
     <tbody>
       <tr><td style="width:140px"><strong>Current Value</strong></td><td><code>115792089237316195423570985008687907853269984665640564039457584007913129639935 (115,792,089,237,316,203,707,617,735,395,386,539,918,674,240,093,853,421,928,448.000000e18)</code></td></tr>
@@ -684,6 +828,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     <code style="color:#60a5fa;font-size:.95rem">deposit_limit_module</code>
     <span style="font-size:.65rem;padding:1px 5px;margin-right:3px;border-radius:3px;background:#4b556322;color:#4b5563">⚙️CONFIG</span><span style="color:#60a5fa;font-weight:600"> ❄️ DORMANT</span>
   </div>
+  
   
   
   
@@ -708,6 +853,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   
   
   
+  
   <table class="members-table">
     <tbody>
       <tr><td style="width:140px"><strong>Current Value</strong></td><td><code>604800</code></td></tr>
@@ -726,6 +872,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     <code style="color:#60a5fa;font-size:.95rem">role_manager</code>
     
   </div>
+  
   
   
   
@@ -750,6 +897,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   <div style="padding:.5rem;margin:.5rem 0;border-left:3px solid #dc2626;background:rgba(220,38,38,0.08);font-size:.85rem">🔴 <strong>Silent setter</strong> — no change event emitted. History reconstructed from calldata (txlist, Safe, Timelock, Governor); pre-governance eras may be missing.</div>
   
   
+  
   <table class="members-table">
     <tbody>
       
@@ -769,6 +917,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     <span style="font-size:.65rem;padding:1px 5px;margin-right:3px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span><span style="color:#60a5fa;font-weight:600"> ❄️ DORMANT</span><span class="badge badge-critical" style="margin-left:.35rem">🔴 SILENT (no event)</span>
   </div>
   <div style="padding:.5rem;margin:.5rem 0;border-left:3px solid #dc2626;background:rgba(220,38,38,0.08);font-size:.85rem">🔴 <strong>Silent setter</strong> — no change event emitted. History reconstructed from calldata (txlist, Safe, Timelock, Governor); pre-governance eras may be missing.</div>
+  
   
   
   <table class="members-table">
@@ -803,7 +952,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   
   
   
-  <div class="roles-container" id="c-0x40907540d8a6c65c637785e8f8b742ae6b0b9968-roles"><div style="padding:.6rem 1rem;margin-bottom:.75rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;font-size:.85rem">🔒 <strong>Immutable References:</strong> <code>getEVMScriptRegistry()</code> → <a class="addr-link" href="https://etherscan.io/address/0x1b13e8E7b85b2F92CA4436F98F88CE169f63D567" target="_blank" rel="noopener">AppProxyPinned <span class="ext-icon">↗</span></a>, <code>kernel()</code> → <a class="addr-link" href="https://etherscan.io/address/0xad06868167BC5Ac5cFcbEf2CAFa82bc76961D72d" target="_blank" rel="noopener">KernelProxy <span class="ext-icon">↗</span></a></div>
+  <div class="roles-container" id="c-0x40907540d8a6c65c637785e8f8b742ae6b0b9968-roles"><div style="padding:.6rem 1rem;margin-bottom:.75rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;font-size:.85rem">🔒 <strong>Immutable References:</strong> <code>kernel()</code> → <a class="addr-link" href="https://etherscan.io/address/0xad06868167BC5Ac5cFcbEf2CAFa82bc76961D72d" target="_blank" rel="noopener">KernelProxy <span class="ext-icon">↗</span></a>, <code>getEVMScriptRegistry()</code> → <a class="addr-link" href="https://etherscan.io/address/0x1b13e8E7b85b2F92CA4436F98F88CE169f63D567" target="_blank" rel="noopener">AppProxyPinned <span class="ext-icon">↗</span></a></div>
 <div class="role-card risk-border-low">
   <div class="role-header">
     <span class="role-name">upgradeability (Proxy (ERC-1967))</span>
@@ -858,7 +1007,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   
   
   
-  <div class="roles-container" id="c-0xe8d1e2531761406af1615a6764b0d5ff52736f56-roles"><div style="padding:.6rem 1rem;margin-bottom:.75rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;font-size:.85rem">🔒 <strong>Immutable References:</strong> <code>stablecoinLens()</code> → <a class="addr-link" href="https://etherscan.io/address/0xe24e2dB9f6Bb40bBe7c1C025bc87104F5401eCd7" target="_blank" rel="noopener">StablecoinLens <span class="ext-icon">↗</span></a>, <code>vault()</code> → <a class="addr-link" href="https://etherscan.io/address/0x0655977FEb2f289A4aB78af67BAB0d17aAb84367" target="_blank" rel="noopener">scrvUSD (Yearn V3 Vault) <span class="ext-icon">↗</span></a>, <code>stablecoin_lens()</code> → <a class="addr-link" href="https://etherscan.io/address/0xe24e2dB9f6Bb40bBe7c1C025bc87104F5401eCd7" target="_blank" rel="noopener">StablecoinLens <span class="ext-icon">↗</span></a></div>
+  <div class="roles-container" id="c-0xe8d1e2531761406af1615a6764b0d5ff52736f56-roles"><div style="padding:.6rem 1rem;margin-bottom:.75rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;font-size:.85rem">🔒 <strong>Immutable References:</strong> <code>stablecoin_lens()</code> → <a class="addr-link" href="https://etherscan.io/address/0xe24e2dB9f6Bb40bBe7c1C025bc87104F5401eCd7" target="_blank" rel="noopener">StablecoinLens <span class="ext-icon">↗</span></a>, <code>vault()</code> → <a class="addr-link" href="https://etherscan.io/address/0x0655977FEb2f289A4aB78af67BAB0d17aAb84367" target="_blank" rel="noopener">scrvUSD (Yearn V3 Vault) <span class="ext-icon">↗</span></a>, <code>stablecoinLens()</code> → <a class="addr-link" href="https://etherscan.io/address/0xe24e2dB9f6Bb40bBe7c1C025bc87104F5401eCd7" target="_blank" rel="noopener">StablecoinLens <span class="ext-icon">↗</span></a></div>
 <div class="role-card risk-border-low">
   <div class="role-header">
     <span class="role-name">DEFAULT_ADMIN_ROLE</span>
@@ -997,8 +1146,8 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
 <table class="members-table" style="margin-bottom:.75rem">
   <thead><tr><th>Source</th><th>Status</th></tr></thead>
   <tbody>
-    <tr><td>OFAC SDN</td><td>✅ OFAC SDN — 97 ETH addresses, cache: 2026-06-29</td></tr>
-    <tr><td>Chainalysis</td><td>✅ Chainalysis — multi-regime (OFAC, EU, UN + 15 regimes)</td></tr>
+    <tr><td>OFAC SDN</td><td>✅ OFAC SDN — 127 ETH addresses, cache: 2026-12-21</td></tr>
+    <tr><td>Chainalysis</td><td>— <em>Chainalysis not configured</em> (no API key; add <code>--chainalysis-key</code>)</td></tr>
     <tr><td><strong>Result</strong></td>
         <td>12 addresses screened · ✅ 0 flagged</td></tr>
   </tbody>
@@ -1034,14 +1183,29 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   var linkByHash = {};
   links.forEach(function(a){ linkByHash[a.getAttribute('href').slice(1)] = a; });
 
+  // Collapsible "context" contract groups (external deps / shared infra).
+  // Clicking the group header toggles it. Labels are <div>s (not anchors), so
+  // this never interferes with the scroll-spy, which only tracks <a href="#">.
+  Array.prototype.slice.call(
+    toc.querySelectorAll('.toc-group.ctx > .toc-group-label')
+  ).forEach(function(lbl){
+    lbl.addEventListener('click', function(){
+      lbl.parentNode.classList.toggle('collapsed');
+    });
+  });
+
   var active = null;
   var sidebarScrollTimer = null;
+  var clickSuppressUntil = 0;   // suppress sidebar auto-scroll right after a nav click
   function scrollSidebarToActive(){
     // Only scrolls the .toc element itself — never the main document.
     // Called on a debounced timer (80ms after scroll stops) so rapid
     // active-link changes across short cards don't queue multiple
     // overlapping smooth scrolls. A 40px buffer prevents fiddly
     // re-scrolls when the active link is near the viewport edge.
+    // Skipped right after a nav click — the clicked link is already in view,
+    // so scrolling the sidebar too would animate both places at once.
+    if (Date.now() < clickSuppressUntil) return;
     if (!active || !linkByHash[active]) return;
     var el = linkByHash[active];
     var r = el.getBoundingClientRect();
@@ -1065,6 +1229,14 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     if (id && linkByHash[id]) {
       var el = linkByHash[id];
       el.classList.add('active');
+
+      // If the active card lives inside a collapsed context group, open that
+      // group so the highlighted link is visible and the sidebar auto-scroll
+      // can measure its real position (fixes the "active link is hidden" case).
+      if (el.closest) {
+        var ctxGrp = el.closest('.toc-group.ctx');
+        if (ctxGrp) ctxGrp.classList.remove('collapsed');
+      }
 
       // If the matched link is a sub-section anchor nested inside a contract
       // item (e.g. "#c-0x...-roles"), also mark the parent contract's top
@@ -1147,10 +1319,21 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   }, {passive: true});
   updateActive();
 
-  // Close mobile drawer after navigation.
+  // Nav-link click: jump straight to the target (instant, no smooth body-scroll)
+  // and DON'T auto-scroll the sidebar — the clicked link is already in view, so
+  // animating both places reads as busy. Instant placement is cleaner for a TOC.
   toc.addEventListener('click', function(ev){
-    var a = ev.target.closest('a');
+    var a = ev.target.closest('a[href^="#"]');
     if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var target = document.getElementById(id);
+    if (target) {
+      ev.preventDefault();
+      clickSuppressUntil = Date.now() + 500;   // skip sidebar auto-scroll briefly
+      target.scrollIntoView({behavior: 'instant', block: 'start'});
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+      setActive(id);
+    }
     if (window.innerWidth <= 1100) toc.classList.remove('open');
   });
 

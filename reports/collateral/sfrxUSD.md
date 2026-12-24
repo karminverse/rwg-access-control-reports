@@ -12,8 +12,8 @@
 | Pausable | — |
 | ERC-4626 Vault | ✅ Underlying: `0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29` |
 | Control Surface | — |
-| Scan Integrity | ✅ No issues detected |
-| Report Date | 2026-06-29 21:55 UTC |
+| Scan Integrity | ⚠️ **2 issue(s) — see Scan Integrity section** |
+| Report Date | 2026-12-21 18:26 UTC |
 
 ### Surface Summary
 
@@ -21,17 +21,15 @@
 |---|---:|
 | Contracts | 8 |
 | Role slots | 14 |
-| Privileged Fns | 28 |
+| Privileged Fns | 34 |
 | EOA Holders | 0 |
 | Critical Roles | 2 ⚠️ |
 
 ## Changes Since Last Scan
 
-> Comparing **2026-06-22T15:43:54Z** (block 25374098) → **2026-06-29T21:54:57Z** (block 25426135).
+> Comparing **2026-12-14T19:36:45Z** (block 26630612) → **2026-12-21T18:26:22Z** (block 26680487).
 
-### Analyst Focus Areas
-- ➕ New: HIGH::Observed: supply authority chain on Timelock
-- ➖ Resolved (no longer surfaced): HIGH::Observed: supply authority chain on Safe
+> ✅ No changes to roles, parameters, contracts, or findings.
 
 
 ## 📋 Protocol Context
@@ -54,6 +52,10 @@
 - EIP-3009 + EIP-2612 permit support for gasless transfers and approvals
 - DEPRECATED__timelockAddress (immutable) points to 3/5 Safe; timelockAddress (immutable) points to 3/6 Safe
 - **Signer note (informational):** Safe 3/5 and Safe 3/6 use overlapping EOA signers, many with high on-chain activity (hot wallets). This is shared Frax operational governance — documented for context, not flagged as a finding.
+
+**Referenced material**
+
+- **[DOCS]** [Frax Finance documentation](https://docs.frax.finance)
 
 </details>
 
@@ -106,11 +108,14 @@
 5. [EOA Exposure Summary](#eoa-exposure-summary)
 6. [✅ Scan Integrity](#scan-integrity)
 
-## Analyst Focus Areas
+## Analyst Focus Areas &nbsp;&nbsp;☑ Profile reviewed
 
 > **Observational findings — not risk determinations.** Each item below is a focus point for the Risk Analyst to interpret against collateralization context and the protocol's stated intent. Attention levels (CRITICAL / HIGH / LOW) reflect the scanner's heuristic weight — not a realized risk to FiRM. These observations support future risk assessments; they do not constitute one.
 
-> **3 critical-attention** and **10 high-attention** observation(s) across 8 contract(s).
+> **3 critical-attention** and **12 high-attention** observation(s) across 8 contract(s).
+
+<details>
+<summary><strong>View findings (collapsed — profile reviewed)</strong></summary>
 
 
 ### 🔴 CRITICAL (3)
@@ -119,21 +124,35 @@
 - 🔴 [**Observed: upgrade surfaced new inflationary/upgrade authority on SfrxUSD**](#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6) — Upgrade on 2025-09-02 (+13/-4 fn) [+SUPPLY | +ACCESS_CONTROL | -SUPPLY]. Access-control primitives: added `addMinter`, `removeMinter`. Review the Upgrade History table to verify intent.
 - 🔴 [**Observed: upgrade surfaced new access-control authority on FraxOFTMintableAdapterUpgradeable**](#c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126) — Upgrade on 2025-02-04 (+6/-0 fn) [+ACCESS_CONTROL]. Access-control primitives: added `renounceOwnership`, `transferOwnership`. Review the Upgrade History table to verify intent.
 
-### 🟠 HIGH (10)
+### 🟠 HIGH (12)
 
-- 🟠 [**Observed: Gnosis Safe 3/5 controls both admin and upgrades**](#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6) — `0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27` holds admin + upgrade authority across FraxOFTMintableAdapterUpgradeable, ProxyAdmin, SfrxUSD — single entity controls full stack. Verify governance design.
-- 💰 **Observed: 2 role(s) with supply-altering capability** — Supply-altering surface detected: `minter()` on SfrxUSD, `timelockAddress()` on SfrxUSD. Assess each holder's custody and governance.
+- 🟠 **Observed: Gnosis Safe 3/5 controls both admin and upgrades** — `0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27` holds admin + upgrade authority across FraxOFTMintableAdapterUpgradeable, ProxyAdmin, SfrxUSD — single entity controls full stack. Verify governance design.
+
+<details>
+<summary>💰 **Observed: 2 role(s) with supply-altering capability** — Supply-altering surface — assess each holder's custody and governance. Expand for all roles (each links to its contract card).</summary>
+
+- 💰 [**`minter()` on SfrxUSD**](#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6) — 0xcf62...c5b6 — 2 holders — open the role card for holder identities & admin chain.
+- 💰 [**`timelockAddress()` on SfrxUSD**](#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6) — 0xcf62...c5b6 — held by 0x4b45...1Bc1 — open the role card for holder identities & admin chain.
+
+</details>
+
 - 🚦 **Observed: no observable pause mechanism for supply** — Supply-altering surface detected on `SfrxUSD` but no PAUSE-capable role or pause()/unpause() ABI declaration was found across any in-scope contract. In an incident, there is no on-chain path to halt new issuance. Verify whether this is intentional (e.g. supply gated at a higher-level Fed or Custodian contract) or an oversight.
 - 🔗 [**Observed: supply authority chain on FraxOFTMintableAdapterUpgradeable**](#c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126) — Chain: SfrxUSD → `minter()` → FraxOFTMintableAdapterUpgradeable. Controlled by: `endpoint()`, `owner()`, `upgradeability (TransparentUpgradeable)`. Assess custody — compromise of this chain could affect root token supply.
 - 🔗 [**Observed: supply authority chain on GnosisSafeL2**](#c-0xb898ad2976b4d8f2e21521c9db16b7497825e503) — Chain: SfrxUSD → `minter()` → GnosisSafeL2. Controlled by: `Safe Owners (4/7 required)`. Assess custody — compromise of this chain could affect root token supply.
-- 🔗 [**Observed: supply authority chain on Timelock**](#c-0xb898ad2976b4d8f2e21521c9db16b7497825e503) — Chain: SfrxUSD → `minter()` → Timelock. Controlled by: `admin()`. Assess custody — compromise of this chain could affect root token supply.
-- ⚠️ [**No Timelock in admin chain: `timelockAddress()` on SfrxUSD**](#c-0xb898ad2976b4d8f2e21521c9db16b7497825e503) — `timelockAddress()` has SUPPLY capability and is held by: `0x4b45...1Bc1` (Safe). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
+- 🔗 [**Observed: supply authority chain on Safe**](#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6) — Chain: SfrxUSD → `minter()` → Safe. Controlled by: `Safe Owners (3/6 required)`. Assess custody — compromise of this chain could affect root token supply.
 
 <details>
-<summary>🔄 **2 volatile parameter(s) observed across 1 contract(s) (≥5 historical changes each)** — Operational tempo signal — high-velocity setters indicate active governance maintenance, oracle keepers, or routinely-tuned risk parameters. Expand to review each parameter's change count and current value; assess against the protocol's stated intent.</summary>
+<summary>🔓 **1 No-Timelock-in-admin-chain supply finding(s) across 1 contract(s)** — Supply-capable roles with no Timelock in the direct admin chain — a supply-altering call can land in one block once the holder's governance threshold is met. Expand to review each role + holder and verify whether it is a real supply path or a transitive getter-pointer edge. FiRM-lens: no analyst-observable buffer between decision and action.</summary>
 
-- 🔄 [**Observed: volatile parameter `pricePerShareIncPerSecond` on SfrxUSD**](#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6) — `setPricePerShareIncPerSecond(uint256 _newPricePerShareIncPerSecond)` changed 22 times. Current value: `1197911451`. Assess change pattern.
-- 🔄 [**Observed: volatile parameter `addMinter` on SfrxUSD**](#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6) — `addMinter(address minter_address)` changed 7 times. Current value: ``. Assess change pattern.
+- ⚠️ [**No Timelock in admin chain: `timelockAddress()` on SfrxUSD**](#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6) — `timelockAddress()` has SUPPLY capability and is held by: `0x4b45...1Bc1` (Safe). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
+
+</details>
+
+
+<details>
+<summary>🔄 **1 volatile parameter(s) observed across 1 contract(s) (≥5 historical changes each)** — Operational tempo signal — high-velocity setters indicate active governance maintenance, oracle keepers, or routinely-tuned risk parameters. Expand to review each parameter's change count and current value; assess against the protocol's stated intent.</summary>
+
+- 🔄 [**Observed: volatile parameter `pricePerShareIncPerSecond` on SfrxUSD**](#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6) — `setPricePerShareIncPerSecond(uint256 _newPricePerShareIncPerSecond)` changed 26 times. Current value: `1516911764`. Assess change pattern.
 
 </details>
 
@@ -142,6 +161,9 @@
 
 - 🟢 [**Observed: upgrade large non-privileged surface change on SfrxUSD**](#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6) — Upgrade on 2026-01-26 (+9/-1 fn). Review the Upgrade History table to verify intent.
 - 🟢 [**Observed: upgrade large non-privileged surface change on FraxOFTMintableAdapterUpgradeable**](#c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126) — Upgrade on 2025-10-16 (+6/-1 fn). Review the Upgrade History table to verify intent.
+
+</details>
+
 
 > **Standard review checklist:** Verify role-holder identities, timelock delays, multisig quorum and signers, upgrade-path custody, and parameter bounds against current protocol spec — regardless of findings above.
 
@@ -2756,11 +2778,11 @@
 
 | Signer | Type | Owner Since | Notes |
 |---|---|---|---|
-| `0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2` | EOA ⚠️ Hot wallet (1,993 txs) | 2022-08-21 | EOA |
-| `0xcbc616D595D38483e6AdC45C7E426f44bF230928` | EOA ⚠️ Hot wallet (1,092 txs) | 2024-03-06 | EOA |
-| `0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e` | EOA ⚠️ Hot wallet (2,122 txs) | — | EOA |
+| `0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2` | EOA ⚠️ Hot wallet (2,200 txs) | 2022-08-21 | EOA |
+| `0xcbc616D595D38483e6AdC45C7E426f44bF230928` | EOA ⚠️ Hot wallet (1,308 txs) | 2024-03-06 | EOA |
+| `0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e` | EOA ⚠️ Hot wallet (2,171 txs) | — | EOA |
 | `0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228` | EOA | 2024-03-05 | EOA |
-| `0x6e74053a3798e0fC9a9775F7995316b27f21c4D2` | EOA ⚠️ Hot wallet (4,940 txs) | 2025-02-08 | EOA |
+| `0x6e74053a3798e0fC9a9775F7995316b27f21c4D2` | EOA ⚠️ Hot wallet (5,710 txs) | 2025-02-08 | EOA |
 
 **Quorum history:**
   - 2022-08-21: ⚪ unchanged 3 → 3
@@ -2788,37 +2810,37 @@
 | Signer | Type | Owner Since | Notes |
 |---|---|---|---|
 | `0x381e2495e683868F693AA5B1414F712f21d34b40` | EOA | 2026-02-12 | EOA |
-| `0xcbc616D595D38483e6AdC45C7E426f44bF230928` | EOA ⚠️ Hot wallet (1,092 txs) | — | EOA |
-| `0x6e74053a3798e0fC9a9775F7995316b27f21c4D2` | EOA ⚠️ Hot wallet (4,940 txs) | — | EOA |
-| `0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e` | EOA ⚠️ Hot wallet (2,122 txs) | — | EOA |
-| `0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2` | EOA ⚠️ Hot wallet (1,993 txs) | — | EOA |
+| `0xcbc616D595D38483e6AdC45C7E426f44bF230928` | EOA ⚠️ Hot wallet (1,308 txs) | — | EOA |
+| `0x6e74053a3798e0fC9a9775F7995316b27f21c4D2` | EOA ⚠️ Hot wallet (5,710 txs) | — | EOA |
+| `0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e` | EOA ⚠️ Hot wallet (2,171 txs) | — | EOA |
+| `0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2` | EOA ⚠️ Hot wallet (2,200 txs) | — | EOA |
 | `0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228` | EOA | — | EOA |
 
 #### 🔧 Permissioned Parameters
 
-**`pricePerShareIncPerSecond`** 🔄 **ACTIVE** (22 changes)
+**`pricePerShareIncPerSecond`** 🔄 **ACTIVE** (26 changes)
 
-> ⚠️ This parameter has been changed **22 times** — monitor for unexpected modifications.
+> ⚠️ This parameter has been changed **26 times** — monitor for unexpected modifications.
 
 | Field | Value |
 |---|---|
-| Current Value | `1197911451` |
+| Current Value | `1516911764` |
 | Setter | `setPricePerShareIncPerSecond(uint256 _newPricePerShareIncPerSecond)` |
 | Gated by | `timelockAddress()` |
 | Tags | `SUPPLY` |
-| Last changed | 2026-05-28 |
+| Last changed | 2026-11-19 |
 | Changed by | `0x4b45...1Bc1` (Gnosis Safe 3/6) |
-| Total changes | 22 🔄 |
+| Total changes | 26 🔄 |
 
-**Recent changes (showing last 5 of 22):**
+**Recent changes (showing last 5 of 26):**
 
 | # | Value | Set By | Date |
 |---|---|---|---|
-| 1 | `_newPricePerShareIncPerSecond=1197911451` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2026-05-28 |
-| 2 | `_newPricePerShareIncPerSecond=1197911451` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2026-05-28 |
-| 3 | `_newPricePerShareIncPerSecond=1197911451` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2026-05-28 |
-| 4 | `_newPricePerShareIncPerSecond=1197911451` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2026-05-28 |
-| 5 | `_newPricePerShareIncPerSecond=1197911451` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2026-05-28 |
+| 1 | `_newPricePerShareIncPerSecond=1516911764` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2026-11-19 |
+| 2 | `_newPricePerShareIncPerSecond=1637596180` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2026-11-05 |
+| 3 | `_newPricePerShareIncPerSecond=1562222263` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2026-10-22 |
+| 4 | `_newPricePerShareIncPerSecond=1516911764` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2026-10-15 |
+| 5 | `_newPricePerShareIncPerSecond=1577311386` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2026-09-24 |
 
 **`pricePerShareStored`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)*
 
@@ -2826,7 +2848,7 @@
 
 | Field | Value |
 |---|---|
-| Current Value | `1196116812288257575 (1.196117e18)` |
+| Current Value | `1221439949210141007 (1.221440e18)` |
 | Setter | `setPricePerShareStored(uint256 _newPricePerShareStored)` |
 | Gated by | `timelockAddress()` |
 | Tags | `SUPPLY` |
@@ -2838,9 +2860,7 @@
 
 _Mint / redeem / burn call tracking — last 5 calls per function, total counts preserved._
 
-**`addMinter`** *(per-asset)* 🔄 **ACTIVE** (7 changes)
-
-> ⚠️ This parameter has been changed **7 times** — monitor for unexpected modifications.
+**`addMinter`** *(per-asset)*
 
 | Field | Value |
 |---|---|
@@ -2849,17 +2869,14 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 | Tags | `SUPPLY` |
 | Last called | 2025-10-16 |
 | Called by | `0x4b45...1Bc1` (Gnosis Safe 3/6) |
-| Total calls | 7 🔄 |
+| Total calls | 2 |
 
-**Recent changes (showing last 5 of 7):**
+**Recent changes:**
 
 | # | Asset | Value | Set By | Date |
 |---|---|---|---|---|
 | 1 | TransparentUpgradeableProxy | `(Safe-mediated)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2025-10-16 |
-| 2 | TransparentUpgradeableProxy | `(Safe-mediated)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2025-10-16 |
-| 3 | TransparentUpgradeableProxy | `(Safe-mediated)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2025-10-16 |
-| 4 | TransparentUpgradeableProxy | `(Safe-mediated)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2025-10-16 |
-| 5 | TransparentUpgradeableProxy | `(Safe-mediated)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2025-10-16 |
+| 2 | Gnosis Safe 3/6 | `(Safe-mediated)` | `0xB174...3f27` (Gnosis Safe 3/5) | 2025-09-02 |
 
 **`minter_burn_from`** *(per-asset)*
 
@@ -2885,17 +2902,18 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 | Setter | `minter_mint(address m_address, uint256 m_amount)` |
 | Gated by | `minter()` |
 | Tags | `SUPPLY` |
-| Last called | 2025-10-30 |
+| Last called | 2026-11-11 |
 | Called by | `0x4b45...1Bc1` (Gnosis Safe 3/6) |
-| Total calls | 3 |
+| Total calls | 4 |
 
 **Recent changes:**
 
 | # | Asset | Value | Set By | Date |
 |---|---|---|---|---|
-| 1 | Gnosis Safe 3/6 | `m_amount=250000000000000000000000 (250,000.000000e18)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2025-10-30 |
-| 2 | Gnosis Safe 3/6 | `m_amount=50000000000000000000000 (50,000.000000e18)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2025-10-27 |
-| 3 | Gnosis Safe 3/6 | `m_amount=5000000000000000000000000 (5,000,000.000000e18)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2025-09-02 |
+| 1 | Gnosis Safe 3/6 | `m_amount=2458903000000000000000000 (2,458,903.000000e18)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2026-11-11 |
+| 2 | Gnosis Safe 3/6 | `m_amount=250000000000000000000000 (250,000.000000e18)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2025-10-30 |
+| 3 | Gnosis Safe 3/6 | `m_amount=50000000000000000000000 (50,000.000000e18)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2025-10-27 |
+| 4 | Gnosis Safe 3/6 | `m_amount=5000000000000000000000000 (5,000,000.000000e18)` | `0x4b45...1Bc1` (Gnosis Safe 3/6) | 2025-09-02 |
 
 **`removeMinter`** *(per-asset)* ❄️ **DORMANT**
 
@@ -2929,9 +2947,9 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 <a id="c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126"></a>
 ## > FraxOFTMintableAdapterUpgradeable `0x7311CEA93ccf5f4F7b789eE31eBA5D9B9290E126`
 
-> > ⚠️ **Upgradeable** (TransparentUpgradeable) — impl: `0xF07571beDB8cbd98e6cA43B5Ee0fB178477d2219`
+> > ⚠️ **Upgradeable** (TransparentUpgradeable) — impl: `0x7786c1d12F0e5eF1c1eC47DC00Faa846e6C84c68`
 
-> **Proxy History (5 events):**
+> **Proxy History (6 events):**
 
 > | # | Date | Event | Address | Key Changes | Tx |
 > |---|---|---|---|---|---|
@@ -2940,6 +2958,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | 3 | 2025-02-04 | Admin Changed | `0x0990...814b` | Previous: `0x0000...0000` | [0x365cc9b758003f63517e06d2559c7b6d57a1bf3a0595b4931ee7677914a77623](https://etherscan.io/tx/0x365cc9b758003f63517e06d2559c7b6d57a1bf3a0595b4931ee7677914a77623) |
 > | 4 | 2025-02-04 | Admin Changed | `0x223a...405c` | Previous: `0x0990...814b` | [0x80bc49873fe59275b48fa8bc3d851c199943433d46a79a3722e3072924ccf6cc](https://etherscan.io/tx/0x80bc49873fe59275b48fa8bc3d851c199943433d46a79a3722e3072924ccf6cc) |
 > | 5 | 2025-10-16 | Upgrade | `0xF075...2219` | +6 fn; added `totalTransferFrom(uint32)`; added `totalTransferFromSum()`; added `totalTransferTo(uint32)`; added `totalTransferToSum()`; added `totalTransfers(uint32)`; added `totalTransfersAndInitialTotalSupply(uint32)`; -1 fn; removed `initialize(address)`; 📝 src +214/-18 | [0xe795bc10ed1655920cbbeb147c4f4599519d0cdae4e0279e9ae80e1b03b04bc7](https://etherscan.io/tx/0xe795bc10ed1655920cbbeb147c4f4599519d0cdae4e0279e9ae80e1b03b04bc7) |
+> | 6 | 2026-12-01 | Upgrade | `0x7786...4c68` | 📝 src +1226/-639 | [0xf53cc706164b70992e760026534115fb8a032fd2e8d433987caf51bbdeb0dfad](https://etherscan.io/tx/0xf53cc706164b70992e760026534115fb8a032fd2e8d433987caf51bbdeb0dfad) |
 
 > <details>
 > <summary>📝 Source diff — upgrade #5 (<code>0x98c4...a9F5</code> → <code>0xF075...2219</code>): +214/-18 lines</summary>
@@ -3200,9 +3219,1175 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > </details>
 
+> <details>
+> <summary>📝 Source diff — upgrade #6 (<code>0xF075...2219</code> → <code>0x7786...4c68</code>): +1226/-639 lines (truncated)</summary>
+
+> ```diff
+--- old_impl
++++ new_impl
+@@ -2,14 +2,16 @@
+ pragma solidity ^0.8.22;
+ 
+ import { OFTAdapterUpgradeable } from "@fraxfinance/layerzero-v2-upgradeable/oapp/contracts/oft/OFTAdapterUpgradeable.sol";
++import { SendParam, OFTLimit, OFTFeeDetail, OFTReceipt } from "@fraxfinance/layerzero-v2-upgradeable/oapp/contracts/oft/interfaces/IOFT.sol";
+ import { SupplyTrackingModule } from "./modules/SupplyTrackingModule.sol";
++import { RateLimiterModule } from "./modules/RateLimiterModule.sol";
+ 
+ interface IERC20PermitPermissionedOptiMintable {
+     function minter_burn_from(address, uint256) external;
+     function minter_mint(address, uint256) external;
+ }
+ 
+-contract FraxOFTMintableAdapterUpgradeable is OFTAdapterUpgradeable, SupplyTrackingModule {
++contract FraxOFTMintableAdapterUpgradeable is OFTAdapterUpgradeable, SupplyTrackingModule, RateLimiterModule {
+     constructor(
+         address _token,
+         address _lzEndpoint
+@@ -18,7 +20,7 @@
+     }
+ 
+     function version() public pure returns (string memory) {
+-        return "1.1.0";
++        return "1.2.0";
+     }
+ 
+     /// @notice Recover all tokens to owner
+@@ -34,6 +36,58 @@
+     /// @dev added in v1.1.0
+     function setInitialTotalSupply(uint32 _eid, uint256 _amount) external onlyOwner {
+         _setInitialTotalSupply(_eid, _amount);
++    }
++
++    /// @notice Set whether negative supply is allowed for a given chain ID
++    /// @dev added in v1.2.0
++    function setAllowNegativeSupply(uint32 _eid, bool _allow) external onlyOwner {
++        _setAllowNegativeSupply(_eid, _allow);
++    }    
++
++    //==============================================================================
++    // Rate limit admin
++    //==============================================================================
++
++    function setRateLimitGlobalConfig(RateLimitGlobalConfig calldata _globalConfig) external onlyOwner {
++        _setRateLimitGlobalConfig(_globalConfig);
++    }
++
++    function setDefaultRateLimitConfig(RateLimitConfig calldata _defaultConfig) external onlyOwner {
++        _setDefaultRateLimitConfig(_defaultConfig);
++    }
++
++    function setRateLimitConfigs(SetRateLimitConfigParam[] calldata _params) external onlyOwner {
++        _setRateLimitConfigs(_params);
++    }
++
++    function setRateLimitStates(SetRateLimitStateParam[] calldata _params) external onlyOwner {
++        _setRateLimitStates(_params);
++    }
++
++    function checkpointRateLimits(uint32[] calldata _eids) external onlyOwner {
++        _checkpointRateLimits(_eids);
++    }
++
++    function quoteOFT(
++        SendParam calldata _sendParam
++    )
++        external
++        view
++        override
++        returns (OFTLimit memory oftLimit, OFTFeeDetail[] memory oftFeeDetails, OFTReceipt memory oftReceipt)
++    {
++        uint256 minAmountLD = 0;
++        uint256 maxAmountLD = _removeDust(_rateLimitedMaxAmountLD(_sendParam.dstEid, _toLD(type(uint64).max)));
++        oftLimit = OFTLimit(minAmountLD, maxAmountLD);
++
++        oftFeeDetails = new OFTFeeDetail[](0);
++
++        (uint256 amountSentLD, uint256 amountReceivedLD) = _debitView(
++            _sendParam.amountLD,
++            _sendParam.minAmountLD,
++            _sendParam.dstEid
++        );
++        oftReceipt = OFTReceipt(amountSentLD, amountReceivedLD);
+     }
+ 
+     /// @dev overrides OFTAdapterUpgradeable.sol to burn the tokens from the sender/track supply
+@@ -44,6 +98,7 @@
+         uint32 _dstEid
+     ) internal override returns (uint256 amountSentLD, uint256 amountReceivedLD) {
+         (amountSentLD, amountReceivedLD) = _debitView(_amountLD, _minAmountLD, _dstEid);
++        _consumeOutboundRateLimit(_dstEid, amountSentLD);
+ 
+         _addToTotalTransferTo(_dstEid, amountSentLD);
+ 
+@@ -57,6 +112,7 @@
+         uint256 _amountLD,
+         uint32 _srcEid
+     ) internal override returns (uint256 amountReceivedLD) {
++        _consumeInboundRateLimit(_srcEid, _amountLD);
+ 
+         _addToTotalTransferFrom(_srcEid, _amountLD);
+ 
+@@ -198,6 +254,167 @@
+ }
+ 
+ 
++// SPDX-License-Identifier: MIT
++
++pragma solidity ^0.8.20;
++
++import { MessagingReceipt, MessagingFee } from "../../oapp/OAppSenderUpgradeable.sol";
++
++/**
++ * @dev Struct representing token parameters for the OFT send() operation.
++ */
++struct SendParam {
++    uint32 dstEid; // Destination endpoint ID.
++    bytes32 to; // Recipient address.
++    uint256 amountLD; // Amount to send in local decimals.
++    uint256 minAmountLD; // Minimum amount to send in local decimals.
++    bytes extraOptions; // Additional options supplied by the caller to be used in the LayerZero message.
++    bytes composeMsg; // The composed message for the send() operation.
++    bytes oftCmd; // The OFT command to be executed, unused in default OFT implementations.
++}
++
++/**
++ * @dev Struct representing OFT limit information.
++ * @dev These amounts can change dynamically and are up the the specific oft implementation.
++ */
++struct OFTLimit {
++    uint256 minAmountLD; // Minimum amount in local decimals that can be sent to the recipient.
++    uint256 maxAmountLD; // Maximum amount in local decimals that can be sent to the recipient.
++}
++
++/**
++ * @dev Struct representing OFT receipt information.
++ */
++struct OFTReceipt {
++    uint256 amountSentLD; // Amount of tokens ACTUALLY debited from the sender in local decimals.
++    // @dev In non-default implementations, the amountReceivedLD COULD differ from this value.
++    uint256 amountReceivedLD; // Amount of tokens to be received on the remote side.
++}
++
++/**
++ * @dev Struct representing OFT fee details.
++ * @dev Future proof mechanism to provide a standardized way to communicate fees to things like a UI.
++ */
++struct OFTFeeDetail {
++    int256 feeAmountLD; // Amount of the fee in local decimals.
++    string description; // Description of the fee.
++}
++
++/**
++ * @title IOFT
++ * @dev Interface for the OftChain (OFT) token.
++ * @dev Does not inherit ERC20 to accommodate usage by OFTAdapter as well.
++ * @dev This specific interface ID is '0x02e49c2c'.
++ */
++interface IOFT {
++    // Custom error messages
++    error InvalidLocalDecimals();
++    error SlippageExceeded(uint256 amountLD, uint256 minAmountLD);
++    error InvalidRecipient();
++
++    // Events
++    event OFTSent(
++        // GUID of the OFT message.
++        // Destination Endpoint ID.
++        // Address of the sender on the src chain.
++        // Amount of tokens sent in local decimals.
++        // Amount of tokens received in local decimals.
++        bytes32 indexed guid,
++        uint32 dstEid,
++        address indexed fromAddress,
++        uint256 amountSentLD,
++        uint256 amountReceivedLD
++    );
++    event OFTReceived(
++        // GUID of the OFT message.
++        // Source Endpoint ID.
++        // Address of the recipient on the dst chain.
++        // Amount of tokens received in local decimals.
++        bytes32 indexed guid,
++        uint32 srcEid,
++        address indexed toAddress,
++        uint256 amountReceivedLD
++    );
++
++    /**
++     * @notice Retrieves interfaceID and the version of the OFT.
++     * @return interfaceId The interface ID.
++     * @return version The version.
++     *
++     * @dev interfaceId: This specific interface ID is '0x02e49c2c'.
++     * @dev version: Indicates a cross-chain compatible msg encoding with other OFTs.
++     * @dev If a new feature is added to the OFT cross-chain msg encoding, the version will be incremented.
++     * ie. localOFT version(x,1) CAN send messages to remoteOFT version(x,1)
++     */
++    function oftVersion() external view returns (bytes4 interfaceId, uint64 version);
++
++    /**
++     * @notice Retrieves the address of the token associated with the OFT.
++     * @return token The address of the ERC20 token implementation.
++     */
++    function token() external view returns (address);
++
++    /**
++     * @notice Indicates whether the OFT contract requires approval of the 'token()' to send.
++     * @return requiresApproval Needs approval of the underlying token implementation.
++     *
++     * @dev Allows things like wallet implementers to determine integration requirements,
++     * without understanding the underlying token implementation.
++     */
++    function approvalRequired() external view returns (bool);
++
++    /**
++     * @notice Retrieves the shared decimals of the OFT.
++     * @return sharedDecimals The shared decimals of the OFT.
++     */
++    function sharedDecimals() external view returns (uint8);
++
++    /**
++     * @notice Provides a quote for OFT-related operations.
++     * @param _sendParam The parameters for the send operation.
++     * @return limit The OFT limit information.
++     * @return oftFeeDetails The details of OFT fees.
++     * @return receipt The OFT receipt information.
++     */
++    function quoteOFT(
++        SendParam calldata _sendParam
++    ) external view returns (OFTLimit memory, OFTFeeDetail[] memory oftFeeDetails, OFTReceipt memory);
++
++    /**
++     * @notice Provides a quote for the send() operation.
++     * @param _sendParam The parameters for the send() operation.
++     * @param _payInLzToken Flag indicating whether the caller is paying in the LZ token.
++     * @return fee The calculated LayerZero messaging fee from the send() operation.
++     *
++     * @dev MessagingFee: LayerZero msg fee
++     *  - nativeFee: The native fee.
++     *  - lzTokenFee: The lzToken fee.
++     */
++    function quoteSend(SendParam calldata _sendParam, bool _payInLzToken) external view returns (MessagingFee memory);
++
++    /**
++     * @notice Executes the send() operation.
++     * @param _sendParam The parameters for the send operation.
++     * @param _fee The fee information supplied by the caller.
++     *      - nativeFee: The native fee.
++     *      - lzTokenFee: The lzToken fee.
++     * @param _refundAddress The address to receive any excess funds from fees etc. on the src.
++     * @return receipt The LayerZero messaging receipt from the send() operation.
++     * @return oftReceipt The OFT receipt information.
++     *
++     * @dev MessagingReceipt: LayerZero msg receipt
++     *  - guid: The unique identifier for the sent message.
++     *  - nonce: The nonce of the sent message.
++     *  - fee: The LayerZero fee incurred for the message.
++     */
++    function send(
++        SendParam calldata _sendParam,
++        MessagingFee calldata _fee,
++        address _refundAddress
++    ) external payable returns (MessagingReceipt memory, OFTReceipt memory);
++}
++
++
+ pragma solidity ^0.8.0;
+ 
+ /**
+@@ -212,6 +429,7 @@
+         mapping(uint32 eid => uint256 amount) totalTransferFrom;
+         mapping(uint32 eid => uint256 amount) totalTransferTo;
+         mapping(uint32 eid => uint256 totalSupply) initialTotalSupply;
++        mapping(uint32 eid => bool) allowNegativeSupply;
+     }
+ 
+     /// @dev keccak256(abi.encode(uint256(keccak256("frax.storage.SupplyTrackingModule")) - 1)) & ~bytes32(uint256(0xff))
+@@ -234,6 +452,15 @@
+         $.totalTransferFrom[_eid] += _amount;
+         $.totalTransferFromSum += _amount;
+ 
++        if (!$.allowNegativeSupply[_eid] && $.totalTransferFrom[_eid] > $.initialTotalSupply[_eid] + $.totalTransferTo[_eid]) {
++            revert TotalTransferFromExceedsInitialTotalSupply(
++                _eid,
++                $.totalTransferFrom[_eid],
++                $.initialTotalSupply[_eid],
++                $.totalTransferTo[_eid]
++            );
++        }
++
+         emit AddToTotalTransferFromEid(_eid, previousTotalTransferFromEid, _amount);
+         emit AddToTotalTransferFromSum(previousTotalTransferFromSum, _amount);
+     }
+@@ -254,12 +481,13 @@
+     function _setInitialTotalSupply(uint32 _eid, uint256 _amount) internal {
+         SupplyTrackingStorage storage $ = _getSupplyTrackingStorage();
+         $.initialTotalSupply[_eid] = _amount;
+-        // reset the transfer amounts for the EID as well as initialTotalSupply == current supply,
+-        // which means there should be no pre-existing transferFrom/transferTo
+-        $.totalTransferFrom[_eid] = 0;
+-        $.totalTransferTo[_eid] = 0;
+-
+         emit SetInitialTotalSupply(_eid, _amount);
++    }
++
++    function _setAllowNegativeSupply(uint32 _eid, bool _allow) internal {
++        SupplyTrackingStorage storage $ = _getSupplyTrackingStorage();
++        $.allowNegativeSupply[_eid] = _allow;
++        emit SetAllowNegativeSupply(_eid, _allow);
+     }
+ 
+     // Views
+@@ -350,7 +578,197 @@
+ 
+     /// @notice Event emitted when calling `_setInitialTotalSupply()`
+     event SetInitialTotalSupply(uint32 indexed eid, uint256 amount);
+-}
++
++    /// @notice Event emitted when calling `_setAllowNegativeSupply()`
++    event SetAllowNegativeSupply(uint32 indexed eid, bool allow);
++
++    /// @notice Error emitted when totalTransferFrom exceeds initialTotalSupply
++    error TotalTransferFromExceedsInitialTotalSupply(uint32 eid, uint256 totalTransferFrom, uint256 initialTotalSupply, uint256 totalTransferTo);
++}
++
++// SPDX-License-Identifier: UNLICENSED
++pragma solidity ^0.8.22;
++
++import {RateLimiterLib} from "contracts/libraries/RateLimiterLib.sol";
++
++/// @notice Rate limiting for OFT transfers.
++abstract contract RateLimiterModule {
++    struct RateLimitGlobalConfig {
++        bool isGloballyDisabled;
++    }
++
++    /// @dev packed into 2 storage slots: (bools + windows + outboundLimit) | (inboundLimit)
++    struct RateLimitConfig {
++        bool overrideDefaultConfig;
++        bool outboundEnabled;
++        bool inboundEnabled;
++        uint32 outboundWindow;
++        uint32 inboundWindow;
++        uint112 outboundLimit;
++        uint112 inboundLimit;
++    }
++
++    /// @dev packed into a single storage slot; usage never exceeds the uint112 limit
++    struct RateLimitState {
++        uint112 outboundUsage;
++        uint112 inboundUsage;
++        uint32 lastUpdated;
++    }
++
++    struct SetRateLimitConfigParam {
++        uint32 eid;
++        RateLimitConfig config;
++    }
++
++    struct SetRateLimitStateParam {
++        uint32 eid;
++        RateLimitState state;
++    }
++
++    struct RateLimiterStorage {
++        RateLimitGlobalConfig globalConfig;
++        RateLimitConfig defaultConfig;
++        mapping(uint32 eid => RateLimitConfig config) configs;
++        mapping(uint32 eid => RateLimitState state) states;
++        /// @dev every EID whose state has been written, so a default change can settle them first
++        uint32[] trackedEids;
++    }
++
++    /// @dev keccak256(abi.encode(uint256(keccak256("frax.storage.RateLimiterModule")) - 1)) & ~bytes32(uint256(0xff))
++    bytes32 private constant RateLimiterStorageLocation =
++        0xf02f50e1c246a23e457c592e128a403f9c1cc60baa3a1ad2dc69bb4a5a51be00;
++
++    event RateLimitGlobalConfigSet(bool isGloballyDisabled);
++    event DefaultRateLimitConfigSet(
++        bool outboundEnabled,
++        bool inboundEnabled,
++        uint256 outboundLimit,
++        uint256 inboundLimit,
++        uint32 outboundWindow,
++        uint32 inboundWindow
++    );
++    event RateLimitConfigSet(
++        uint32 indexed eid,
++        bool overrideDefaultConfig,
++        bool outboundEnabled,
++        bool inboundEnabled,
++        uint256 outboundLimit,
++        uint256 inboundLimit,
++        uint32 outboundWindow,
++        uint32 inboundWindow
++    );
++    event RateLimitStateSet(
++        uint32 indexed eid,
++        uint256 outboundUsage,
++        uint256 inboundUsage,
++        uint32 lastUpdated
++    );
++    event RateLimitCheckpointed(
++        uint32 indexed eid,
++        uint256 outboundUsage,
++        uint256 inboundUsage,
++        uint32 lastUpdated
++    );
++    event RateLimitConsumed(
++        uint32 indexed eid,
++        bool indexed isOutbound,
++        uint256 amountLD,
++        uint256 usage,
++        uint256 limit
++    );
++
++    error RateLimitExceeded(uint32 eid, bool isOutbound, uint256 amountLD, uint256 availableLD);
++    error InvalidRateLimitConfig();
++    error InvalidRateLimitState();
++
++    function _getRateLimiterStorage() private pure returns (RateLimiterStorage storage $) {
++        assembly {
++            $.slot := RateLimiterStorageLocation
++        }
++    }
++
++    function rateLimitGlobalConfig() public view returns (RateLimitGlobalConfig memory config) {
++        RateLimiterStorage storage $ = _getRateLimiterStorage();
++        return $.globalConfig;
++    }
++
++    function defaultRateLimitConfig() public view returns (RateLimitConfig memory config) {
++        RateLimiterStorage storage $ = _getRateLimiterStorage();
++        return $.defaultConfig;
++    }
++
++    function storedRateLimitConfig(uint32 _eid) public view returns (RateLimitConfig memory config) {
++        RateLimiterStorage storage $ = _getRateLimiterStorage();
++        return $.configs[_eid];
++    }
++
++    function rateLimitConfig(uint32 _eid) public view returns (RateLimitConfig memory config) {
++        return RateLimiterLib.effectiveRateLimitConfig(_eid);
++    }
++
++    function storedRateLimitState(uint32 _eid) public view returns (RateLimitState memory state) {
++        RateLimiterStorage storage $ = _getRateLimiterStorage();
++        return $.states[_eid];
++    }
++
++    function rateLimitState(uint32 _eid) public view returns (RateLimitState memory state) {
++        return RateLimiterLib.currentRateLimitState(_eid);
++    }
++
++    function outboundRateLimitAvailable(uint32 _eid) public view returns (uint256 availableLD) {
++        return RateLimiterLib.outboundRateLimitAvailable(_eid);
++    }
++
++    function inboundRateLimitAvailable(uint32 _eid) public view returns (uint256 availableLD) {
++        return RateLimiterLib.inboundRateLimitAvailable(_eid);
++    }
++
++    function _setRateLimitGlobalConfig(RateLimitGlobalConfig calldata _globalConfig) internal {
++        RateLimiterLib.setRateLimitGlobalConfig(_globalConfig);
++    }
++
++    function _setDefaultRateLimitConfig(RateLimitConfig calldata _defaultConfig) internal {
++        RateLimiterLib.setDefaultRateLimitConfig(_defaultConfig);
++    }
++
++    function _setRateLimitConfigs(SetRateLimitConfigParam[] calldata _params) internal {
++        RateLimiterLib.setRateLimitConfigs(_params);
++    }
++
++    function _setRateLimitStates(SetRateLimitStateParam[] calldata _params) internal {
++        RateLimiterLib.setRateLimitStates(_params);
++    }
++
++    function _checkpointRateLimits(uint32[] calldata _eids) internal {
++        RateLimiterLib.checkpointRateLimits(_eids);
++    }
++
++    function _consumeOutboundRateLimit(uint32 _dstEid, uint256 _amountLD) internal {
++        RateLimiterLib.consumeRateLimit(_dstEid, _amountLD, true);
++    }
++
++    function _consumeInboundRateLimit(uint32 _srcEid, uint256 _amountLD) internal {
++        RateLimiterLib.consumeRateLimit(_srcEid, _amountLD, false);
++    }
++
++    function _outboundRateLimitAvailable(uint32 _dstEid) internal view returns (uint256 availableLD) {
++        return RateLimiterLib.outboundRateLimitAvailable(_dstEid);
++    }
++
++    function _inboundRateLimitAvailable(uint32 _srcEid) internal view returns (uint256 availableLD) {
++        return RateLimiterLib.inboundRateLimitAvailable(_srcEid);
++    }
++
++    /// @param _ceilingLD Largest amount representable in shared decimals, in local decimals.
++    function _rateLimitedMaxAmountLD(uint32 _dstEid, uint256 _ceilingLD) internal view returns (uint256 maxAmountLD) {
++        return _min(RateLimiterLib.outboundRateLimitAvailable(_dstEid), _ceilingLD);
++    }
++
++    function _min(uint256 _a, uint256 _b) internal pure returns (uint256) {
++        return _a < _b ? _a : _b;
++    }
++}
++
+ 
+ // SPDX-License-Identifier: MIT
+ // OpenZeppelin Contracts v4.4.1 (token/ERC20/extensions/IERC20Metadata.sol)
+@@ -758,6 +1176,13 @@
+         SendParam calldata _sendParam,
+         uint256 _amountLD
+     ) internal view virtual returns (bytes memory message, bytes memory options) {
++        // Recipient shape check, shared by quoteSend() and every send path:
++        // - the low 160 bits must be nonzero on every route, they decode to address(0) otherwise;
++        // - when the destination peer is a left-padded 20-byte address (an EVM-style chain) the
++        //   recipient must be one too, otherwise the destination would silently truncate it.
++        bytes32 to = _sendParam.to;
++        if (uint160(uint256(to)) == 0) revert InvalidRecipient();
++        if (uint256(to) >> 160 != 0 && uint256(peers(_sendParam.dstEid)) >> 160 == 0) revert InvalidRecipient();
+         bool hasCompose;
+         // @dev This generated message has the msg.sender encoded into the payload so the remote knows who the caller is.
+         (message, hasCompose) = OFTMsgCodec.encode(
+@@ -799,7 +1224,11 @@
+     ) internal virtual override {
+         // @dev The src sending chain doesnt know the address length on this chain (potentially non-evm)
+         // Thus everything is bytes32() encoded in flight.
+-        address toAddress = _message.sendTo().bytes32ToAddress();
++        // A recipient that is not a left-padded nonzero 20-byte address is rejected rather than
++        // truncated, so the packet stays retryable instead of crediting address(0) or a stranger.
++        bytes32 sendTo = _message.sendTo();
++        if (uint160(uint256(sendTo)) == 0 || uint256(sendTo) >> 160 != 0) revert InvalidRecipient();
++        address toAddress = address(uint160(uint256(sendTo)));
+         // @dev Credit the amountLD to the recipient and return the ACTUAL amount the recipient received in local decimals
+         uint256 amountReceivedLD = _credit(toAddress, _toLD(_message.amountSD()), _origin.srcEid);
+ 
+@@ -884,9 +1313,14 @@
+      * @dev Internal function to convert an amount from local decimals into shared decimals.
+      * @param _amountLD The amount in local decimals.
+      * @return amountSD The amount in shared decimals.
++     *
++     * @dev Reverts instead of truncating when the amount does not fit the uint64 shared-decimal field: the same check as
++     * upstream LayerZero's AmountSDOverflowed, without the custom error to keep the largest OFTs under EIP-170.
+      */
+     function _toSD(uint256 _amountLD) internal view virtual returns (uint64 amountSD) {
+-        return uint64(_amountLD / decimalConversionRate);
++        uint256 _amountSD = _amountLD / decimalConversionRate;
++        require(_amountSD <= type(uint64).max);
++        return uint64(_amountSD);
+     }
+ 
+     /**
+@@ -947,6 +1381,453 @@
+         uint256 _amountLD,
+         uint32 _srcEid
+     ) internal virtual returns (uint256 amountReceivedLD);
++}
++
++
++// SPDX-License-Identifier: MIT
++
++pragma solidity ^0.8.20;
++
++import { SafeERC20, IERC20 } from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
++import { MessagingParams, MessagingFee, MessagingReceipt } from "@layerzerolabs/lz-evm-protocol-v2/contracts/interfaces/ILayerZeroEndpointV2.sol";
++import { OAppCoreUpgradeable } from "./OAppCoreUpgradeable.sol";
++
++/**
++ * @title OAppSender
++ * @dev Abstract contract implementing the OAppSender functionality for sending messages to a LayerZero endpoint.
++ */
++abstract contract OAppSenderUpgradeable is OAppCoreUpgradeable {
++    using SafeERC20 for IERC20;
++
++    // Custom error messages
++    error NotEnoughNative(uint256 msgValue);
++    error LzTokenUnavailable();
++
++    // @dev The version of the OAppSender implementation.
++    // @dev Version is bumped when changes are made to this contract.
++    uint64 internal constant SENDER_VERSION = 1;
++
++    /**
++     * @dev Ownable is not initialized here on purpose. It should be initialized in the child contract to
++     * accommodate the different version of Ownable.
++     */
++    function __OAppSender_init() internal onlyInitializing {}
++
++    function __OAppSender_init_unchained() internal onlyInitializing {}
++
++    /**
++     * @notice Retrieves the OApp version information.
++     * @return senderVersion The version of the OAppSender.sol contract.
++     * @return receiverVersion The version of the OAppReceiver.sol contract.
++     *
++     * @dev Providing 0 as the default for OAppReceiver version. Indicates that the OAppReceiver is not implemented.
++     * ie. this is a SEND only OApp.
++     * @dev If the OApp uses both OAppSender and OAppReceiver, then this needs to be override returning the correct versions
++     */
++    function oAppVersion() public view virtual returns (uint64 senderVersion, uint64 receiverVersion) {
++        return (SENDER_VERSION, 0);
++    }
++
++    /**
++     * @dev Internal function to interact with the LayerZero EndpointV2.quote() for fee calculation.
++     * @param _dstEid The destination endpoint ID.
++     * @param _message The message payload.
++     * @param _options Additional options for the message.
++     * @param _payInLzToken Flag indicating whether to pay the fee in LZ tokens.
++     * @return fee The calculated MessagingFee for the message.
++     *      - nativeFee: The native fee for the message.
++     *      - lzTokenFee: The LZ token fee for the message.
++     */
++    function _quote(
++        uint32 _dstEid,
++        bytes memory _message,
++        bytes memory _options,
++        bool _payInLzToken
++    ) internal view virtual returns (MessagingFee memory fee) {
++        return
++            endpoint.quote(
++                MessagingParams(_dstEid, _getPeerOrRevert(_dstEid), _message, _options, _payInLzToken),
++                address(this)
++            );
++    }
++
++    /**
++     * @dev Internal function to interact with the LayerZero EndpointV2.send() for sending a message.
++     * @param _dstEid The destination endpoint ID.
++     * @param _message The message payload.
++     * @param _options Additional options for the message.
++     * @param _fee The calculated LayerZero fee for the message.
++     *      - nativeFee: The native fee.
++     *      - lzTokenFee: The lzToken fee.
++     * @param _refundAddress The address to receive any excess fee values sent to the endpoint.
++     * @return receipt The receipt for the sent message.
++     *      - guid: The unique identifier for the sent message.
++     *      - nonce: The nonce of the sent message.
++     *      - fee: The LayerZero fee incurred for the message.
++     */
++    function _lzSend(
++        uint32 _dstEid,
++        bytes memory _message,
++        bytes memory _options,
++        MessagingFee memory _fee,
++        address _refundAddress
++    ) internal virtual returns (MessagingReceipt memory receipt) {
++        // @dev Push corresponding fees to the endpoint, any excess is sent back to the _refundAddress from the endpoint.
++        uint256 messageValue = _payNative(_fee.nativeFee);
++        if (_fee.lzTokenFee > 0) _payLzToken(_fee.lzTokenFee);
++
++        return
++            endpoint.send{ value: messageValue }(
++            // solhint-disable-next-line check-send-result
++                MessagingParams(_dstEid, _getPeerOrRevert(_dstEid), _message, _options, _fee.lzTokenFee > 0),
++                _refundAddress
++            );
++    }
++
++    /**
++     * @dev Internal function to pay the native fee associated with the message.
++     * @param _nativeFee The native fee to be paid.
++     * @return nativeFee The amount of native currency paid.
++     *
++     * @dev If the OApp needs to initiate MULTIPLE LayerZero messages in a single transaction,
++     * this will need to be overridden because msg.value would contain multiple lzFees.
++     * @dev Should be overridden in the event the LayerZero endpoint requires a different native currency.
++     * @dev Some EVMs use an ERC20 as a method for paying transactions/gasFees.
++     * @dev The endpoint is EITHER/OR, ie. it will NOT support both types of native payment at a time.
++     */
++    function _payNative(uint256 _nativeFee) internal virtual returns (uint256 nativeFee) {
++        if (msg.value != _nativeFee) revert NotEnoughNative(msg.value);
++        return _nativeFee;
++    }
++
++    /**
++     * @dev Internal function to pay the LZ token fee associated with the message.
++     * @param _lzTokenFee The LZ token fee to be paid.
++     *
++     * @dev If the caller is trying to pay in the specified lzToken, then the lzTokenFee is passed to the endpoint.
++     * @dev Any excess sent, is passed back to the specified _refundAddress in the _lzSend().
++     */
++    function _payLzToken(uint256 _lzTokenFee) internal virtual {
++        // @dev Cannot cache the token because it is not immutable in the endpoint.
++        address lzToken = endpoint.lzToken();
++        if (lzToken == address(0)) revert LzTokenUnavailable();
++
++        // Pay LZ token fee by sending tokens to the endpoint.
++        IERC20(lzToken).safeTransferFrom(msg.sender, address(endpoint), _lzTokenFee);
++    }
++}
++
++
++// SPDX-License-Identifier: UNLICENSED
++pragma solidity ^0.8.22;
++
++import {RateLimiterModule} from "contracts/modules/RateLimiterModule.sol";
++
++/// @notice Rate limit accounting for OFT transfers.
++/// @dev Linked library. Runs via delegatecall against RateLimiterModule's namespaced storage
++///      and emits its events, so callers observe the module's own logs and revert data.
++library RateLimiterLib {
++    /// @dev Must equal RateLimiterModule.RateLimiterStorageLocation.
++    ///      keccak256(abi.encode(uint256(keccak256("frax.storage.RateLimiterModule")) - 1)) & ~bytes32(uint256(0xff))
++    bytes32 private constant RateLimiterStorageLocation =
++        0xf02f50e1c246a23e457c592e128a403f9c1cc60baa3a1ad2dc69bb4a5a51be00;
++
++    function _getRateLimiterStorage() private pure returns (RateLimiterModule.RateLimiterStorage storage $) {
++        assembly {
++            $.slot := RateLimiterStorageLocation
++        }
++    }
++
++    /// @dev The global switch only stops consumption. Nothing changes rate, so no lane is settled: usage keeps
++    ///      decaying at each lane's configured rate while the switch is on.
++    function setRateLimitGlobalConfig(RateLimiterModule.RateLimitGlobalConfig calldata _globalConfig) external {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        $.globalConfig = _globalConfig;
++        emit RateLimiterModule.RateLimitGlobalConfigSet(_globalConfig.isGloballyDisabled);
++    }
++
++    function setDefaultRateLimitConfig(RateLimiterModule.RateLimitConfig calldata _defaultConfig) external {
++        _validateRateLimitConfig(_defaultConfig);
++
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++
++        // Settle every EID still on the default under the outgoing default before replacing it;
++        // otherwise its next read would decay the whole interval since its last write under the
++        // new limit and window. setRateLimitConfigs does the same per EID.
++        RateLimiterModule.RateLimitConfig memory outgoing = $.defaultConfig;
++        uint256 count = $.trackedEids.length;
++        for (uint256 i; i < count; ++i) {
++            uint32 eid = $.trackedEids[i];
++            if (!$.configs[eid].overrideDefaultConfig) _settleRateLimit(eid, outgoing, _defaultConfig);
++        }
++
++        $.defaultConfig = _defaultConfig;
++
++        emit RateLimiterModule.DefaultRateLimitConfigSet(
++            _defaultConfig.outboundEnabled,
++            _defaultConfig.inboundEnabled,
++            _defaultConfig.outboundLimit,
++            _defaultConfig.inboundLimit,
++            _defaultConfig.outboundWindow,
++            _defaultConfig.inboundWindow
++        );
++    }
++
++    function setRateLimitConfigs(RateLimiterModule.SetRateLimitConfigParam[] calldata _params) external {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++
++        uint256 length = _params.length;
++        for (uint256 i; i < length; ++i) {
++            _validateRateLimitConfig(_params[i].config);
++            // A per-EID config without the override flag is stored but never read, so limits passed
++            // with it would silently not apply. Clearing an override takes an all-empty config.
++            if (!_params[i].config.overrideDefaultConfig && !_isEmpty(_params[i].config)) {
++                revert RateLimiterModule.InvalidRateLimitConfig();
++            }
++            RateLimiterModule.RateLimitConfig memory incoming = _params[i].config;
++            if (!incoming.overrideDefaultConfig) incoming = $.defaultConfig;
++            _settleRateLimit(_params[i].eid, _effectiveRateLimitConfig(_params[i].eid), incoming);
++
++            $.configs[_params[i].eid] = _params[i].config;
++
++            emit RateLimiterModule.RateLimitConfigSet(
++                _params[i].eid,
++                _params[i].config.overrideDefaultConfig,
++                _params[i].config.outboundEnabled,
++                _params[i].config.inboundEnabled,
++                _params[i].config.outboundLimit,
++                _params[i].config.inboundLimit,
++                _params[i].config.outboundWindow,
++                _params[i].config.inboundWindow
++            );
++        }
++    }
++
++    function setRateLimitStates(RateLimiterModule.SetRateLimitStateParam[] calldata _params) external {
++        uint256 length = _params.length;
++        for (uint256 i; i < length; ++i) {
++            _validateRateLimitState(_params[i].state);
++            RateLimiterModule.RateLimitConfig memory config = _effectiveRateLimitConfig(_params[i].eid);
++            // A disabled direction holds no usage, whatever its limit field says.
++            if (
++                _params[i].state.outboundUsage > (config.outboundEnabled ? config.outboundLimit : 0) ||
++                _params[i].state.inboundUsage > (config.inboundEnabled ? config.inboundLimit : 0)
++            ) revert RateLimiterModule.InvalidRateLimitState();
++            _storeRateLimitState(_params[i].eid, _params[i].state);
++
++            emit RateLimiterModule.RateLimitStateSet(
++                _params[i].eid,
++                _params[i].state.outboundUsage,
++                _params[i].state.inboundUsage,
++                _params[i].state.lastUpdated
++            );
++        }
++    }
++
++    function checkpointRateLimits(uint32[] calldata _eids) external {
++        uint256 length = _eids.length;
++        for (uint256 i; i < length; ++i) {
++            _checkpointRateLimit(_eids[i], _effectiveRateLimitConfig(_eids[i]));
++        }
++    }
++
++    function consumeRateLimit(uint32 _eid, uint256 _amountLD, bool _isOutbound) external {
++        if (_amountLD == 0) return;
++
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        if ($.globalConfig.isGloballyDisabled) return;
++
++        RateLimiterModule.RateLimitConfig memory config = _effectiveRateLimitConfig(_eid);
++        if (_isOutbound && !config.outboundEnabled) return;
++        if (!_isOutbound && !config.inboundEnabled) return;
++
++        RateLimiterModule.RateLimitState memory currentState = _currentRateLimitState(_eid, config);
++
++        uint256 limit = _isOutbound ? config.outboundLimit : config.inboundLimit;
++        uint256 usage = _isOutbound ? currentState.outboundUsage : currentState.inboundUsage;
++        uint256 available = usage >= limit ? 0 : limit - usage;
++        if (_amountLD > available) {
++            revert RateLimiterModule.RateLimitExceeded(_eid, _isOutbound, _amountLD, available);
++        }
++
++        // safe downcasts: usage + _amountLD <= limit <= type(uint112).max (checked above)
++        if (_isOutbound) {
++            currentState.outboundUsage = uint112(usage + _amountLD);
++        } else {
++            currentState.inboundUsage = uint112(usage + _amountLD);
++        }
++
++        _storeRateLimitState(_eid, currentState);
++
++        emit RateLimiterModule.RateLimitConsumed(
++            _eid,
++            _isOutbound,
++            _amountLD,
++            _isOutbound ? currentState.outboundUsage : currentState.inboundUsage,
++            limit
++        );
++    }
++
++    function effectiveRateLimitConfig(
++        uint32 _eid
++    ) external view returns (RateLimiterModule.RateLimitConfig memory config) {
++        return _effectiveRateLimitConfig(_eid);
++    }
++
++    function currentRateLimitState(uint32 _eid) external view returns (RateLimiterModule.RateLimitState memory state) {
++        return _currentRateLimitState(_eid, _effectiveRateLimitConfig(_eid));
++    }
++
++    function outboundRateLimitAvailable(uint32 _dstEid) external view returns (uint256 availableLD) {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        if ($.globalConfig.isGloballyDisabled) return type(uint256).max;
++
++        RateLimiterModule.RateLimitConfig memory config = _effectiveRateLimitConfig(_dstEid);
++        if (!config.outboundEnabled) return type(uint256).max;
++
++        RateLimiterModule.RateLimitState memory state = _currentRateLimitState(_dstEid, config);
++        if (state.outboundUsage >= config.outboundLimit) return 0;
++
++        return config.outboundLimit - state.outboundUsage;
++    }
++
++    function inboundRateLimitAvailable(uint32 _srcEid) external view returns (uint256 availableLD) {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        if ($.globalConfig.isGloballyDisabled) return type(uint256).max;
++
++        RateLimiterModule.RateLimitConfig memory config = _effectiveRateLimitConfig(_srcEid);
++        if (!config.inboundEnabled) return type(uint256).max;
++
++        RateLimiterModule.RateLimitState memory state = _currentRateLimitState(_srcEid, config);
++        if (state.inboundUsage >= config.inboundLimit) return 0;
++
++        return config.inboundLimit - state.inboundUsage;
++    }
++
++    function _effectiveRateLimitConfig(
++        uint32 _eid
++    ) internal view returns (RateLimiterModule.RateLimitConfig memory config) {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        RateLimiterModule.RateLimitConfig storage stored = $.configs[_eid];
++        // peek the flag before copying so the common (default) case skips the per-eid struct copy
++        config = stored.overrideDefaultConfig ? stored : $.defaultConfig;
++    }
++
++    /// @dev The enabled flag is authoritative: a disabled direction reads as zero usage, so re-enabling it
++    ///      starts from an empty bucket however its limit and window fields were left.
++    function _currentRateLimitState(
++        uint32 _eid,
++        RateLimiterModule.RateLimitConfig memory _config
++    ) internal view returns (RateLimiterModule.RateLimitState memory state) {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        state = $.states[_eid];
++
++        uint32 currentTimestamp = uint32(block.timestamp);
++        uint32 lastUpdated = state.lastUpdated;
++        if (lastUpdated != 0 && lastUpdated < currentTimestamp) {
++            uint256 elapsed = currentTimestamp - lastUpdated;
++            // safe downcasts: decayed usage never exceeds the stored uint112 usage
++            state.outboundUsage =
++                uint112(_decayUsage(state.outboundUsage, _config.outboundLimit, _config.outboundWindow, elapsed));
++            state.inboundUsage =
++                uint112(_decayUsage(state.inboundUsage, _config.inboundLimit, _config.inboundWindow, elapsed));
++        }
++        if (!_config.outboundEnabled) state.outboundUsage = 0;
++        if (!_config.inboundEnabled) state.inboundUsage = 0;
++        state.lastUpdated = currentTimestamp;
++    }
++
++    /// @dev Settles an EID across a config change: decays under the outgoing config, then fits the usage
++    ///      to the incoming one so it never exceeds the limit in force. A tightened limit therefore costs
++    ///      at most one incoming window of refill, independent of other traffic on the EID.
++    function _settleRateLimit(
++        uint32 _eid,
++        RateLimiterModule.RateLimitConfig memory _outgoing,
++        RateLimiterModule.RateLimitConfig memory _incoming
++    ) internal {
++        RateLimiterModule.RateLimitState memory state = _currentRateLimitState(_eid, _outgoing);
++        state.outboundUsage = _fitUsage(state.outboundUsage, _incoming.outboundEnabled, _incoming.outboundLimit);
++        state.inboundUsage = _fitUsage(state.inboundUsage, _incoming.inboundEnabled, _incoming.inboundLimit);
++        _storeRateLimitState(_eid, state);
++
++        emit RateLimiterModule.RateLimitCheckpointed(_eid, state.outboundUsage, state.inboundUsage, state.lastUpdated);
++    }
++
++    function _fitUsage(uint112 _usage, bool _enabled, uint112 _limit) internal pure returns (uint112) {
++        if (!_enabled) return 0;
++        return _usage > _limit ? _limit : _usage;
++    }
++
++    function _checkpointRateLimit(uint32 _eid, RateLimiterModule.RateLimitConfig memory _config) internal {
++        RateLimiterModule.RateLimitState memory currentState = _currentRateLimitState(_eid, _config);
++        _storeRateLimitState(_eid, currentState);
++
++        emit RateLimiterModule.RateLimitCheckpointed(
++            _eid,
++            currentState.outboundUsage,
++            currentState.inboundUsage,
++            currentState.lastUpdated
++        );
++    }
++
++    function _storeRateLimitState(uint32 _eid, RateLimiterModule.RateLimitState memory _state) internal {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        // First write for this EID. Every write stores a non-zero lastUpdated, so this runs once per EID.
++        if ($.states[_eid].lastUpdated == 0) $.trackedEids.push(_eid);
++        $.states[_eid] = _state;
++    }
++
++    function _isEmpty(RateLimiterModule.RateLimitConfig memory _config) internal pure returns (bool) {
++        return !_config.outboundEnabled && !_config.inboundEnabled && _config.outboundLimit == 0
++            && _config.inboundLimit == 0 && _config.outboundWindow == 0 && _config.inboundWindow == 0;
++    }
++
++    /// @dev An enabled direction must recover at least one base unit per second (limit >= window, which
++    ///      also rules out a zero limit). Every write that advances the shared lastUpdated covers at least
++    ///      one second, so it credits each direction at least one unit and the per-write floor in
++    ///      _decayUsage can never stall recovery.
++    function _validateRateLimitConfig(RateLimiterModule.RateLimitConfig memory _config) internal pure {
++        if (
++            _config.outboundEnabled && (_config.outboundWindow == 0 || _config.outboundLimit < _config.outboundWindow)
++        ) {
++            revert RateLimiterModule.InvalidRateLimitConfig();
++        }
++        if (
++            _config.inboundEnabled && (_config.inboundWindow == 0 || _config.inboundLimit < _config.inboundWindow)
++        ) {
++            revert RateLimiterModule.InvalidRateLimitConfig();
++        }
++    }
++
++    function _validateRateLimitState(RateLimiterModule.RateLimitState memory _state) internal view {
++        if (_state.lastUpdated > block.timestamp) revert RateLimiterModule.InvalidRateLimitState();
++        // Zero means "never written" and would re-list the EID for default settlement. To reset a lane,
++        // write zero usage at the current timestamp, which behaves identically.
++        if (_state.lastUpdated == 0) revert RateLimiterModule.InvalidRateLimitState();
++    }
++
++    /// @dev Floors each direction independently. Both directions share one lastUpdated, so each write that
++    ///      advances it discards under one base unit of recovery per direction. The loss only ever slows
++    ///      recovery, never over-replenishes, and _validateRateLimitConfig keeps it from stalling.
++    function _decayUsage(
++        uint256 _usage,
++        uint256 _limit,
++        uint32 _window,
++        uint256 _elapsed
++    ) internal pure returns (uint256 decayedUsage) {
++        if (_usage == 0 || _elapsed == 0) {
++            return _usage;
++        }
++        // A zero limit or window only occurs on a disabled direction, which _currentRateLimitState zeroes
++        // anyway; returning 0 here keeps the division safe.
++        if (_limit == 0 || _window == 0 || _elapsed >= _window) {
++            return 0;
++        }
++
++        // cannot overflow: _limit <= type(uint112).max and _elapsed < _window <= type(uint32).max
++        uint256 replenished = (_limit * _elapsed) / _window;
++        return replenished >= _usage ? 0 : _usage - replenished;
++    }
+ }
+ 
+ 
+@@ -1714,166 +2595,6 @@
+ 
+ pragma solidity ^0.8.20;
+ 
+-import { MessagingReceipt, MessagingFee } from "../../oapp/OAppSenderUpgradeable.sol";
+-
+-/**
+- * @dev Struct representing token parameters for the OFT send() operation.
+- */
+-struct SendParam {
+-    uint32 dstEid; // Destination endpoint ID.
+-    bytes32 to; // Recipient address.
+-    uint256 amountLD; // Amount to send in local decimals.
+-    uint256 minAmountLD; // Minimum amount to send in local decimals.
+-    bytes extraOptions; // Additional options supplied by the caller to be used in the LayerZero message.
+-    bytes composeMsg; // The composed message for the send() operation.
+-    bytes oftCmd; // The OFT command to be executed, unused in default OFT implementations.
+-}
+-
+-/**
+- * @dev Struct representing OFT limit information.
+- * @dev These amounts can change dynamically and are up the the specific oft implementation.
+- */
+-struct OFTLimit {
+-    uint256 minAmountLD; // Minimum amount in local decimals that can be sent to the recipient.
+-    uint256 maxAmountLD; // Maximum amount in local decimals that can be sent to the recipient.
+-}
+-
+-/**
+- * @dev Struct representing OFT receipt information.
+- */
+-struct OFTReceipt {
+-    uint256 amountSentLD; // Amount of tokens ACTUALLY debited from the sender in local decimals.
+-    // @dev In non-default implementations, the amountReceivedLD COULD differ from this value.
+-    uint256 amountReceivedLD; // Amount of tokens to be received on the remote side.
+-}
+-
+-/**
+- * @dev Struct representing OFT fee details.
+- * @dev Future proof mechanism to provide a standardized way to communicate fees to things like a UI.
+- */
+-struct OFTFeeDetail {
+-    int256 feeAmountLD; // Amount of the fee in local decimals.
+-    string description; // Description of the fee.
+-}
+-
+-/**
+- * @title IOFT
+- * @dev Interface for the OftChain (OFT) token.
+- * @dev Does not inherit ERC20 to accommodate usage by OFTAdapter as well.
+- * @dev This specific interface ID is '0x02e49c2c'.
+- */
+-interface IOFT {
+-    // Custom error messages
+-    error InvalidLocalDecimals();
+-    error SlippageExceeded(uint256 amountLD, uint256 minAmountLD);
+-
+-    // Events
+-    event OFTSent(
+-        // GUID of the OFT message.
+-        // Destination Endpoint ID.
+-        // Address of the sender on the src chain.
+-        // Amount of tokens sent in local decimals.
+-        // Amount of tokens received in local decimals.
+-        bytes32 indexed guid,
+-        uint32 dstEid,
+-        address indexed fromAddress,
+-        uint256 amountSentLD,
+-        uint256 amountReceivedLD
+-    );
+-    event OFTReceived(
+-        // GUID of the OFT message.
+-        // Source Endpoint ID.
+-        // Address of the recipient on the dst chain.
+-        // Amount of tokens received in local decimals.
+-        bytes32 indexed guid,
+-        uint32 srcEid,
+-        address indexed toAddress,
+-        uint256 amountReceivedLD
+-    );
+-
+-    /**
+-     * @notice Retrieves interfaceID and the version of the OFT.
+-     * @return interfaceId The interface ID.
+-     * @return version The version.
+-     *
+-     * @dev interfaceId: This specific interface ID is '0x02e49c2c'.
+-     * @dev version: Indicates a cross-chain compatible msg encoding with other OFTs.
+-     * @dev If a new feature is added to the OFT cross-chain msg encoding, the version will be incremented.
+-     * ie. localOFT version(x,1) CAN send messages to remoteOFT version(x,1)
+-     */
+-    function oftVersion() external view returns (bytes4 interfaceId, uint64 version);
+-
+-    /**
+-     * @notice Retrieves the address of the token associated with the OFT.
+-     * @return token The address of the ERC20 token implementation.
+-     */
+-    function token() external view returns (address);
+-
+-    /**
+-     * @notice Indicates whether the OFT contract requires approval of the 'token()' to send.
+-     * @return requiresApproval Needs approval of the underlying token implementation.
+-     *
+-     * @dev Allows things like wallet implementers to determine integration requirements,
+-     * without understanding the underlying token implementation.
+-     */
+-    function approvalRequired() external view returns (bool);
+-
+-    /**
+-     * @notice Retrieves the shared decimals of the OFT.
+-     * @return sharedDecimals The shared decimals of the OFT.
+-     */
+-    function sharedDecimals() external view returns (uint8);
+-
+-    /**
+-     * @notice Provides a quote for OFT-related operations.
+-     * @param _sendParam The parameters for the send operation.
+-     * @return limit The OFT limit information.
+-     * @return oftFeeDetails The details of OFT fees.
+-     * @return receipt The OFT receipt information.
+-     */
+-    function quoteOFT(
+-        SendParam calldata _sendParam
+-    ) external view returns (OFTLimit memory, OFTFeeDetail[] memory oftFeeDetails, OFTReceipt memory);
+-
+-    /**
+-     * @notice Provides a quote for the send() operation.
+-     * @param _sendParam The parameters for the send() operation.
+-     * @param _payInLzToken Flag indicating whether the caller is paying in the LZ token.
+-     * @return fee The calculated LayerZero messaging fee from the send() operation.
+-     *
+-     * @dev MessagingFee: LayerZero msg fee
+-     *  - nativeFee: The native fee.
+-     *  - lzTokenFee: The lzToken fee.
+-     */
+-    function quoteSend(SendParam calldata _sendParam, bool _payInLzToken) external view returns (MessagingFee memory);
+-
+-    /**
+-     * @notice Executes the send() operation.
+-     * @param _sendParam The parameters for the send operation.
+-     * @param _fee The fee information supplied by the caller.
+-     *      - nativeFee: The native fee.
+-     *      - lzTokenFee: The lzToken fee.
+-     * @param _refundAddress The address to receive any excess funds from fees etc. on the src.
+-     * @return receipt The LayerZero messaging receipt from the send() operation.
+-     * @return oftReceipt The OFT rece
+[truncated — full diff is 83,387 bytes]
+> ```
+
+> </details>
+
 > > 💰 **Inherited supply authority** — holds `minter()` on **SfrxUSD**. Access controls on this contract gate root token supply.
 
-> 🔒 **Immutable References:** `composeMsgSender()` → TransparentUpgradeableProxy, `oApp()` → TransparentUpgradeableProxy
+> 🔒 **Immutable References:** `oApp()` → TransparentUpgradeableProxy, `composeMsgSender()` → TransparentUpgradeableProxy
 
 > #### 🌉 LayerZero v2 — Cross-chain Verifier (DVN) Config
 
@@ -3232,6 +4417,12 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > **Privileged write functions:**
 > - `setInitialTotalSupply(uint32 _eid, uint256 _amount)` — Set the initial total supply for a given chain ID added in v1.1.0
+> - `setAllowNegativeSupply(uint32 _eid, bool _allow)` — Set whether negative supply is allowed for a given chain ID added in v1.2.0
+> - `setRateLimitGlobalConfig(RateLimitGlobalConfig calldata _globalConfig)` — The global switch only stops consumption. Nothing changes rate, so no lane is settled: usage keeps decaying at each lane's configured rate while the switch is on.
+> - `setDefaultRateLimitConfig(RateLimitConfig calldata _defaultConfig)`
+> - `setRateLimitConfigs(SetRateLimitConfigParam[] calldata _params)`
+> - `setRateLimitStates(SetRateLimitStateParam[] calldata _params)`
+> - `checkpointRateLimits(uint32[] calldata _eids)`
 > - `setMsgInspector(address _msgInspector)` — Sets the message inspector address for the OFT. This is an optional contract that can be used to inspect both 'message' and 'options'.
 > - `setEnforcedOptions(EnforcedOptionParam[] calldata _enforcedOptions)` — Sets the enforced options for specific endpoint and message type combinations. Only the owner/admin of the OApp can call this function.
 > - `setPreCrime(address _preCrime)` — Sets the preCrime contract address. /
@@ -3250,11 +4441,11 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
-> | `0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2` | EOA ⚠️ Hot wallet (1,993 txs) | 2022-08-21 | EOA |
-> | `0xcbc616D595D38483e6AdC45C7E426f44bF230928` | EOA ⚠️ Hot wallet (1,092 txs) | 2024-03-06 | EOA |
-> | `0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e` | EOA ⚠️ Hot wallet (2,122 txs) | — | EOA |
+> | `0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2` | EOA ⚠️ Hot wallet (2,200 txs) | 2022-08-21 | EOA |
+> | `0xcbc616D595D38483e6AdC45C7E426f44bF230928` | EOA ⚠️ Hot wallet (1,308 txs) | 2024-03-06 | EOA |
+> | `0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e` | EOA ⚠️ Hot wallet (2,171 txs) | — | EOA |
 > | `0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228` | EOA | 2024-03-05 | EOA |
-> | `0x6e74053a3798e0fC9a9775F7995316b27f21c4D2` | EOA ⚠️ Hot wallet (4,940 txs) | 2025-02-08 | EOA |
+> | `0x6e74053a3798e0fC9a9775F7995316b27f21c4D2` | EOA ⚠️ Hot wallet (5,710 txs) | 2025-02-08 | EOA |
 
 > **Quorum history:**
 >   - 2022-08-21: ⚪ unchanged 3 → 3
@@ -3262,7 +4453,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 ### > 🟠 `endpoint()`
 
 > **Privileged write functions:**
-> - `send(SendParam calldata _sendParam, MessagingFee calldata _fee, address _refundAddress)` — Executes the send operation. - nativeFee: The native fee.
+> - `send(SendParam calldata _sendParam, MessagingFee calldata _fee, address _refundAddress)` — Executes the send() operation. - nativeFee: The native fee.
 
 > **Members (1):**
 
@@ -3306,7 +4497,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > > 🍃 **Shared infrastructure** (LayerZero EndpointV2) — reachable from the root contract but not specific to this protocol. BFS expansion stopped here; this contract's `owner()` / `delegate()` / role members are NOT followed into the dependency graph because they reflect the infrastructure's own governance, not the protocol's authority surface.
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **SfrxUSD**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `endpoint()` on **FraxOFTMintableAdapterUpgradeable**, upstream of `minter()` on **SfrxUSD**. Access controls on this contract gate root token supply.
 
 > _No roles detected._
 
@@ -3314,7 +4505,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 <a id="c-0xb898ad2976b4d8f2e21521c9db16b7497825e503"></a>
 ## > Timelock `0xb898Ad2976b4d8f2E21521C9db16b7497825E503`
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **SfrxUSD**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `upgradeability (TransparentUpgradeable)` on **FraxOFTMintableAdapterUpgradeable**, upstream of `minter()` on **SfrxUSD**. Access controls on this contract gate root token supply.
 
 ### > 🟢 `admin()`
 
@@ -3333,11 +4524,11 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
-> | `0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2` | EOA ⚠️ Hot wallet (1,993 txs) | — | EOA |
-> | `0xcbc616D595D38483e6AdC45C7E426f44bF230928` | EOA ⚠️ Hot wallet (1,092 txs) | — | EOA |
-> | `0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e` | EOA ⚠️ Hot wallet (2,122 txs) | — | EOA |
+> | `0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2` | EOA ⚠️ Hot wallet (2,200 txs) | — | EOA |
+> | `0xcbc616D595D38483e6AdC45C7E426f44bF230928` | EOA ⚠️ Hot wallet (1,308 txs) | — | EOA |
+> | `0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e` | EOA ⚠️ Hot wallet (2,171 txs) | — | EOA |
 > | `0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228` | EOA | — | EOA |
-> | `0x6e74053a3798e0fC9a9775F7995316b27f21c4D2` | EOA ⚠️ Hot wallet (4,940 txs) | — | EOA |
+> | `0x6e74053a3798e0fC9a9775F7995316b27f21c4D2` | EOA ⚠️ Hot wallet (5,710 txs) | — | EOA |
 > | `0xDf41722D7b1355dB08D4e7D0528fE9c82377Bb37` | EOA | — | EOA |
 > | `0xC6EF452b0de9E95Ccb153c2A5A7a90154aab3419` | EOA | — | EOA |
 
@@ -3374,16 +4565,16 @@ Controls **3 role(s)** across **3 contract(s)**
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
 | SfrxUSD `0xcf62...c5b6` | `upgradeability (TransparentUpgradeable)` | `upgradeTo(address)`, `upgradeToAndCall(address,bytes)` | — |
+| FraxOFTMintableAdapterUpgradeable `0x7311...E126` | `owner()` | `setInitialTotalSupply(uint32 _eid, uint256 _amount)`, `setAllowNegativeSupply(uint32 _eid, bool _allow)`, `setRateLimitGlobalConfig(RateLimitGlobalConfig calldata _globalConfig)`, `setDefaultRateLimitConfig(RateLimitConfig calldata _defaultConfig)` +10 more | — |
 | ProxyAdmin `0xeA0a...13cB` | `owner()` | `upgradeAndCall(ITransparentUpgradeableProxy proxy, address implementation, bytes memory data)`, `renounceOwnership()`, `transferOwnership(address newOwner)` | — |
-| FraxOFTMintableAdapterUpgradeable `0x7311...E126` | `owner()` | `setInitialTotalSupply(uint32 _eid, uint256 _amount)`, `setMsgInspector(address _msgInspector)`, `setEnforcedOptions(EnforcedOptionParam[] calldata _enforcedOptions)`, `setPreCrime(address _preCrime)` +4 more | — |
 
 ### 🟢 `0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1` — Gnosis Safe 3/6
 Controls **2 role(s)** across **1 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| SfrxUSD `0xcf62...c5b6` | `timelockAddress()` | `addMinter(address minter_address)`, `removeMinter(address minter_address)`, `setAllPricingParams(uint256 _newPricePerShareStored, uint256 _newPricePerShareIncPerSecond, uint256 _newLastSync)`, `setPricePerShareIncPerSecond(uint256 _newPricePerShareIncPerSecond)` +3 more | — |
 | SfrxUSD `0xcf62...c5b6` | `minter()` | `minter_burn_from(address b_address, uint256 b_amount)`, `minter_mint(address m_address, uint256 m_amount)` | — |
+| SfrxUSD `0xcf62...c5b6` | `timelockAddress()` | `addMinter(address minter_address)`, `removeMinter(address minter_address)`, `setAllPricingParams(uint256 _newPricePerShareStored, uint256 _newPricePerShareIncPerSecond, uint256 _newLastSync)`, `setPricePerShareIncPerSecond(uint256 _newPricePerShareIncPerSecond)` +3 more | — |
 
 
 ---
@@ -3391,8 +4582,8 @@ Controls **2 role(s)** across **1 contract(s)**
 
 | Source | Status |
 |---|---|
-| OFAC SDN | ✅ OFAC SDN screened (97 ETH addresses, cache: 2026-06-29) |
-| Chainalysis | ✅ Chainalysis screened |
+| OFAC SDN | ✅ OFAC SDN screened (127 ETH addresses, cache: 2026-12-21) |
+| Chainalysis | — Chainalysis not configured (no API key) |
 | **Result** | 17 addresses screened · ✅ 0 flagged |
 
 ---
@@ -3401,6 +4592,12 @@ Controls **2 role(s)** across **1 contract(s)**
 ✅ No direct EOA role holders detected.
 
 ---
-## ✅ Scan Integrity
+## ⚠️ Scan Integrity Report
 
-No issues detected. All block ranges covered, source and ABI resolved for all contracts.
+🟡 **WARN — NO_ABI**  `0x8f1B9c1fd67136D525E14D96Efb3887a33f16250`
+  ABI unavailable (API status=0)
+
+🟡 **WARN — NO_SOURCE**  `0x8f1B9c1fd67136D525E14D96Efb3887a33f16250`
+  Contract is verified but SourceCode field is empty
+
+_All ERRORs absent — WARN items are informational only._

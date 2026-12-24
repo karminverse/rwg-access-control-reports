@@ -188,6 +188,18 @@
 
     const it = c.item;
     const logo = it.logo ? '<img class="logo" src="' + esc(it.logo) + '" alt="" width="36" height="36" decoding="async">' : "";
+    // An asset in the weekly checkup shows its latest weekly scan; the earlier report, kept unchanged in
+    // reports/collateral/assessed/, stays one click away. It is labelled "Earlier report" on every card: the page
+    // cannot tell which scan a risk document relied on.
+    const a = it.assessed;
+    const scanned = r.reportDate ? '<span class="scanned">Scanned <time datetime="' + esc(r.reportDate) + '">' + esc(r.reportDate) + "</time></span>" : "";
+    let earlier = "";
+    if (a && a.md) {
+      const d = a.reportDate || "";
+      earlier = '<a class="earlier" href="' + esc(viewerHref(a.md)) + '" aria-label="' + esc(c.name) + ": the earlier report"
+        + (d ? ", " + esc(d) : "") + '">Earlier report' + (d ? ': <time datetime="' + esc(d) + '">' + esc(d) + "</time>" : "") + "</a>";
+    }
+    const when = earlier ? '<div class="when">' + scanned + earlier + "</div>" : scanned;
     return '<article class="card" id="' + c.id + '" tabindex="-1">'
       + '<div class="card-top"><div class="card-title">' + logo + "<div><h3>" + esc(c.name) + "</h3>" + (c.sub ? '<div class="subtitle">' + esc(c.sub) + "</div>" : "") + "</div></div>" + status + "</div>"
       + '<p class="summary">' + esc(m.summary || "") + "</p>"
@@ -195,7 +207,7 @@
       + '<div class="card-foot"><div class="actions">'
       + '<a class="btn primary sm" href="' + esc(it.href) + '" aria-label="Open the ' + esc(c.name) + ' access control report">Open report</a>'
       + (it.md ? '<a class="btn sm" href="' + esc(viewerHref(it.md)) + '" aria-label="' + esc(c.name) + ' report as Markdown">Markdown</a>' : "")
-      + "</div>" + (r.reportDate ? '<span class="scanned">Scanned <time datetime="' + esc(r.reportDate) + '">' + esc(r.reportDate) + "</time></span>" : "")
+      + "</div>" + when
       + "</div></article>";
   }
 

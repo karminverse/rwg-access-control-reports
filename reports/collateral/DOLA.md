@@ -13,7 +13,7 @@
 | ERC-4626 Vault | — |
 | Control Surface | ✅ Fully on-chain |
 | Scan Integrity | ✅ No issues detected |
-| Report Date | 2026-10-15 02:03 UTC |
+| Report Date | 2026-12-21 18:42 UTC |
 
 ### Surface Summary
 
@@ -27,9 +27,11 @@
 
 ## Changes Since Last Scan
 
-> Comparing **2026-10-15T01:32:56Z** (block 26194509) → **2026-10-15T02:02:11Z** (block 26194668).
+> Comparing **2026-12-14T19:51:57Z** (block 26630611) → **2026-12-21T18:41:35Z** (block 26680485).
 
-> ✅ No changes to roles, parameters, contracts, or findings.
+### Parameters
+- 🔄 `expansion` on **Fed** (`0x2b3454…90fd`)
+    - set_at_block: `26598877` → `26638421`
 
 
 ## 📋 Protocol Context
@@ -88,13 +90,13 @@
 
 | # | Minter | Name | Age | Active | Outstanding | Cap | Chair | Gov |
 |---:|---|---|---:|---:|---:|---:|---|---|
-| 0 | [`0x5E07...7EF7`](https://etherscan.io/address/0x5E075E40D01c82B6Bf0B0ecdb4Eb1D6984357EF7) | Frontier Fed (anDOLA) | 5.6y | active | 3.1M | — | [`0x8F97...DfC8`](https://etherscan.io/address/0x8F97cCA30Dbe80e7a8B462F1dD1a51C32accDfC8) | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
-| 1 | [`0x7eC0...5CDd`](https://etherscan.io/address/0x7eC0D931AFFBa01b77711C2cD07c76B970795CDd) | Stabilizer (2021) | 5.6y | retired | 4 | 0 | — | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
-| 2 | [`0x57D5...59E2`](https://etherscan.io/address/0x57D59a73CDC15fe717D2f1D433290197732659E2) | ConvexFed | 4.1y | retired | 647 | — | [`0x8F97...DfC8`](https://etherscan.io/address/0x8F97cCA30Dbe80e7a8B462F1dD1a51C32accDfC8) | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
-| 3 | [`0x5D53...e364`](https://etherscan.io/address/0x5D5392505ee69f9FE7a6a1c1AF14f17Db3B3e364) | AuraFed | 3.9y | retired | 102 | — | [`0x8F97...DfC8`](https://etherscan.io/address/0x8F97cCA30Dbe80e7a8B462F1dD1a51C32accDfC8) | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
-| 4 | [`0x2b34...90fd`](https://etherscan.io/address/0x2b34548b865ad66A2B046cb82e59eE43F75B90fd) | FiRM Fed | 3.8y | active | 109.8M | 100.00B | [`0x8F97...DfC8`](https://etherscan.io/address/0x8F97cCA30Dbe80e7a8B462F1dD1a51C32accDfC8) | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
-| 5 | [`0x6C5F...8f1F`](https://etherscan.io/address/0x6C5Fdc0c53b122Ae0f15a863C349f3A481DE8f1F) | Flash minter | 2.1y | active | 0 | 5.0M | — | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
-| 6 | [`0x67FC...f9cC`](https://etherscan.io/address/0x67FC21332D24FC5250a3B7fc988191ad7F38f9cC) | PSM Fed | 9mo | active | 200,000 | 10.0M | [`0x8F97...DfC8`](https://etherscan.io/address/0x8F97cCA30Dbe80e7a8B462F1dD1a51C32accDfC8) | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
+| 0 | [`0x5E07...7EF7`](https://etherscan.io/address/0x5E075E40D01c82B6Bf0B0ecdb4Eb1D6984357EF7) | Frontier Fed (anDOLA) | 5.8y | active | 3.1M | — | [`0x8F97...DfC8`](https://etherscan.io/address/0x8F97cCA30Dbe80e7a8B462F1dD1a51C32accDfC8) | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
+| 1 | [`0x7eC0...5CDd`](https://etherscan.io/address/0x7eC0D931AFFBa01b77711C2cD07c76B970795CDd) | Stabilizer (2021) | 5.8y | retired | 0 | 0 | — | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
+| 2 | [`0x57D5...59E2`](https://etherscan.io/address/0x57D59a73CDC15fe717D2f1D433290197732659E2) | ConvexFed | 4.3y | retired | 647 | — | [`0x8F97...DfC8`](https://etherscan.io/address/0x8F97cCA30Dbe80e7a8B462F1dD1a51C32accDfC8) | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
+| 3 | [`0x5D53...e364`](https://etherscan.io/address/0x5D5392505ee69f9FE7a6a1c1AF14f17Db3B3e364) | AuraFed | 4.1y | retired | 102 | — | [`0x8F97...DfC8`](https://etherscan.io/address/0x8F97cCA30Dbe80e7a8B462F1dD1a51C32accDfC8) | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
+| 4 | [`0x2b34...90fd`](https://etherscan.io/address/0x2b34548b865ad66A2B046cb82e59eE43F75B90fd) | FiRM Fed | 4.0y | active | 152.3M | 100.00B | [`0x8F97...DfC8`](https://etherscan.io/address/0x8F97cCA30Dbe80e7a8B462F1dD1a51C32accDfC8) | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
+| 5 | [`0x6C5F...8f1F`](https://etherscan.io/address/0x6C5Fdc0c53b122Ae0f15a863C349f3A481DE8f1F) | Flash minter | 2.3y | active | 0 | 5.0M | — | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
+| 6 | [`0x67FC...f9cC`](https://etherscan.io/address/0x67FC21332D24FC5250a3B7fc988191ad7F38f9cC) | PSM Fed | 1.0y | active | 200,000 | 10.0M | [`0x8F97...DfC8`](https://etherscan.io/address/0x8F97cCA30Dbe80e7a8B462F1dD1a51C32accDfC8) | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) |
 
 <strong>Reading this table</strong>
 
@@ -110,41 +112,41 @@
 <details>
 <summary><strong>📊 FiRM Markets</strong> <span class="section-sub">every market DBR lists: the FiRM Fed's ceiling, the DOLA it supplied and what borrowers owe</span></summary>
 
-> *49 registered market(s), 19 active. Aggregate fed ceiling = **306.6M** (max mint capacity); aggregate borrowed = **70.8M** (**23%** utilized) — live total DOLA exposure. Enumerated live each scan, so a newly-registered market appears automatically. Tracked in Changes-Since: **Borrowing**, **CF (bps)**. Live snapshot only, deliberately NOT diffed because it moves every block: Fed supplied, Idle DOLA. 18 row(s) not listed because ceiling, Fed supplied are all zero.*
+> *56 registered market(s), 26 active. Aggregate fed ceiling = **433.4M** (max mint capacity); aggregate borrowed = **49.7M** (**11%** utilized) — live total DOLA exposure. Enumerated live each scan, so a newly-registered market appears automatically. Tracked in Changes-Since: **Borrowing**, **CF (bps)**. Live snapshot only, deliberately NOT diffed because it moves every block: Fed supplied, Idle DOLA. 25 row(s) not listed because ceiling, Fed supplied are all zero.*
 
 | # | Market | Name | Age | Fed ceiling | Borrowed | Utilization | Fed supplied | Idle DOLA | Borrowing | CF (bps) |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | [`0x63Df...7035`](https://etherscan.io/address/0x63Df5e23Db45a2066508318f172bA45B9CD37035) | WETH | 3.8y | 10.0M | 53,845 | 0.5% | 2.0M | 1.9M | open | 8,500 |
-| 1 | [`0x743A...1dCf`](https://etherscan.io/address/0x743A502cf0e213F6FEE56cD9C6B03dE7Fa951dCf) | stETH *(inactive)* | 3.7y | 0 | 2,400 | — | 216,974 | 214,574 | paused | 8,000 |
-| 2 | [`0x7Cd3...6b37`](https://etherscan.io/address/0x7Cd3ab8354289BEF52c84c2BF0A54E3608e66b37) | gOHM *(inactive)* | 3.6y | 0 | 0 | — | 11,062 | 11,066 | paused | 7,500 |
-| 3 | [`0x63fA...1Ee8`](https://etherscan.io/address/0x63fAd99705a255fE2D500e498dbb3A9aE5AA1Ee8) | CRV | 3.6y | 3.0M | 0 | 0.0% | 500,000 | 500,000 | open | 6,300 |
-| 4 | [`0x3474...397a`](https://etherscan.io/address/0x3474ad0e3a9775c9F68B415A7a9880B0CAB9397a) | cvxCRV | 3.4y | 3.0M | 94,130 | 3.1% | 529,939 | 435,820 | open | 4,800 |
-| 5 | [`0xb516...330B`](https://etherscan.io/address/0xb516247596Ca36bf32876199FBdCaD6B3322330B) | INV *(inactive)* | 3.4y | 0 | 131,813 | — | 284,500 | 152,707 | paused | 3,000 |
-| 6 | [`0x27b6...F9c4`](https://etherscan.io/address/0x27b6c301Fd441f3345d61B7a4245E1F823c3F9c4) | yvyCRV | 3.2y | 400,000 | 112,305 | 28.1% | 171,643 | 59,370 | open | 4,800 |
-| 7 | [`0x0971...9b26`](https://etherscan.io/address/0x0971B1690d101169BFca4715897aD3a9b3C39b26) | DAI | 3.1y | 500 | 26 | 5.2% | 57 | 31 | paused | 9,000 |
-| 8 | [`0xdc22...dF6b`](https://etherscan.io/address/0xdc2265cBD15beD67b5F2c0B82e23FcE4a07ddF6b) | CVX | 3.1y | 3.0M | 176,778 | 5.9% | 551,604 | 374,826 | open | 6,500 |
-| 9 | [`0x3FD3...50BC`](https://etherscan.io/address/0x3FD3daBB9F9480621C8A111603D3Ba70F17550BC) | wstETH | 2.8y | 50.0M | 631,794 | 1.3% | 2.0M | 1.4M | open | 8,500 |
-| 10 | [`0x48BA...4E7C`](https://etherscan.io/address/0x48BA574Edf0bc4E2E40B529863aaA6a67c264E7C) | WBTC | 2.6y | 10.0M | 138,847 | 1.4% | 2.0M | 1.9M | open | 8,500 |
-| 11 | [`0x0c0b...D168`](https://etherscan.io/address/0x0c0bb843FAbda441edeFB93331cFff8EC92bD168) | st-yETH *(inactive)* | 2.4y | 0 | 0 | — | 460,000 | 460,000 | paused | 5,000 |
-| 12 | [`0x79eF...AEc4`](https://etherscan.io/address/0x79eF6d28C41e47A588E2F2ffB4140Eb6d952AEc4) | sUSDe | 2.2y | 5.0M | 437,722 | 8.8% | 601,000 | 163,278 | open | 9,000 |
-| 13 | [`0x6A52...631E`](https://etherscan.io/address/0x6A522f3BD3fDA15e74180953f203cf55aA6C631E) | crvUSDDOLA-f *(inactive)* | 2.1y | 0 | 0 | — | 54,989 | 54,989 | paused | 9,000 |
-| 14 | [`0x2A25...77FF`](https://etherscan.io/address/0x2A256306D8ba899E33B01e495982656884Ac77FF) | cbBTC | 2.1y | 10.0M | 108,335 | 1.1% | 1.1M | 1.0M | open | 8,500 |
-| 15 | [`0xf013...c4f5`](https://etherscan.io/address/0xf013D998D4cf7f45547958094F1EEE75Ca43c4f5) | yvCurve-DOLA-FRAXPYUSD-f *(inactive)* | 2.0y | 0 | 0 | — | 0 | 0 | paused | 9,000 |
-| 16 | [`0x87df...72Ea`](https://etherscan.io/address/0x87df9A00f0e4908e61756d2Fcb348ADF95Ce72Ea) | DOLAFRAXBP3CRV-f *(inactive)* | 2.0y | 0 | 0 | — | 0 | 0 | paused | 9,000 |
-| 17 | [`0x4E26...db1a`](https://etherscan.io/address/0x4E264618dC015219CD83dbc53B31251D73c2db1a) | yvCurve-DOLA-sUSDe-f | 1.9y | 20.0M | 11.3M | 56.6% | 13.2M | 1.9M | open | 9,200 |
-| 18 | [`0xb427...4A99`](https://etherscan.io/address/0xb427fC22561f3963B04202F9bb5BCEbd76c14A99) | DOLA-sUSDe | 1.9y | 80.0M | 41.9M | 52.4% | 58.3M | 16.4M | open | 9,200 |
-| 19 | [`0x4A33...808b`](https://etherscan.io/address/0x4A33baFA8a31E4ec9649f65646022cAD1957808b) | yvCurve-DOLA-sUSDS-f | 1.9y | 50.0M | 1.0M | 2.0% | 4.1M | 3.1M | open | 9,000 |
-| 20 | [`0xD68d...4b29`](https://etherscan.io/address/0xD68d3a44d46dd50BFeBa8Cca544717B76e7C4b29) | DOLA-sUSDS | 1.9y | 50.0M | 4.9M | 9.8% | 10.8M | 5.9M | open | 9,000 |
-| 21 | [`0xb8bc...D565`](https://etherscan.io/address/0xb8bc1E9c0a2d445bc39d2A745F47619E954dD565) | yvCurve-sDOLA-scrvUSD-f *(inactive)* | 1.8y | 0 | 0 | — | 30,000 | 30,001 | paused | 8,750 |
-| 22 | [`0xB907...8f9a`](https://etherscan.io/address/0xB907Dcc926b5991A149d04Cb7C0a4a25dC2D8f9a) | deUSD/DOLA *(inactive)* | 1.6y | 0 | 0 | — | 0 | 0 | paused | 9,000 |
-| 23 | [`0xC008...8cCF`](https://etherscan.io/address/0xC0086Ff652c67f43F00F0F9C69Ef6c33640C8cCF) | yvCurve-DOLA-USR-f *(inactive)* | 1.6y | 0 | 88 | — | 1,000 | 919 | paused | 9,000 |
-| 24 | [`0xf85e...2db2`](https://etherscan.io/address/0xf85ed61dFd00bCD89ae0a6085b062a261E222db2) | PT-sUSDE-31JUL2025 *(inactive)* | 1.4y | 0 | 0 | — | 28,537 | 28,537 | paused | 9,150 |
-| 25 | [`0xe4D4...12E4`](https://etherscan.io/address/0xe4D47Ef77AC2C3FA4019Cd169Ac1Dd9E27cb12E4) | DOLAwstUSR *(inactive)* | 1.0y | 0 | 0 | — | 680,000 | 680,000 | paused | 9,000 |
-| 26 | [`0xC45E...6C4d`](https://etherscan.io/address/0xC45E9c231ab5D9Bd3F1131E7901B100D8D236C4d) | savedola | 3mo | 5.0M | 4.1M | 82.7% | 4.9M | 766,683 | open | 8,700 |
-| 27 | [`0xf928...9D9A`](https://etherscan.io/address/0xf9287c29Cb888F4834B7D2757a833D509e7f9D9A) | reusdsdola | 57d | 2.5M | 2.4M | 95.2% | 2.5M | 111,250 | open | 8,500 |
-| 28 | [`0x1fD4...6916`](https://etherscan.io/address/0x1fD4985cdd57bDb1eD646B10B7952fCD58946916) | yvCurve-reUSD-sDOLA-f | 57d | 2.5M | 2.4M | 95.1% | 2.5M | 111,632 | open | 8,500 |
-| 29 | [`0x3542...9EaA`](https://etherscan.io/address/0x3542b39DCedC01f82c6e7af0EEC424726d019EaA) | sinvUSD | 5d | 200,000 | 30,538 | 15.3% | 200,000 | 169,462 | open | 7,500 |
-| 30 | [`0xa956...f02d`](https://etherscan.io/address/0xa95605313EB4544f784e699dE93e9232DbFcf02d) | ysyBOLD | 2d | 2.0M | 837,681 | 41.9% | 2.0M | 1.2M | open | 8,500 |
+| 0 | [`0x63Df...7035`](https://etherscan.io/address/0x63Df5e23Db45a2066508318f172bA45B9CD37035) | WETH | 4.0y | 10.0M | 45,126 | 0.5% | 2.0M | 1.9M | open | 8,500 |
+| 1 | [`0x743A...1dCf`](https://etherscan.io/address/0x743A502cf0e213F6FEE56cD9C6B03dE7Fa951dCf) | stETH *(inactive)* | 3.9y | 0 | 2,400 | — | 7,400 | 5,000 | paused | 8,000 |
+| 2 | [`0x63fA...1Ee8`](https://etherscan.io/address/0x63fAd99705a255fE2D500e498dbb3A9aE5AA1Ee8) | CRV | 3.8y | 3.0M | 0 | 0.0% | 500,000 | 500,000 | open | 6,300 |
+| 3 | [`0x3474...397a`](https://etherscan.io/address/0x3474ad0e3a9775c9F68B415A7a9880B0CAB9397a) | cvxCRV | 3.6y | 3.0M | 75,408 | 2.5% | 129,939 | 54,563 | open | 4,800 |
+| 4 | [`0xb516...330B`](https://etherscan.io/address/0xb516247596Ca36bf32876199FBdCaD6B3322330B) | INV *(inactive)* | 3.6y | 0 | 0 | — | 8,302 | 8,322 | paused | 3,000 |
+| 5 | [`0x27b6...F9c4`](https://etherscan.io/address/0x27b6c301Fd441f3345d61B7a4245E1F823c3F9c4) | yvyCRV | 3.4y | 400,000 | 57,014 | 14.3% | 91,643 | 34,661 | open | 4,800 |
+| 6 | [`0x0971...9b26`](https://etherscan.io/address/0x0971B1690d101169BFca4715897aD3a9b3C39b26) | DAI | 3.3y | 500 | 26 | 5.2% | 57 | 31 | paused | 9,000 |
+| 7 | [`0xdc22...dF6b`](https://etherscan.io/address/0xdc2265cBD15beD67b5F2c0B82e23FcE4a07ddF6b) | CVX | 3.2y | 3.0M | 26,701 | 0.9% | 551,604 | 524,903 | open | 6,500 |
+| 8 | [`0x3FD3...50BC`](https://etherscan.io/address/0x3FD3daBB9F9480621C8A111603D3Ba70F17550BC) | wstETH | 3.0y | 50.0M | 560,346 | 1.1% | 2.0M | 1.4M | open | 8,500 |
+| 9 | [`0x48BA...4E7C`](https://etherscan.io/address/0x48BA574Edf0bc4E2E40B529863aaA6a67c264E7C) | WBTC | 2.8y | 10.0M | 68,118 | 0.7% | 2.0M | 1.9M | open | 8,500 |
+| 10 | [`0x79eF...AEc4`](https://etherscan.io/address/0x79eF6d28C41e47A588E2F2ffB4140Eb6d952AEc4) | sUSDe | 2.4y | 5.0M | 105,518 | 2.1% | 601,000 | 496,688 | open | 9,000 |
+| 11 | [`0x2A25...77FF`](https://etherscan.io/address/0x2A256306D8ba899E33B01e495982656884Ac77FF) | cbBTC | 2.2y | 10.0M | 150,800 | 1.5% | 1.1M | 991,097 | open | 8,500 |
+| 12 | [`0xf013...c4f5`](https://etherscan.io/address/0xf013D998D4cf7f45547958094F1EEE75Ca43c4f5) | yvCurve-DOLA-FRAXPYUSD-f *(inactive)* | 2.2y | 0 | 0 | — | 0 | 0 | paused | 9,000 |
+| 13 | [`0x87df...72Ea`](https://etherscan.io/address/0x87df9A00f0e4908e61756d2Fcb348ADF95Ce72Ea) | DOLAFRAXBP3CRV-f *(inactive)* | 2.2y | 0 | 0 | — | 0 | 0 | paused | 9,000 |
+| 14 | [`0x4E26...db1a`](https://etherscan.io/address/0x4E264618dC015219CD83dbc53B31251D73c2db1a) | yvCurve-DOLA-sUSDe-f | 2.1y | 20.0M | 6.4M | 31.8% | 13.2M | 6.9M | open | 9,200 |
+| 15 | [`0xb427...4A99`](https://etherscan.io/address/0xb427fC22561f3963B04202F9bb5BCEbd76c14A99) | DOLA-sUSDe | 2.1y | 80.0M | 16.2M | 20.3% | 58.3M | 42.1M | open | 9,200 |
+| 16 | [`0x4A33...808b`](https://etherscan.io/address/0x4A33baFA8a31E4ec9649f65646022cAD1957808b) | yvCurve-DOLA-sUSDS-f | 2.0y | 50.0M | 0 | 0.0% | 4.1M | 4.1M | open | 9,000 |
+| 17 | [`0xD68d...4b29`](https://etherscan.io/address/0xD68d3a44d46dd50BFeBa8Cca544717B76e7C4b29) | DOLA-sUSDS | 2.0y | 50.0M | 4.2M | 8.3% | 10.8M | 6.6M | open | 9,000 |
+| 18 | [`0xB907...8f9a`](https://etherscan.io/address/0xB907Dcc926b5991A149d04Cb7C0a4a25dC2D8f9a) | deUSD/DOLA *(inactive)* | 1.8y | 0 | 0 | — | 0 | 0 | paused | 9,000 |
+| 19 | [`0xC45E...6C4d`](https://etherscan.io/address/0xC45E9c231ab5D9Bd3F1131E7901B100D8D236C4d) | savedola | 5mo | 10.0M | 5.8M | 57.8% | 9.9M | 4.2M | open | 8,700 |
+| 20 | [`0xf928...9D9A`](https://etherscan.io/address/0xf9287c29Cb888F4834B7D2757a833D509e7f9D9A) | reusdsdola | 4mo | 2.5M | 785,485 | 31.4% | 2.5M | 1.7M | open | 8,500 |
+| 21 | [`0x1fD4...6916`](https://etherscan.io/address/0x1fD4985cdd57bDb1eD646B10B7952fCD58946916) | yvCurve-reUSD-sDOLA-f | 4mo | 2.5M | 976,684 | 39.1% | 2.5M | 1.5M | open | 8,500 |
+| 22 | [`0x3542...9EaA`](https://etherscan.io/address/0x3542b39DCedC01f82c6e7af0EEC424726d019EaA) | sinvUSD | 2mo | 1.0M | 0 | 0.0% | 990,000 | 990,000 | open | 8,500 |
+| 23 | [`0xa956...f02d`](https://etherscan.io/address/0xa95605313EB4544f784e699dE93e9232DbFcf02d) | ysyBOLD | 2mo | 2.0M | 1.6M | 79.8% | 2.0M | 394,145 | open | 8,500 |
+| 24 | [`0x5292...b0Ee`](https://etherscan.io/address/0x529203f9F07c66d2D96812E3D942387312Fab0Ee) | sSwanUSD | 47d | 10.0M | 6.1M | 61.3% | 10.0M | 3.9M | open | 8,500 |
+| 25 | [`0xCCfD...524E`](https://etherscan.io/address/0xCCfD76343a09F9B12347eFBCeAB8Df8b4191524E) | DOLAswan | 28d | 10.0M | 2.2M | 21.6% | 5.0M | 2.8M | open | 8,500 |
+| 26 | [`0x5013...D6f5`](https://etherscan.io/address/0x5013b887DE98BBD9ee5BA28c2E23080237d3D6f5) | PT-USDe-31MAY2027 | 17d | 25.0M | 0 | 0.0% | 4.0M | 4.0M | open | 9,200 |
+| 27 | [`0xfFb1...4462`](https://etherscan.io/address/0xfFb150C2d9c4999C99125260bC401763080F4462) | PT-USDe-28FEB2027 | 17d | 25.0M | 2.4M | 9.5% | 7.0M | 4.6M | open | 9,200 |
+| 28 | [`0x720C...325E`](https://etherscan.io/address/0x720C49714696F78Ec4473A1a0646C25Cf2e6325E) | PT-USDe-31AUG2027 | 17d | 25.0M | 880,134 | 3.5% | 6.0M | 5.1M | open | 9,200 |
+| 29 | [`0x9A4e...555D`](https://etherscan.io/address/0x9A4eAd4AaD49dC6411b5a53F3191EB66F14C555D) | PT-USDe-30NOV2027 | 17d | 25.0M | 732,297 | 2.9% | 6.0M | 5.3M | open | 9,200 |
+| 30 | [`0x420a...dA5F`](https://etherscan.io/address/0x420a3A24D3075c168ed37388AA3B51b228FEdA5F) | DOLAinvUSD | 11d | 1.0M | 398,102 | 39.8% | 990,000 | 591,898 | open | 8,500 |
 
 <strong>Reading this table</strong>
 
@@ -180,10 +182,11 @@
     - *Impact:* The Timelock's admin decides what the Timelock executes, and the Timelock holds every root role around DOLA: the operator, the gov of each Fed, DBR's operator and the gov of every FiRM market. Replacing GovernorMills replaces the INV vote in front of all of it. The admin changed three times, all in 2021: through a GovernorAlpha proposal to an earlier GovernorMills deployment (2021-10-15), through that deployment's guardian path to the deployer EOA (2021-10-22), and by the EOA, as admin, to GovernorMills (2021-11-27).
 - **4. `changeMarketCeiling(IMarket,uint)`** 🟡 on [**FiRM Fed (0x2b34548b865ad66A2B046cb82e59eE43F75B90fd)**](#c-0x2b34548b865ad66a2b046cb82e59ee43f75b90fd)
     - *Role gate:* gov() on the FiRM Fed: the Timelock, 2-day delay, after an INV vote. Any address can be given a ceiling; it takes effect only through expansion, which also needs DBR 0xAD038Eb671c44b853887A7E32528FaB35dC5D710 to list the market (addMarket belongs to the Timelock) and the market's borrowing to be open (the RWG's 1-of-4 pause Safe can pause it; only gov reopens it).
-    - *Live current value (as of block 26,179,133):* `49 markets · highest 80M (DOLA-sUSDe market) · 50M ×3 · 20M ×1 · 10M ×3 · 5M ×2 · 3M ×3 · 2.5M ×2 · 2M ×1 · <1M ×3 · 0 ×30 (retired/unfunded)`
+    - *Live current value (as of block 26,594,834):* `56 markets · highest 80M (DOLA-sUSDe market) · 50M ×3 · 25M ×4 · 20M ×1 · 10M ×6 · 5M ×1 · 3M ×3 · 2.5M ×2 · 2M ×1 · +1 more tier · <1M ×2 · 0 ×30 (retired/unfunded)`
       *Full per-market breakdown in the Permissioned Parameters table.*
-    - *Recorded changes:* 129 historical event(s); last setter `0xBeCCB6bb0aa4ab551966A7E4B97cec74bb359Bf6`
-    - *Profile-declared value (verified at block 26,193,469):* `At block 26,193,469 ceilings summed to about 306.6M over 19 markets; DOLA-sUSDe carried the largest, 80M.`
+    - *Recorded changes:* 139 historical event(s); last setter `0xBeCCB6bb0aa4ab551966A7E4B97cec74bb359Bf6`
+    - *⚠️ Stale profile-declared value (verified at block 26,193,469):* `At block 26,193,469 ceilings summed to about 306.6M over 19 markets; DOLA-sUSDe carried the largest, 80M.`
+      *On-chain state advanced 401,365 blocks past the verification point; refresh per /debrief §9d.*
     - *Threshold:* Any amount per market. Once raised, the chair Safe can mint up to the ceiling minus what the Fed already supplied into that market, in one transaction and with no delay.
     - *Impact:* Caps further FiRM Fed expansion into one market. Minted DOLA waits in the market until borrowers draw it against collateral at that market's collateral factor and oracle, so raising a ceiling enlarges DOLA's exposure to that market's collateral. Lowering it recalls nothing: at block 26,193,469 markets with a ceiling of 0 still held 1.77M of Fed supply. The Fed emits no event for it; the queued Timelock transaction and the Fed ceiling column in the FiRM Markets table are the signals.
 - **5. `changeSupplyCeiling(uint)`** 🟡 on [**FiRM Fed (0x2b34548b865ad66A2B046cb82e59eE43F75B90fd)**](#c-0x2b34548b865ad66a2b046cb82e59ee43f75b90fd)
@@ -269,17 +272,18 @@
 - 🔄 [**Observed: volatile parameter `expansion` on Fed**](#c-0x5e075e40d01c82b6bf0b0ecdb4eb1d6984357ef7) — `expansion(uint amount)` changed 58 times. Current value: ``. Assess change pattern.
 - 🔄 [**Observed: volatile parameter `contraction` on Fed**](#c-0x5e075e40d01c82b6bf0b0ecdb4eb1d6984357ef7) — `contraction(uint amount)` changed 77 times. Current value: ``. Assess change pattern.
 - 🔄 [**Observed: volatile parameter `supplyCeiling` on Fed**](#c-0x2b34548b865ad66a2b046cb82e59ee43f75b90fd) — `changeSupplyCeiling(uint _supplyCeiling)` changed 18 times. Current value: `100000000000000000000000000000 (100,000,000,000.000000e18)`. Assess change pattern.
-- 🔄 [**Observed: volatile parameter `ceilings` on Fed**](#c-0x2b34548b865ad66a2b046cb82e59ee43f75b90fd) — `changeMarketCeiling(IMarket _market, uint _ceiling)` changed 129 times. Current value: 49 markets · highest 80M (DOLA-sUSDe market) · 50M ×3 · 20M ×1 · 10M ×3 · 5M ×2 · 3M ×3 · 2.5M ×2 · 2M ×1 · <1M ×3 · 0 ×30 (retired/unfunded) — full per-key breakdown in the Permissioned Parameters table on Fed. Assess change pattern.
-- 🔄 [**Observed: volatile parameter `expansion` on Fed**](#c-0x2b34548b865ad66a2b046cb82e59ee43f75b90fd) — `expansion(IMarket market, uint amount)` changed 307 times. Current value: ``. Assess change pattern.
-- 🔄 [**Observed: volatile parameter `contraction` on Fed**](#c-0x2b34548b865ad66a2b046cb82e59ee43f75b90fd) — `contraction(IMarket market, uint amount)` changed 177 times. Current value: ``. Assess change pattern.
+- 🔄 [**Observed: volatile parameter `ceilings` on Fed**](#c-0x2b34548b865ad66a2b046cb82e59ee43f75b90fd) — `changeMarketCeiling(IMarket _market, uint _ceiling)` changed 139 times. Current value: 56 markets · highest 80M (DOLA-sUSDe market) · 50M ×3 · 25M ×4 · 20M ×1 · 10M ×6 · 5M ×1 · 3M ×3 · 2.5M ×2 · 2M ×1 · +1 more tier · <1M ×2 · 0 ×30 (retired/unfunded) — full per-key breakdown in the Permissioned Parameters table on Fed. Assess change pattern.
+- 🔄 [**Observed: volatile parameter `expansion` on Fed**](#c-0x2b34548b865ad66a2b046cb82e59ee43f75b90fd) — `expansion(IMarket market, uint amount)` changed 325 times. Current value: ``. Assess change pattern.
+- 🔄 [**Observed: volatile parameter `contraction` on Fed**](#c-0x2b34548b865ad66a2b046cb82e59ee43f75b90fd) — `contraction(IMarket market, uint amount)` changed 189 times. Current value: ``. Assess change pattern.
 
 </details>
 
 - 🎚️ [**Observed: 6 critical parameter levers (HIGH: 3, MEDIUM: 3)**](#sec-critical-params) — Asset has 6 on-chain parameter levers curated as high-impact for lender-side risk. See the 🎚️ Critical Parameter Levers section for the role gate, current value, threshold, and impact of each. These are singular setters / function calls that flip risk surface in one tx — direct dilution, safety-mechanism closure, authority transfer, or oracle repointing. Verify role-gate identities and threshold distance-to-trigger against current operating posture.
 
-### 🟡 MEDIUM (1)
+### 🟡 MEDIUM (2)
 
 - 🚦 **Observed: no pause() primitive — supply contractable via reduce/shutdown lever** — Supply-altering surface on `DOLA [ERC20]`, `Fed`, `PSMFed` has no pause()/unpause() primitive or PAUSE-tagged role, but new issuance can be halted at the source by contracting supply via `contraction` on Fed, `contraction` on PSMFed — a per-market/asset brake rather than a global freeze. Verify the contraction lever's authority is an acceptable incident response.
+- 🟡 [**Stale profile narrative: critical lever `changeMarketCeiling(IMarket,uint)` on FiRM Fed (0x2b34548b865ad66A2B046cb82e59eE43F75B90fd)**](#c-0x5e075e40d01c82b6bf0b0ecdb4eb1d6984357ef7) — Profile `current_value` text was last verified at block 26,193,469; on-chain state has advanced to block 26,594,834 (401,365 blocks later). The lever has 139 total recorded change(s) across bound ParamState(s). Refresh the `current_value` field in the profile and bump `reviewed_at_block` to the current scan tip during /debrief §9d.
 
 </details>
 
@@ -387,7 +391,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 | 2 | PSMFed | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2025-09-01 |
 | 3 | VaultFed | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2025-03-04 |
 | 4 | MainnetDolaFlashMinter | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2024-09-11 |
-| 5 | OptiFedCCTP | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2024-04-28 |
+| 5 | BaseFedCCTP | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2024-04-28 |
 
 **`mint`** *(per-asset)* 🔴 **SILENT** *(no event)*
 
@@ -429,9 +433,9 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 |---|---|---|---|---|
 | 1 | VaultFed | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-08-03 |
 | 2 | PSMFed | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2025-12-20 |
-| 3 | BaseNetworkFed | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2025-07-15 |
-| 4 | ArbiFed | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2025-07-15 |
-| 5 | AuraStablepoolFed | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2025-07-15 |
+| 3 | OptiFedCCTP | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2025-07-15 |
+| 4 | BaseFedCCTP | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2025-07-15 |
+| 5 | ConvexFedV2 | `(Safe-mediated)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2025-07-15 |
 
 ---
 <a id="c-0x926df14a23be491164dcf93f4c468a50ef659d5b"></a>
@@ -500,10 +504,10 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
-> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,642 txs) | 2023-03-17 | EOA |
+> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,654 txs) | 2023-03-17 | EOA |
 > | `0x9F3614afb3Df9f899caDBFfaA05c6C908059F726` | EOA | 2022-10-08 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,800 txs) | — | EOA |
-> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,460 txs) | — | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | — | EOA |
+> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,464 txs) | — | EOA |
 > | `0x6535020cCeB810Bdb3F3cA5e93dE2460FF7989BB` | EOA | 2025-12-11 | EOA |
 > | `0x52f63971afD2a32524c859C29943f9BEa38CA907` | EOA | 2022-09-06 | EOA |
 
@@ -622,7 +626,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > > 💰 **Inherited supply authority** — holds `minter()` on **DOLA [ERC20]**. Access controls on this contract gate root token supply.
 
-> 🔒 **Immutable References:** `dola()` → DOLA, `dbr()` → DBR (DolaBorrowingRights)
+> 🔒 **Immutable References:** `dbr()` → DBR (DolaBorrowingRights), `dola()` → DOLA
 
 ### > 🟢 `chair()` · 🏛️ governance
 
@@ -642,10 +646,10 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
-> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,642 txs) | 2023-03-17 | EOA |
+> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,654 txs) | 2023-03-17 | EOA |
 > | `0x9F3614afb3Df9f899caDBFfaA05c6C908059F726` | EOA | 2022-10-08 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,800 txs) | — | EOA |
-> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,460 txs) | — | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | — | EOA |
+> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,464 txs) | — | EOA |
 > | `0x6535020cCeB810Bdb3F3cA5e93dE2460FF7989BB` | EOA | 2025-12-11 | EOA |
 > | `0x52f63971afD2a32524c859C29943f9BEa38CA907` | EOA | 2022-09-06 | EOA |
 
@@ -672,11 +676,9 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > #### 🔧 Permissioned Parameters
 
-> **`ceilings`** *(per-asset)* 🔄 **ACTIVE** (129 changes)
+> **`ceilings`** *(per-asset)* 🔄 **ACTIVE** (139 changes)
 
-> > ⚠️ **Over-counted history** — the 5 retained history rows resolve to only 4 distinct transaction(s), so some rows are duplicate records of the same call. Treat the change count as an upper bound.
-
-> > ⚠️ This parameter has been changed **129 times** — monitor for unexpected modifications.
+> > ⚠️ This parameter has been changed **139 times** — monitor for unexpected modifications.
 
 > | Asset | Current Value |
 > |---|---|
@@ -692,29 +694,35 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | PT-sUSDE-29MAY2025 market `0x2D47...FBD9` | `0` |
 > | dola-save market `0x2fed...2FC9` | `0` |
 > | cvxCRV market `0x3474...397a` | `3000000000000000000000000 (3,000,000.000000e18)` |
-> | sinvUSD market `0x3542...9EaA` | `200000000000000000000000 (200,000.000000e18)` |
+> | sinvUSD market `0x3542...9EaA` | `1000000000000000000000000 (1,000,000.000000e18)` |
 > | DOLA/USR market `0x3Ac5...Fd5e` | `0` |
 > | wstETH market `0x3FD3...50BC` | `50000000000000000000000000 (50,000,000.000000e18)` |
+> | DOLAinvUSD market `0x420a...dA5F` | `1000000000000000000000000 (1,000,000.000000e18)` |
 > | crvDOLA market `0x4797...5B26` | `0` |
 > | WBTC market `0x48BA...4E7C` | `10000000000000000000000000 (10,000,000.000000e18)` |
 > | yvCurve-DOLA-sUSDS-f market `0x4A33...808b` | `50000000000000000000000000 (50,000,000.000000e18)` |
 > | yvCurve-DOLA-sUSDe-f market `0x4E26...db1a` | `20000000000000000000000000 (20,000,000.000000e18)` |
 > | yvCurve-DOLA-deUSD-f market `0x4f5e...C08e` | `0` |
+> | PT-USDe-31MAY2027 market `0x5013...D6f5` | `25000000000000000000000000 (25,000,000.000000e18)` |
+> | sSwanUSD market `0x5292...b0Ee` | `10000000000000000000000000 (10,000,000.000000e18)` |
 > | yvCurve-DOLA-scrvUSD-f market `0x5bb8...1CF2` | `0` |
 > | PT-sUSDE-25SEP2025 market `0x6073...dcc5` | `0` |
 > | savedola market `0x63D2...37E8` | `0` |
 > | WETH market `0x63Df...7035` | `10000000000000000000000000 (10,000,000.000000e18)` |
 > | CRV market `0x63fA...1Ee8` | `3000000000000000000000000 (3,000,000.000000e18)` |
 > | crvUSDDOLA-f market `0x6A52...631E` | `0` |
+> | PT-USDe-31AUG2027 market `0x720C...325E` | `25000000000000000000000000 (25,000,000.000000e18)` |
 > | stETH market `0x743A...1dCf` | `0` |
 > | sUSDe market `0x79eF...AEc4` | `5000000000000000000000000 (5,000,000.000000e18)` |
 > | gOHM market `0x7Cd3...6b37` | `0` |
 > | yvCurve-DOLA-FRXBP-f market `0x8205...C0e3` | `0` |
 > | DOLAFRAXBP3CRV-f market `0x87df...72Ea` | `0` |
 > | cvxFXS market `0x9368...B31b` | `0` |
+> | PT-USDe-30NOV2027 market `0x9A4e...555D` | `25000000000000000000000000 (25,000,000.000000e18)` |
 > | deUSD/DOLA market `0xB907...8f9a` | `0` |
 > | yvCurve-DOLA-USR-f market `0xC008...8cCF` | `0` |
-> | savedola market `0xC45E...6C4d` | `5000000000000000000000000 (5,000,000.000000e18)` |
+> | savedola market `0xC45E...6C4d` | `10000000000000000000000000 (10,000,000.000000e18)` |
+> | DOLAswan market `0xCCfD...524E` | `10000000000000000000000000 (10,000,000.000000e18)` |
 > | DOLA-sUSDS market `0xD68d...4b29` | `50000000000000000000000000 (50,000,000.000000e18)` |
 > | PT-USDe-27NOV2025 market `0xF706...b11f` | `0` |
 > | sFRAX market `0xFEA3...54f1` | `0` |
@@ -729,25 +737,26 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | yvCurve-DOLA-FRAXPYUSD-f market `0xf013...c4f5` | `0` |
 > | PT-sUSDE-31JUL2025 market `0xf85e...2db2` | `0` |
 > | reusdsdola market `0xf928...9D9A` | `2500000000000000000000000 (2,500,000.000000e18)` |
+> | PT-USDe-28FEB2027 market `0xfFb1...4462` | `25000000000000000000000000 (25,000,000.000000e18)` |
 
 > | Field | Value |
 > |---|---|
 > | Setter | `changeMarketCeiling(IMarket _market, uint _ceiling)` |
 > | Gated by | `gov()` |
 > | Tags | `SUPPLY` |
-> | Last changed | 2026-10-12 |
+> | Last changed | 2026-12-09 |
 > | Changed by | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) |
-> | Total changes | 129 🔄 |
+> | Total changes | 139 🔄 |
 
-> **Recent changes (showing last 5 of 129):**
+> **Recent changes (showing last 5 of 139):**
 
 > | # | Asset | Value | Set By | Date |
 > |---|---|---|---|---|
-> | 1 | ysyBOLD market | `_ceiling=2000000000000000000000000 (2,000,000.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-10-12 |
-> | 2 | yvCurve-reUSD-sDOLA-f market | `_ceiling=2500000000000000000000000 (2,500,000.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-10-11 |
-> | 3 | reusdsdola market | `_ceiling=2500000000000000000000000 (2,500,000.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-10-11 |
-> | 4 | sinvUSD market | `_ceiling=200000000000000000000000 (200,000.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-10-09 |
-> | 5 | yvCurve-reUSD-sDOLA-f market | `_ceiling=1500000000000000000000000 (1,500,000.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-09-05 |
+> | 1 | DOLAinvUSD market | `_ceiling=1000000000000000000000000 (1,000,000.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-12-09 |
+> | 2 | PT-USDe-30NOV2027 market | `_ceiling=25000000000000000000000000 (25,000,000.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-12-04 |
+> | 3 | PT-USDe-31AUG2027 market | `_ceiling=25000000000000000000000000 (25,000,000.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-12-04 |
+> | 4 | PT-USDe-28FEB2027 market | `_ceiling=25000000000000000000000000 (25,000,000.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-12-04 |
+> | 5 | PT-USDe-31MAY2027 market | `_ceiling=25000000000000000000000000 (25,000,000.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-12-04 |
 
 > **`chair`**
 
@@ -815,55 +824,55 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > _Mint / redeem / burn call tracking — last 5 calls per function, total counts preserved._
 
-> **`contraction`** 🔄 **ACTIVE** (177 changes)
+> **`contraction`** 🔄 **ACTIVE** (189 changes)
 
-> > ⚠️ **Over-counted history** — the 5 retained history rows resolve to only 3 distinct transaction(s), so some rows are duplicate records of the same call. Treat the change count as an upper bound.
+> > ⚠️ **Over-counted history** — the 5 retained history rows resolve to only 1 distinct transaction(s), so some rows are duplicate records of the same call. Treat the change count as an upper bound.
 
-> > ⚠️ This parameter has been changed **177 times** — monitor for unexpected modifications.
+> > ⚠️ This parameter has been changed **189 times** — monitor for unexpected modifications.
 
 > | Field | Value |
 > |---|---|
 > | Setter | `contraction(IMarket market, uint amount)` |
 > | Gated by | `chair()` |
 > | Tags | `SUPPLY` |
-> | Last called | 2026-06-11 |
-> | Called by | `0x8F97...DfC8` (Gnosis Safe 2/6) |
-> | Total calls | 177 🔄 |
+> | Last called | 2026-12-07 |
+> | Called by | `0x27b6...F9c4` |
+> | Total calls | 189 🔄 |
 
-> **Recent changes (showing last 5 of 177):**
+> **Recent changes (showing last 5 of 189):**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `market=0xb516247596Ca36bf32876199FBdCaD6B3322330B · amount=120000000000000000000000 (120,000.000000e18)` | `0x8F97...DfC8` (Gnosis Safe 2/6) | 2026-06-11 |
-> | 2 | `market=0xb516247596Ca36bf32876199FBdCaD6B3322330B · amount=90000000000000000000000 (90,000.000000e18)` | `0x8F97...DfC8` (Gnosis Safe 2/6) | 2026-04-22 |
-> | 3 | `market=0x4E264618dC015219CD83dbc53B31251D73c2db1a · amount=13240000000000000000000000 (13,240,000.000000e18)` | `0x8F97...DfC8` (Gnosis Safe 2/6) | 2026-04-20 |
-> | 4 | `market=0xb427fC22561f3963B04202F9bb5BCEbd76c14A99 · amount=29670000000000000000000000 (29,670,000.000000e18)` | `0x8F97...DfC8` (Gnosis Safe 2/6) | 2026-04-20 |
-> | 5 | `market=0x79eF6d28C41e47A588E2F2ffB4140Eb6d952AEc4 · amount=4990000000000000000000000 (4,990,000.000000e18)` | `0x8F97...DfC8` (Gnosis Safe 2/6) | 2026-04-20 |
+> | 1 | `80000000000000000000000 (80,000.000000e18)` | `0x27b6...F9c4` | 2026-12-07 |
+> | 2 | `1000000000000000000000 (1,000.000000e18)` | `0xC008...8cCF` | 2026-12-07 |
+> | 3 | `11062356080788825135644 (11,062.356081e18)` | `0x7Cd3...6b37` | 2026-12-07 |
+> | 4 | `28537442466386299133300 (28,537.442466e18)` | `0xf85e...2db2` | 2026-12-07 |
+> | 5 | `30000000000000000000000 (30,000.000000e18)` | `0xb8bc...D565` | 2026-12-07 |
 
-> **`expansion`** 🔄 **ACTIVE** (307 changes)
+> **`expansion`** 🔄 **ACTIVE** (325 changes)
 
-> > ⚠️ **Over-counted history** — the 5 retained history rows resolve to only 4 distinct transaction(s), so some rows are duplicate records of the same call. Treat the change count as an upper bound.
+> > ⚠️ **Over-counted history** — the 5 retained history rows resolve to only 2 distinct transaction(s), so some rows are duplicate records of the same call. Treat the change count as an upper bound.
 
-> > ⚠️ This parameter has been changed **307 times** — monitor for unexpected modifications.
+> > ⚠️ This parameter has been changed **325 times** — monitor for unexpected modifications.
 
 > | Field | Value |
 > |---|---|
 > | Setter | `expansion(IMarket market, uint amount)` |
 > | Gated by | `chair()` |
 > | Tags | `SUPPLY` |
-> | Last called | 2026-10-13 |
-> | Called by | `0x8F97...DfC8` (Gnosis Safe 2/6) |
-> | Total calls | 307 🔄 |
+> | Last called | 2026-12-15 |
+> | Called by | `0x5013...D6f5` |
+> | Total calls | 325 🔄 |
 
-> **Recent changes (showing last 5 of 307):**
+> **Recent changes (showing last 5 of 325):**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `market=0xa95605313EB4544f784e699dE93e9232DbFcf02d · amount=1990000000000000000000000 (1,990,000.000000e18)` | `0x8F97...DfC8` (Gnosis Safe 2/6) | 2026-10-13 |
-> | 2 | `market=0x1fD4985cdd57bDb1eD646B10B7952fCD58946916 · amount=1000000000000000000000000 (1,000,000.000000e18)` | `0x8F97...DfC8` (Gnosis Safe 2/6) | 2026-10-12 |
-> | 3 | `market=0xf9287c29Cb888F4834B7D2757a833D509e7f9D9A · amount=1000000000000000000000000 (1,000,000.000000e18)` | `0x8F97...DfC8` (Gnosis Safe 2/6) | 2026-10-12 |
-> | 4 | `market=0x3542b39DCedC01f82c6e7af0EEC424726d019EaA · amount=200000000000000000000000 (200,000.000000e18)` | `0x8F97...DfC8` (Gnosis Safe 2/6) | 2026-10-09 |
-> | 5 | `market=0xD68d3a44d46dd50BFeBa8Cca544717B76e7C4b29 · amount=3000000000000000000000000 (3,000,000.000000e18)` | `0x8F97...DfC8` (Gnosis Safe 2/6) | 2026-09-28 |
+> | 1 | `2000000000000000000000000 (2,000,000.000000e18)` | `0x5013...D6f5` | 2026-12-15 |
+> | 2 | `4000000000000000000000000 (4,000,000.000000e18)` | `0x720C...325E` | 2026-12-15 |
+> | 3 | `4000000000000000000000000 (4,000,000.000000e18)` | `0x9A4e...555D` | 2026-12-15 |
+> | 4 | `790000000000000000000000 (790,000.000000e18)` | `0x420a...dA5F` | 2026-12-15 |
+> | 5 | `market=0x420a3A24D3075c168ed37388AA3B51b228FEdA5F · amount=200000000000000000000000 (200,000.000000e18)` | `0x8F97...DfC8` (Gnosis Safe 2/6) | 2026-12-10 |
 
 ---
 <a id="c-0x67fc21332d24fc5250a3b7fc988191ad7f38f9cc"></a>
@@ -891,10 +900,10 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
-> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,642 txs) | 2023-03-17 | EOA |
+> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,654 txs) | 2023-03-17 | EOA |
 > | `0x9F3614afb3Df9f899caDBFfaA05c6C908059F726` | EOA | 2022-10-08 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,800 txs) | — | EOA |
-> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,460 txs) | — | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | — | EOA |
+> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,464 txs) | — | EOA |
 > | `0x6535020cCeB810Bdb3F3cA5e93dE2460FF7989BB` | EOA | 2025-12-11 | EOA |
 > | `0x52f63971afD2a32524c859C29943f9BEa38CA907` | EOA | 2022-09-06 | EOA |
 
@@ -1198,22 +1207,22 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7` | Gnosis Safe 4/7 | 🟢 LOW | — | Storage only | 4/7 signers |
+> | `0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7` | Gnosis Safe 3/6 | 🟢 LOW | — | Storage only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 4/7` (0x4b6c...F1B7):**
+> **Signers of `Gnosis Safe 3/6` (0x4b6c...F1B7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x52f63971afD2a32524c859C29943f9BEa38CA907` | EOA | 2022-09-12 | EOA |
-> | `0x7efe8e14eCfcB3FF349253A9925A8818A8Ce5480` | EOA | 2026-02-12 | EOA |
-> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,460 txs) | — | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,800 txs) | — | EOA |
+> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,464 txs) | — | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | — | EOA |
 > | `0x9F3614afb3Df9f899caDBFfaA05c6C908059F726` | EOA | 2022-06-08 | EOA |
 > | `0x6535020cCeB810Bdb3F3cA5e93dE2460FF7989BB` | EOA | — | EOA |
-> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,642 txs) | 2022-07-02 | EOA |
+> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,654 txs) | 2022-07-02 | EOA |
 
 > **Quorum history:**
->   - 2023-11-29: ⚪ unchanged 4 → 4
+>   - 2023-11-29: 🟢 increased 3 → 4
+>   - 2026-11-12: 🔴 decreased 4 → 3
 
 > #### 🔧 Permissioned Parameters
 
@@ -1281,9 +1290,9 @@ Controls **3 role(s)** across **3 contract(s)**
 
 | Source | Status |
 |---|---|
-| OFAC SDN | ✅ OFAC SDN screened (124 ETH addresses, cache: 2026-10-14) |
-| Chainalysis | ✅ Chainalysis screened |
-| **Result** | 23 addresses screened · ✅ 0 flagged |
+| OFAC SDN | ✅ OFAC SDN screened (127 ETH addresses, cache: 2026-12-21) |
+| Chainalysis | — Chainalysis not configured (no API key) |
+| **Result** | 22 addresses screened · ✅ 0 flagged |
 
 ---
 ## EOA Exposure Summary

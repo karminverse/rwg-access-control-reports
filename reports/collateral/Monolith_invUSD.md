@@ -13,7 +13,7 @@
 | ERC-4626 Vault | — |
 | Control Surface | ⚠️ Hybrid — 1 off-chain dependency (governance) |
 | Scan Integrity | ✅ No issues detected |
-| Report Date | 2026-08-13 16:37 UTC |
+| Report Date | 2026-12-21 18:30 UTC |
 
 ### Surface Summary
 
@@ -27,7 +27,7 @@
 
 ## Changes Since Last Scan
 
-> Comparing **2026-08-13T16:11:07Z** (block 25747200) → **2026-08-13T16:36:58Z** (block 25747331).
+> Comparing **2026-12-14T19:39:41Z** (block 26630617) → **2026-12-21T18:29:14Z** (block 26680491).
 
 > ✅ No changes to roles, parameters, contracts, or findings.
 
@@ -56,6 +56,16 @@
 - **Realised operating history:** as of block 25,743,068 one configuration change exists in the asset's entire life, setRedeemFeeBps from 300 to 200 bps at block 25,581,233, executed through the manager Safe. Zero of GovernorMills' 368 proposals have targeted any contract in this stack, and zero of the 119 transactions the Timelock has queued since the Lender was deployed, out of 2,145 lifetime queues, have done so either. Rotation events for operator, manager, feed and gov are all at zero. Interest has accrued 976.58 invUSD in total, of which 260.03 reached the sinvUSD vault and 716.55 sits in local reserves, a split produced by the borrow-rate cap rather than by the reserve fee, which is set to zero.
 - **Current shape at block 25,743,068:** supply is 100,345.83 invUSD. Nine accounts have ever opened a position and eight have ever borrowed; five carry live debt, the largest at 58.1% of the 101,061.00 total and the top two at 83.4%, with aggregate LTV 44.34% against the 65% collateral factor. Supply sits 57.14% in a Curve invUSD/sDOLA stableswap at 0xe430e64081a3e7a39d24c5f507d9d4b492b2ed52, 25.03% in Uniswap V4 and 16.61% in the sinvUSD vault, together 98.78%. That Curve pool has moved from 33.4% invUSD on 2026-05-01 to 80.76% today; its LP supply rose once to 75,539.6586 on 2026-05-04 and has been frozen there since. The PSM has been dormant since 2026-06-10 with 1.38 USDS remaining, and 96.5% of all invUSD ever minted through it, 20,678.44 of 21,438.09, was bought by the manager Safe. The collateral side is bounded by sINV's own deposit limit of 214,000 INV against 149,096 held, about 69.7% used.
 - **Scope recorded by the DAO:** GovernorMills proposal 357 adopted the SEAL Safe Harbor Agreement for Monolith with in-scope accounts limited to the Factory and the InterestModel and child scope None, stating that Factory child markets are excluded so coverage cannot extend to wrongly configured Monolith markets. The invUSD Lender is a Factory child. Separately, Inverse forum proposal #665 (2026-06-16) proposed pausing new borrows on the FiRM INV market and redirecting INV-collateralised borrowing demand to Monolith, on the stated rationale that DOLA backed by INV is partially backed by an equity claim on the entity issuing it; GovernorMills proposal 360 executed that pause, and borrowPaused() reads true at block 25,743,068.
+
+**Referenced material**
+
+- **[DOCUMENTATION]** [Monolith protocol docs: stablecoin-as-a-service, free vs paid…](https://docs.monolith.market/)
+- **[AUDIT]** [Monolith audit index: Electisec (Jun 2025), ChainSecurity (Oc…](https://docs.monolith.market/security/audits)
+- **[AUDIT]** [Sherlock public contest, 8-14 Dec 2025, 35,500 USDC](https://audits.sherlock.xyz/contests/1212)
+- **[FORUM]** [Proposal to Pause Borrows on FiRM INV Market (2026-06-16)](https://forum.inverse.finance/t/665)
+- **[GOVERNANCE]** [GovernorMills](https://etherscan.io/address/0xbeccb6bb0aa4ab551966a7e4b97cec74bb359bf6)
+- **[GOVERNANCE]** [Inverse DAO Compound Timelock, delay 172,800s (2d), admin = G…](https://etherscan.io/address/0x926df14a23be491164dcf93f4c468a50ef659d5b)
+- **[FORUM]** [Inverse Discourse forum.](https://forum.inverse.finance)
 
 </details>
 
@@ -87,8 +97,7 @@
 <details>
 <summary><strong>🔮 invUSD Collateral Price Surface (sINV -> USD)</strong> <span class="section-sub">live price-source wiring + who can change each hop</span></summary>
 
-> *Live-read each scan; a repointed feed or retuned delay is flagged in Changes-Since. This section is the LIVE STATE of the price chain. The functions that MUTATE it (SwitchFeed.switchFeed, DynamicFeeCurveFeed.setMaxFee, and the two silent setters on ChainlinkBasePriceFeed) are graded as levers under Critical Parameters. Read the two together: this table answers "what is it pointing at right now", that section answers "who can move it and how fast". The one lever that matters is SwitchFeed.feed: it is the ONLY mutable pointer in the chain, it is gated on the Inverse Timelock (2-day public queue), and it has never been exercised. Note that the last two rows are SILENT setters that emit no events at all, so this live read is the ONLY way a change to them becomes visible.
-*
+> *Live-read each scan; a repointed feed or retuned delay is flagged in Changes-Since. This section is the LIVE STATE of the price chain. The functions that MUTATE it (SwitchFeed.switchFeed, DynamicFeeCurveFeed.setMaxFee, and the two silent setters on ChainlinkBasePriceFeed) are graded as levers under Critical Parameters. Read the two together: this table answers "what is it pointing at right now", that section answers "who can move it and how fast". The one lever that matters is SwitchFeed.feed: it is the ONLY mutable pointer in the chain, it is gated on the Inverse Timelock (2-day public queue), and it has never been exercised. Note that the last two rows are SILENT setters that emit no events at all, so this live read is the ONLY way a change to them becomes visible.*
 
 | Piece | Resolves to | Authority | Delay | Note |
 |---|---|---|---|---|
@@ -102,7 +111,7 @@
 | 8. ETH/USD staleness heartbeat (SILENT setter) | `3660` | ChainlinkBasePriceFeed owner = Inverse Timelock | 2-day Timelock | Live 3660s. Emits NO EVENT when changed, so this live read is the only way a change surfaces. Above this age the feed falls through to the RedStone fallback. |
 | 9. ETH/USD feed owner (SILENT setter) | [`0x926d...9D5B`](https://etherscan.io/address/0x926dF14a23BE491164dCF93f4c468A50ef659D5B) | two-step owner rotation | none in-contract | Expect the Inverse Timelock. Also emits NO EVENT, established as unchanged by historical eth_call rather than by logs. |
 | 10. ETH/USD fallback (immutable pointer, upgradeable target) | [`0x67F6...6Dc4`](https://etherscan.io/address/0x67F6838e58859d612E4ddF04dA396d6DABB66Dc4) | pointer immutable; the TARGET is a third-party TransparentUpgradeableProxy | n/a | Expect RedStone ETH feed 0x67F6838e. The pointer cannot move, but RedStone can upgrade what sits behind it. Reached only when Chainlink is stale or out of bounds. |
-| 11. sINV deposit limit (SILENT setter, collateral gate) | `214000000000000000000000` | sINV setDepositLimit, onlyGuardian = Safe 0x4b6c63E6 (4-of-7) | NONE - instant | Live 214000e18 against ~149,096 INV of assets. Not a price input, but it gates whether borrowers can acquire fresh collateral at all. Silent, instant, and the natspec's must-always-increase rule is NOT enforced in code. |
+| 11. sINV deposit limit (SILENT setter, collateral gate) | `428000000000000000000000` | sINV setDepositLimit, onlyGuardian = Safe 0x4b6c63E6 (4-of-7) | NONE - instant | Live 214000e18 against ~149,096 INV of assets. Not a price input, but it gates whether borrowers can acquire fresh collateral at all. Silent, instant, and the natspec's must-always-increase rule is NOT enforced in code. |
 
 </details>
 
@@ -118,14 +127,18 @@
     - *Impact:* The only mutable pointer in invUSD's collateral price chain. Repointing upward inflates sINV collateral value at a 65% CF and mints invUSD against nothing; repointing downward mass-liquidates borrowers. The divergence guard is weaker than it appears for two source-verified reasons: switchFeed re-reads the current price on every call so N sequential calls in ONE transaction compound to 1.10^N, and once the pointer has moved the new feed is entirely unconstrained on the next block. The contract's own comment concedes "Important that operator is fully trusted, as a malicious operator can sidestep the price divergence guardrails." Partial mitigation: the Lender's try/catch plus 24h staleness unwind degrades a DEAD repoint to reduce-only; a LIVE but wrong repoint is not caught.
 - **2. `setTargetFreeDebtRatio(uint16 startBps, uint16 endBps) + setHalfLife(uint64 halfLife)`** 🟡 on [**Lender (0xf8B349dA9244253288f6853835e6582955FD49c9)**](#c-0xf8b349da9244253288f6853835e6582955fd49c9)
     - *Role gate:* onlyOperatorOrManager. The 3-of-6 manager Safe reaches BOTH instantly, with no vote and no queue; the operator reaches them only via a GovernorMills vote plus a 2-day queue. beforeDeadline-gated, so both die at 2030-04-23.
-    - *Profile-declared value (verified at block 25,742,473):* `Band 3000/7000 bps, live getFreeDebtRatio 7413 bps (ABOVE the band, so the controller sits in its DECAY branch). expRate 1146076687433 = halfLife exactly 7 days. Neither setter has EVER fired: HalfLifeUpdated and TargetFreeDebtRatioUpdated are both 0 events.`
+    - *Live current value (as of block 26,327,656):* `573038343716`
+    - *Recorded changes:* 3 historical event(s); last setter `0x9D5Df30F475CEA915b1ed4C0CCa59255C897b61B`
+    - *⚠️ Stale profile-declared value (verified at block 25,742,473):* `Band 3000/7000 bps, live getFreeDebtRatio 7413 bps (ABOVE the band, so the controller sits in its DECAY branch). expRate 1146076687433 = halfLife exactly 7 days. Neither setter has EVER fired: HalfLifeUpdated and TargetFreeDebtRatioUpdated are both 0 events.`
+      *On-chain state advanced 585,183 blocks past the verification point; refresh per /debrief §9d.*
     - *Threshold:* startBps set ABOVE the live free-debt ratio (today 7413) flips the InterestModel from decay into its exponential GROWTH branch. halfLife at its 12-hour floor maxes the compounding speed.
     - *Impact:* The manager cannot mint directly, but this pair is the largest supply lever in the asset. Setting startBps above the live free-debt ratio (7413 bps) puts InterestModel into its growth branch, `currBorrowRate = lastRate * 1e18 / exp(-expRate * t)`, and setHalfLife at its 12-hour floor maximises expRate, so the borrow rate doubles every 12 hours and the accrued interest is minted as NEW invUSD to the sinvUSD vault. Simulated by eth_call against the live InterestModel at the current state: 1 day 68% APR / 26.4 invUSD, 3 days 1,089% APR / 554 invUSD, 7 days 278,899% APR / 144,092 invUSD. That last figure is minted against only 26,143.78 invUSD of paid debt, so it is unbacked supply exceeding the entire 100,345.83 float. Graded MEDIUM rather than HIGH on five bounds. It is multi-day, not single-block. It is LOUD: both setters emit events and both have fired zero times in the asset's life. It is self-limiting, because borrowers respond by flipping paid debt to free debt via setRedemptionStatus, which collapses totalPaidDebt, the very base the interest is charged on, and pushes the ratio past the 9500 cap where the controller reverses. Note the ASYMMETRY, which runs the safe way and is worth stating explicitly: setRedemptionStatus is a USER feature, `public` and gated only on `msg.sender == account || delegations[account][msg.sender]`, with NO beforeDeadline modifier, so the borrower's escape hatch survives 2030 PERMANENTLY. The lever itself is beforeDeadline-gated and therefore expires. The attack tool sunsets; the defence against it does not. The lever's own arguments are additionally hard-capped in source (startBps >= 500, endBps <= 9500, halfLife 12h to 30d). InterestModel's uint88 overflow guard returns zero interest by the 30-day mark. And the 2-day Timelock outruns it: queue setManager on day 0, execute on day 2, by which point cumulative damage is roughly 0.3% of supply. Monitoring signal: TargetFreeDebtRatioUpdated and HalfLifeUpdated, both at zero today, plus getFreeDebtRatio crossing below the band's startBps.
 - **3. `setRedeemFeeBps(uint16 _redeemFeeBps)`** 🟢 on [**Lender (0xf8B349dA9244253288f6853835e6582955FD49c9)**](#c-0xf8b349da9244253288f6853835e6582955fd49c9)
     - *Role gate:* onlyOperatorOrManager, so the 3-of-6 manager Safe reaches it instantly with no vote and no queue. beforeDeadline-gated, so it stops at 2030-04-23.
-    - *Live current value (as of block 25,581,233):* `200`
-    - *Recorded changes:* 1 historical event(s); last setter `0x9D5Df30F475CEA915b1ed4C0CCa59255C897b61B`
-    - *Profile-declared value (verified at block 25,742,473):* `200 bps. This is the asset's ONLY realised configuration change: 300 -> 200 bps at block 25,581,233 on 2026-07-21, via the manager Safe, confirmed three independent ways (one RedeemFeeBpsUpdated event on chain, a single shared tx_hash across every rendered history row, and the protocol team's own account of the change). 200 bps, lowered from 300 in the asset's ONLY realised configuration change, at block 25,581,233 on 2026-07-21, executed through the manager Safe. That single change is corroborated three ways: one RedeemFeeBpsUpdated event on chain, one transaction hash, and the protocol team's own account of the 3% to 2% move.`
+    - *Live current value (as of block 26,083,263):* `250`
+    - *Recorded changes:* 2 historical event(s); last setter `0x9D5Df30F475CEA915b1ed4C0CCa59255C897b61B`
+    - *⚠️ Stale profile-declared value (verified at block 25,742,473):* `200 bps. This is the asset's ONLY realised configuration change: 300 -> 200 bps at block 25,581,233 on 2026-07-21, via the manager Safe, confirmed three independent ways (one RedeemFeeBpsUpdated event on chain, a single shared tx_hash across every rendered history row, and the protocol team's own account of the change). 200 bps, lowered from 300 in the asset's ONLY realised configuration change, at block 25,581,233 on 2026-07-21, executed through the manager Safe. That single change is corroborated three ways: one RedeemFeeBpsUpdated event on chain, one transaction hash, and the protocol team's own account of the 3% to 2% move.`
+      *On-chain state advanced 340,790 blocks past the verification point; refresh per /debrief §9d.*
     - *Threshold:* Capped at 500 bps in source by require(_redeemFeeBps <= 500). Any value up to that cap is reachable in one transaction from the fast path.
     - *Impact:* The redemption fee is the EXIT HAIRCUT on invUSD, so it is a direct input to what a lender should value the collateral at, not merely an economic parameter: value the asset at redemption value less the maximum reachable fee, which is 500 bps here rather than the live 200. Redemption against free debt is the mechanism that ties invUSD's price back to its collateral, so the fee sets how far the peg can drift before arbitrage becomes worthwhile. Raising it widens that band and makes exit more expensive for holders; the borrower keeps the fee as collateral, so a higher fee also shifts value from the redeemer to the borrower being redeemed against. Graded LOW, not higher, on three verified grounds: the 500 bps source cap bounds the worst case tightly, the setter emits RedeemFeeBpsUpdated so any change is visible in an event feed, and the single realised change moved the fee DOWN. The lever is listed because it is the exit-haircut input and because it is reachable instantly from the 3-of-6 Safe with no Timelock involvement.
 - **4. `setHeartbeat(uint256 newHeartbeat)`** 🟡 on [**ChainlinkBasePriceFeed (0x22390B88C53D1631f673b8Dcd91860267137b2c8)**](#c-0x22390b88c53d1631f673b8dcd91860267137b2c8)
@@ -181,7 +194,7 @@
 
 > **Observational findings — not risk determinations.** Each item below is a focus point for the Risk Analyst to interpret against collateralization context and the protocol's stated intent. Attention levels (CRITICAL / HIGH / LOW) reflect the scanner's heuristic weight — not a realized risk to FiRM. These observations support future risk assessments; they do not constitute one.
 
-> **1 critical-attention** and **16 high-attention** observation(s) across 12 contract(s).
+> **1 critical-attention** and **15 high-attention** observation(s) across 12 contract(s).
 
 <details>
 <summary><strong>View findings (collapsed — profile reviewed)</strong></summary>
@@ -197,11 +210,11 @@
 <details>
 <summary>💰 **Observed: 5 role(s) with supply-altering capability** — Supply-altering surface — assess each holder's custody and governance. Expand for all roles (each links to its contract card).</summary>
 
-- 💰 [**`minter()` on Coin**](#c-0x5377680b5986296aa4f9e684e5315a4f24832e56) — 1 holder(s) — open the role card for holder identities & admin chain.
-- 💰 [**`operator()` on Factory**](#c-0x6d961c9dcf1ad73566822ba4b087892e3839b849) — 1 holder(s) — open the role card for holder identities & admin chain.
-- 💰 [**`factory` on Lender**](#c-0xf8b349da9244253288f6853835e6582955fd49c9) — 1 holder(s) — open the role card for holder identities & admin chain.
-- 💰 [**`manager()` on Lender**](#c-0xf8b349da9244253288f6853835e6582955fd49c9) — 1 holder(s) — open the role card for holder identities & admin chain.
-- 💰 [**`operator()` on Lender**](#c-0xf8b349da9244253288f6853835e6582955fd49c9) — 1 holder(s) — open the role card for holder identities & admin chain.
+- 💰 [**`minter()` on Coin**](#c-0x5377680b5986296aa4f9e684e5315a4f24832e56) — 0x5377...2e56 — held by 0xf8B3...49c9 — open the role card for holder identities & admin chain.
+- 💰 [**`operator()` on Factory**](#c-0x6d961c9dcf1ad73566822ba4b087892e3839b849) — 0x6D96...B849 — held by 0x926d...9D5B — open the role card for holder identities & admin chain.
+- 💰 [**`factory` on Lender**](#c-0xf8b349da9244253288f6853835e6582955fd49c9) — 0xf8B3...49c9 — held by 0x6D96...B849 — open the role card for holder identities & admin chain.
+- 💰 [**`manager()` on Lender**](#c-0xf8b349da9244253288f6853835e6582955fd49c9) — 0xf8B3...49c9 — held by 0x9D5D...b61B — open the role card for holder identities & admin chain.
+- 💰 [**`operator()` on Lender**](#c-0xf8b349da9244253288f6853835e6582955fd49c9) — 0xf8B3...49c9 — held by 0x926d...9D5B — open the role card for holder identities & admin chain.
 
 </details>
 
@@ -213,14 +226,22 @@
 <details>
 <summary>🔓 **3 No-Timelock-in-admin-chain supply finding(s) across 2 contract(s)** — Supply-capable roles with no Timelock in the direct admin chain — a supply-altering call can land in one block once the holder's governance threshold is met. Expand to review each role + holder and verify whether it is a real supply path or a transitive getter-pointer edge. FiRM-lens: no analyst-observable buffer between decision and action.</summary>
 
-- ⚠️ [**No Timelock in admin chain: `minter()` on Coin**](#c-0x926df14a23be491164dcf93f4c468a50ef659d5b) — `minter()` has SUPPLY capability and is held by: `0xf8B3...49c9` (Contract). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
-- ⚠️ [**No Timelock in admin chain: `manager()` on Lender**](#c-0x926df14a23be491164dcf93f4c468a50ef659d5b) — `manager()` has SUPPLY capability and is held by: `0x9D5D...b61B` (Safe). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
-- ⚠️ [**No Timelock in admin chain: `factory` on Lender**](#c-0x926df14a23be491164dcf93f4c468a50ef659d5b) — `factory` has SUPPLY capability and is held by: `0x6D96...B849` (Contract). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
+- ⚠️ [**No Timelock in admin chain: `manager()` on Lender**](#c-0xf8b349da9244253288f6853835e6582955fd49c9) — `manager()` has SUPPLY capability and is held by: `0x9D5D...b61B` (Safe). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
+- ⚠️ [**No Timelock in admin chain: `factory` on Lender**](#c-0xf8b349da9244253288f6853835e6582955fd49c9) — `factory` has SUPPLY capability and is held by: `0x6D96...B849` (Contract). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder's governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.
+- 🔒 [**No Timelock in admin chain: `minter()` on Coin**](#c-0x5377680b5986296aa4f9e684e5315a4f24832e56) — `minter()` has SUPPLY capability and is held by: `0xf8B3...49c9` (Contract). No Timelock appears in the admin chain and none is needed: the backing pointer is declared `immutable` in the contract source, so it is fixed at construction and cannot be re-pointed by any key, role or governance action. FiRM-lens: there is no decision to buffer on this edge. The authority of the contract it points AT is assessed on that contract's own card.
 
 </details>
 
 - 🌐 [**Observed: 1 off-chain control dependency (governance)**](#sec-off-chain-deps) — Asset has 1 control surface(s) that extend beyond on-chain observability. See the 🌐 Off-Chain Dependencies section for each kind, the on-chain signal the analyst can monitor, the off-chain dependency it relies on, and the recovery path if the off-chain piece fails. Cross-reference against the protocol's stated trust model.
 - 🎚️ [**Observed: 8 critical parameter levers (HIGH: 1, MEDIUM: 4, LOW: 3)**](#sec-critical-params) — Asset has 8 on-chain parameter levers curated as high-impact for lender-side risk. See the 🎚️ Critical Parameter Levers section for the role gate, current value, threshold, and impact of each. These are singular setters / function calls that flip risk surface in one tx — direct dilution, safety-mechanism closure, authority transfer, or oracle repointing. Verify role-gate identities and threshold distance-to-trigger against current operating posture.
+
+### 🟢 LOW (1)
+
+- 🟢 [**Stale profile narrative: critical lever `setRedeemFeeBps(uint16 _redeemFeeBps)` on Lender (0xf8B349dA9244253288f6853835e6582955FD49c9)**](#c-0xf8b349da9244253288f6853835e6582955fd49c9) — Profile `current_value` text was last verified at block 25,742,473; on-chain state has advanced to block 26,083,263 (340,790 blocks later). The lever has 2 total recorded change(s) across bound ParamState(s). Refresh the `current_value` field in the profile and bump `reviewed_at_block` to the current scan tip during /debrief §9d.
+
+### 🟡 MEDIUM (1)
+
+- 🟡 [**Stale profile narrative: critical lever `setTargetFreeDebtRatio(uint16 startBps, uint16 endBps) + setHalfLife(uint64 halfLife)` on Lender (0xf8B349dA9244253288f6853835e6582955FD49c9)**](#c-0xf8b349da9244253288f6853835e6582955fd49c9) — Profile `current_value` text was last verified at block 25,742,473; on-chain state has advanced to block 26,327,656 (585,183 blocks later). The lever has 3 total recorded change(s) across bound ParamState(s). Refresh the `current_value` field in the profile and bump `reviewed_at_block` to the current scan tip during /debrief §9d.
 
 </details>
 
@@ -277,7 +298,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > > 💰 **Inherited supply authority** — holds `minter()` on **Coin**. Access controls on this contract gate root token supply.
 
-> 🔒 **Immutable References:** `interestModel()` → InterestModel, `vault()` → sinvUSD (Vault), `collateral()` → sINV (sINV), `psmAsset()` → USDS (ERC1967Proxy), `psmVault()` → sUSDS (ERC1967Proxy), `feed()` → ERC4626Feed, `coin()` → invUSD (Coin)
+> 🔒 **Immutable References:** `psmAsset()` → USDS (ERC1967Proxy), `coin()` → invUSD (Coin), `psmVault()` → sUSDS (ERC1967Proxy), `collateral()` → sINV (sINV), `feed()` → ERC4626Feed, `interestModel()` → InterestModel, `vault()` → sinvUSD (Vault)
 
 ### > 🟠 `factory`
 
@@ -313,12 +334,12 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
-> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,627 txs) | 2026-03-06 | EOA |
+> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,654 txs) | 2026-03-06 | EOA |
 > | `0x52f63971afD2a32524c859C29943f9BEa38CA907` | EOA | 2025-02-03 | EOA |
 > | `0x9F3614afb3Df9f899caDBFfaA05c6C908059F726` | EOA | 2025-11-24 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,788 txs) | — | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | — | EOA |
 > | `0x6535020cCeB810Bdb3F3cA5e93dE2460FF7989BB` | EOA | 2023-11-17 | EOA |
-> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,458 txs) | — | EOA |
+> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,464 txs) | — | EOA |
 
 ### > 🟢 `operator()`
 
@@ -397,19 +418,23 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > #### 🔧 Permissioned Parameters
 
-> **`expRate`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)*
-
-> > This parameter has never been changed since deployment.
+> **`expRate`**
 
 > | Field | Value |
 > |---|---|
-> | Current Value | `1146076687433` |
+> | Current Value | `573038343716` |
 > | Setter | `setHalfLife(uint64 halfLife)` |
 > | Gated by | `operator(), manager()` |
 > | Tags | `CONFIG` `SUPPLY` |
-> | Last changed | — |
-> | Changed by | — |
-> | Total changes | 0 ❄️ |
+> | Last changed | 2026-11-02 |
+> | Changed by | `0x9D5D...b61B` (Gnosis Safe 3/6) |
+> | Total changes | 1 |
+
+> **Recent changes:**
+
+> | # | Value | Set By | Date |
+> |---|---|---|---|
+> | 1 | `halfLife=1209600` | `0x9D5D...b61B` (Gnosis Safe 3/6) | 2026-11-02 |
 
 > **`feeBps`** ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
 
@@ -509,83 +534,64 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Field | Value |
 > |---|---|
-> | Current Value | `200` |
+> | Current Value | `250` |
 > | Setter | `setRedeemFeeBps(uint16 _redeemFeeBps)` |
 > | Gated by | `operator(), manager()` |
 > | Tags | `SUPPLY` `CONFIG` |
-> | Last changed | 2026-07-21 |
+> | Last changed | 2026-09-29 |
 > | Changed by | `0x9D5D...b61B` (Gnosis Safe 3/6) |
-> | Total changes | 1 |
+> | Total changes | 2 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `_redeemFeeBps=200` | `0x9D5D...b61B` (Gnosis Safe 3/6) | 2026-07-21 |
+> | 1 | `_redeemFeeBps=250` | `0x9D5D...b61B` (Gnosis Safe 3/6) | 2026-09-29 |
+> | 2 | `_redeemFeeBps=200` | `0x9D5D...b61B` (Gnosis Safe 3/6) | 2026-07-21 |
 
-> **`targetFreeDebtRatioEndBps`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)*
-
-> > This parameter has never been changed since deployment.
+> **`targetFreeDebtRatioEndBps`**
 
 > | Field | Value |
 > |---|---|
-> | Current Value | `7000` |
+> | Current Value | `3500` |
 > | Setter | `setTargetFreeDebtRatio(uint16 startBps, uint16 endBps)` |
 > | Gated by | `operator(), manager()` |
 > | Tags | `CONFIG` `SUPPLY` |
-> | Last changed | — |
-> | Changed by | — |
-> | Total changes | 0 ❄️ |
+> | Last changed | 2026-10-13 |
+> | Changed by | `0x9D5D...b61B` (Gnosis Safe 3/6) |
+> | Total changes | 2 |
 
-> **`targetFreeDebtRatioStartBps`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)*
+> **Recent changes:**
 
-> > This parameter has never been changed since deployment.
+> | # | Value | Set By | Date |
+> |---|---|---|---|
+> | 1 | `startBps=1500 · endBps=3500` | `0x9D5D...b61B` (Gnosis Safe 3/6) | 2026-10-13 |
+> | 2 | `startBps=4000 · endBps=8000` | `0x9D5D...b61B` (Gnosis Safe 3/6) | 2026-09-07 |
+
+> **`targetFreeDebtRatioStartBps`**
 
 > | Field | Value |
 > |---|---|
-> | Current Value | `3000` |
+> | Current Value | `1500` |
 > | Setter | `setTargetFreeDebtRatio(uint16 startBps, uint16 endBps)` |
 > | Gated by | `operator(), manager()` |
 > | Tags | `CONFIG` `SUPPLY` |
-> | Last changed | — |
-> | Changed by | — |
-> | Total changes | 0 ❄️ |
+> | Last changed | 2026-10-13 |
+> | Changed by | `0x9D5D...b61B` (Gnosis Safe 3/6) |
+> | Total changes | 2 |
 
-> #### 💰 Supply Actions
+> **Recent changes:**
 
-> _Mint / redeem / burn call tracking — last 5 calls per function, total counts preserved._
-
-> **`setHalfLife`** ❄️ **DORMANT**
-
-> > This parameter has never been changed since deployment.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `setHalfLife(uint64 halfLife)` |
-> | Gated by | `operator(), manager()` |
-> | Tags | `CONFIG` `SUPPLY` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 0 ❄️ |
-
-> **`setTargetFreeDebtRatio`** ❄️ **DORMANT**
-
-> > This parameter has never been changed since deployment.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `setTargetFreeDebtRatio(uint16 startBps, uint16 endBps)` |
-> | Gated by | `operator(), manager()` |
-> | Tags | `CONFIG` `SUPPLY` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 0 ❄️ |
+> | # | Value | Set By | Date |
+> |---|---|---|---|
+> | 1 | `startBps=1500 · endBps=3500` | `0x9D5D...b61B` (Gnosis Safe 3/6) | 2026-10-13 |
+> | 2 | `startBps=4000 · endBps=8000` | `0x9D5D...b61B` (Gnosis Safe 3/6) | 2026-09-07 |
 
 ---
 <a id="c-0x926df14a23be491164dcf93f4c468a50ef659d5b"></a>
 ## > Timelock `0x926dF14a23BE491164dCF93f4c468A50ef659D5B`
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **Coin**, `operator()` on **Lender**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `operator()` on **Lender**, upstream of `minter()` on **Coin**. Access controls on this contract gate root token supply.
 
 ### > 🟢 `admin()`
 
@@ -626,7 +632,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 <a id="c-0x6d961c9dcf1ad73566822ba4b087892e3839b849"></a>
 ## > Factory `0x6D961c9DCF1AD73566822BA4B087892e3839B849`
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **Coin**, `factory` on **Lender**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `factory` on **Lender**, upstream of `minter()` on **Coin**. Access controls on this contract gate root token supply.
 
 > 🔒 **Immutable References:** `interestModel()` → InterestModel
 
@@ -707,7 +713,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 <a id="c-0x5221571fb2c1eb20e905110fbad3a274529f58af"></a>
 ## > ERC4626Feed `0x5221571fb2C1EB20E905110fbAd3A274529f58af`
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **Coin**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `price feed (ERC4626Feed)` on **Lender**, upstream of `minter()` on **Coin**. Access controls on this contract gate root token supply.
 
 > 🔒 **Immutable References:** `vault()` → sINV (sINV), `feed()` → SwitchFeed
 
@@ -715,7 +721,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 <a id="c-0xeca2f329a011a4d464f8ef97e493974964911ed0"></a>
 ## > SwitchFeed `0xeca2f329A011a4d464F8ef97e493974964911ed0`
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **Coin**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `INV/USD source (SwitchFeed)` on **Lender**, upstream of `minter()` on **Coin**. Access controls on this contract gate root token supply.
 
 > 🔒 **Immutable References:** `feed()` → DynamicFeeCurveFeed
 
@@ -762,9 +768,9 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 <a id="c-0x4c871e951228c2f7224416c921e742a86ef8eecb"></a>
 ## > DynamicFeeCurveFeed `0x4C871E951228c2f7224416C921e742a86Ef8EECB`
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **Coin**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `INV price source (DynamicFeeCurveFeed)` on **Lender**, upstream of `minter()` on **Coin**. Access controls on this contract gate root token supply.
 
-> 🔒 **Immutable References:** `pairedTokenToUsd()` → ChainlinkBasePriceFeed, `curvePool()` → INV/WETH (CurveTwocryptoOptimized)
+> 🔒 **Immutable References:** `curvePool()` → INV/WETH (CurveTwocryptoOptimized), `pairedTokenToUsd()` → ChainlinkBasePriceFeed
 
 ### > 🟢 `gov()` · 🏛️ governance
 
@@ -813,9 +819,9 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 <a id="c-0x22390b88c53d1631f673b8dcd91860267137b2c8"></a>
 ## > ChainlinkBasePriceFeed `0x22390B88C53D1631f673b8Dcd91860267137b2c8`
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **Coin**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `ETH/USD source (ChainlinkBasePriceFeed)` on **Lender**, upstream of `minter()` on **Coin**. Access controls on this contract gate root token supply.
 
-> 🔒 **Immutable References:** `assetToUsdFallback()` → TransparentUpgradeableProxy, `assetToUsd()` → EACAggregatorProxy
+> 🔒 **Immutable References:** `assetToUsd()` → EACAggregatorProxy, `assetToUsdFallback()` → TransparentUpgradeableProxy
 
 ### > 🟢 `owner()`
 
@@ -851,7 +857,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 <a id="c-0xbeccb6bb0aa4ab551966a7e4b97cec74bb359bf6"></a>
 ## > GovernorMills `0xBeCCB6bb0aa4ab551966A7E4B97cec74bb359Bf6`
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **Coin**, `operator()` on **Lender**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `admin()` on **Timelock**, upstream of `minter()` on **Coin**, `operator()` on **Lender**. Access controls on this contract gate root token supply.
 
 > 🔒 **Immutable References:** `inv()` → INV (INV), `xinv()` → XINV (XINV)
 
@@ -907,26 +913,27 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Field | Value |
 > |---|---|
-> | Current Value | `1900000000000000000000 (1,900.000000e18)` |
+> | Current Value | `7270000000000000000000 (7,270.000000e18)` |
 > | Setter | `updateProposalThreshold(uint256 newThreshold)` |
 > | Gated by | `guardian()` |
 > | Tags | — |
-> | Last changed | 2022-10-03 |
+> | Last changed | 2026-09-14 |
 > | Changed by | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) |
-> | Total changes | 2 |
+> | Total changes | 3 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `newThreshold=1900000000000000000000 (1,900.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2022-10-03 |
-> | 2 | `newThreshold=1400000000000000000000 (1,400.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2022-05-24 |
+> | 1 | `newThreshold=7270000000000000000000 (7,270.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2026-09-14 |
+> | 2 | `newThreshold=1900000000000000000000 (1,900.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2022-10-03 |
+> | 3 | `newThreshold=1400000000000000000000 (1,400.000000e18)` | `0xBeCC...9Bf6` (GovernorMills + Timelock (2d)) | 2022-05-24 |
 
 ---
 <a id="c-0x941c2699ec7e55a50bde030d8e1e70649839259d"></a>
 ## > Guardian `0x941c2699eC7E55a50Bde030d8E1e70649839259D`
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **Coin**, `operator()` on **Lender**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `guardian()` on **GovernorMills**, upstream of `minter()` on **Coin**, `operator()` on **Lender**. Access controls on this contract gate root token supply.
 
 > 🔒 **Immutable References:** `governorMills()` → GovernorMills + Timelock (2d)
 
@@ -952,22 +959,22 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7` | Gnosis Safe 4/7 | 🟢 LOW | — | Storage only | 4/7 signers |
+> | `0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7` | Gnosis Safe 3/6 | 🟢 LOW | — | Storage only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 4/7` (0x4b6c...F1B7):**
+> **Signers of `Gnosis Safe 3/6` (0x4b6c...F1B7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x52f63971afD2a32524c859C29943f9BEa38CA907` | EOA | 2022-09-12 | EOA |
-> | `0x7efe8e14eCfcB3FF349253A9925A8818A8Ce5480` | EOA | 2026-02-12 | EOA |
-> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,458 txs) | — | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,788 txs) | — | EOA |
+> | `0x3FcB35a1CbFB6007f9BC638D388958Bc4550cB28` | EOA ⚠️ Hot wallet (1,464 txs) | — | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | — | EOA |
 > | `0x9F3614afb3Df9f899caDBFfaA05c6C908059F726` | EOA | 2022-06-08 | EOA |
 > | `0x6535020cCeB810Bdb3F3cA5e93dE2460FF7989BB` | EOA | — | EOA |
-> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,627 txs) | 2022-07-02 | EOA |
+> | `0x2723723FDd3Db8ba2D6f0e1B333e90A7E60A0411` | EOA ⚠️ Hot wallet (1,654 txs) | 2022-07-02 | EOA |
 
 > **Quorum history:**
->   - 2023-11-29: ⚪ unchanged 4 → 4
+>   - 2023-11-29: 🟢 increased 3 → 4
+>   - 2026-11-12: 🔴 decreased 4 → 3
 
 > #### 🔧 Permissioned Parameters
 
@@ -1026,9 +1033,9 @@ Controls **6 role(s)** across **6 contract(s)**
 
 | Source | Status |
 |---|---|
-| OFAC SDN | ✅ OFAC SDN screened (104 ETH addresses, cache: 2026-08-12) |
-| Chainalysis | ✅ Chainalysis screened |
-| **Result** | 29 addresses screened · ✅ 0 flagged |
+| OFAC SDN | ✅ OFAC SDN screened (127 ETH addresses, cache: 2026-12-21) |
+| Chainalysis | — Chainalysis not configured (no API key) |
+| **Result** | 28 addresses screened · ✅ 0 flagged |
 
 ---
 ## EOA Exposure Summary

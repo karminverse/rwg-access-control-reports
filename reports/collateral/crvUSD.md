@@ -13,23 +13,26 @@
 | ERC-4626 Vault | — |
 | Control Surface | ✅ Fully on-chain |
 | Scan Integrity | ✅ No issues detected |
-| Report Date | 2026-06-29 21:54 UTC |
+| Report Date | 2026-12-21 18:22 UTC |
 
 ### Surface Summary
 
 | Field | Value |
 |---|---:|
 | Contracts | 5 |
-| Role slots | 14 |
-| Privileged Fns | 19 |
+| Role slots | 15 |
+| Privileged Fns | 36 |
 | EOA Holders | 0 |
 | Critical Roles | 0 |
 
 ## Changes Since Last Scan
 
-> Comparing **2026-06-22T16:00:29Z** (block 25374168) → **2026-06-29T21:53:57Z** (block 25426132).
+> Comparing **2026-12-14T19:34:37Z** (block 26630610) → **2026-12-21T18:21:54Z** (block 26680484).
 
-> ✅ No changes to roles, parameters, contracts, or findings.
+### Parameters
+- 🔄 `pause` on **Unified Owner Proxy** (`0xeda010…f149`)
+    - set_at_block: `0` → `26662465`
+    - silent_setter: `True` → `False`
 
 
 ## 📋 Protocol Context
@@ -55,6 +58,22 @@
 - **Debt ceiling = supply cap per market:** ControllerFactory.set_debt_ceiling() mints crvUSD to the controller, which lends it out against collateral
 - **Asymmetric emergency design:** the 5/9 emergency multisig holds reduce-only authority — it can shrink debt ceilings, change monetary policy, and pause new borrowing, but it cannot mint new crvUSD or transfer ownership. Inflationary actions require a full Curve DAO vote (veCRV).
 - FiRM-lens observation context (2026-06-02): crvUSD lending markets were OFFBOARDED from Inverse FiRM on 2026-02-18 (GovernorMills proposal #350) amid crvUSD peg instability under broad market stress, compounded by the Yield Basis 1B crvUSD credit line and its effect on peg dynamics. The RWG is now in an OBSERVATION PHASE ahead of any reintroduction — this scan/debrief is an architecture-observation checkpoint, NOT a re-onboarding. The largest single counterparty, Yield Basis (0x370a449F…100c0, 1B ceiling — see ceiling_targets[]), is mid-migration as of 2026-06 (hybrid vaults → v3 pools). Reintroduction watch-items, the migration proposals (#35/#46), and gating criteria are captured in decisions[] 'FiRM offboarding + RWG observation phase'.
+
+**Referenced material**
+
+- **[DOCS]** [Official crvUSD documentation](https://docs.curve.fi/crvUSD/crvUSD/)
+- **[DOCS]** [ControllerFactory documentation](https://docs.curve.fi/crvUSD/factory/overview/)
+- **[AUDIT]** [OtterSec audit of curve-stablecoin (crvUSD, ControllerFactory…](https://osec.io/blog/curve-stablecoin-audit)
+- **[GOVERNANCE]** [Aragon Agent](https://etherscan.io/address/0x40907540d8a6C65c637785e8f8B742ae6b0b9968)
+- **[GOVERNANCE]** [Curve Snapshot space](https://snapshot.org/#/curve.eth)
+- **[GOVERNANCE]** [Curve governance forum](https://gov.curve.fi)
+- **[GOVERNANCE]** [Curve Ownership voting](https://dao.curve.fi/vote/ownership)
+- **[GOVERNANCE]** [Inverse GovernorMills proposal #350 (2026-02-18)](https://www.inverse.finance/governance/proposals/mills/350)
+- **[GOVERNANCE]** [Curve DAO dashboard](https://dao.curve.fi/dao)
+- **[GOVERNANCE]** [Curve governance forum (landing)](https://gov.curve.fi/)
+- **[GOVERNANCE]** [Yield Basis governance forum](https://forum.yieldbasis.com/)
+- **[GOVERNANCE]** [Yield Basis proposal #35](https://yieldbasis.com/proposal/35)
+- **[GOVERNANCE]** [Yield Basis proposal #46](https://yieldbasis.com/proposal/46)
 
 </details>
 
@@ -148,58 +167,59 @@
 
 <a id="sec-critical-params"></a>
 <details>
-<summary><strong>🎚️ Critical Parameter Levers</strong></summary>
+<summary><strong>🎚️ Critical Parameter Levers</strong> — the one-tx risk levers to watch</summary>
 
 > *9 on-chain parameter levers that are curated as high-impact for lender-side risk (direct dilution / safety-mechanism closure / authority transfer / oracle repointing). Each entry shows current value, the threshold that triggers the impact, and the role-holder controlling the lever.*
 
-- **`set_minter(address _minter)`** 🔴 on [**crvUSD (0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E)**](#c-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e)
+- **1. `set_minter(address _minter)`** 🔴 on [**crvUSD (0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E)**](#c-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e)
     - *Role gate:* minter() = ControllerFactory 0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC
     - *Live current value (as of block 17,257,968):* `0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC`
     - *Recorded changes:* 1 historical event(s); last setter `0xbabe61887f1de2713c6f97e567623453d3C79f67`
     - *Profile-declared value (verified at block 25,231,628):* `minter = ControllerFactory 0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC (changed once since deploy, 2023-05-14)`
     - *Threshold:* Any change rotates the SOLE supply authority on the token. There is no whitelist — single-slot address.
     - *Impact:* SUBSTITUTION / SUPPLY (lender-critical). Silent setter — no event emitted. Whoever holds minter() can call set_minter() to hand the role to any address, then begin unlimited minting in the next block. No two-step transfer, no timelock buffer. The minter combines supply authority AND admin transfer in one slot. A compromised minter is the single most dangerous outcome on the token. Currently held by ControllerFactory, which is gated by OwnershipProxy.admin() → Curve DAO governance — so practical compromise requires DAO capture OR a flaw in the ControllerFactory.
-- **`execute(address _target, bytes _data)`** 🔴 on [**OwnershipProxy (0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79)**](#c-0xb7400d2ea0f6dc1d7b153aa430b9e572f28afb79)
+- **2. `execute(address _target, bytes _data)`** 🔴 on [**OwnershipProxy (0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79)**](#c-0xb7400d2ea0f6dc1d7b153aa430b9e572f28afb79)
     - *Role gate:* dao() = Aragon Agent 0x40907540d8a6C65c637785e8f8B742ae6b0b9968 (Curve DAO veCRV votes)
     - *Profile-declared value (verified at block 25,231,628):* `Generic execute primitive — any calldata to any target, executed in the OwnershipProxy's authority context`
     - *Threshold:* Any call from this primitive that targets the ControllerFactory can mint crvUSD, change blueprints, or transfer factory ownership
     - *Impact:* META_ADMIN (lender-critical CAPABILITY; governance-gated LIKELIHOOD). The OwnershipProxy is the admin of the ControllerFactory; .execute() lets the DAO route any call — the ultimate authority over crvUSD supply, blueprints, and configuration. Governance flow: Curve Ownership Voting → Aragon Agent dao() → OwnershipProxy.execute(); a passed vote landing this is the canonical supply-expansion path. The buffer is the Ownership vote itself — a hard ~7-day veCRV voting period, verified non-collapsible (see the 'Aragon upgrade-control + vote-timing VERIFIED' decision). There is no separate TimelockController, but the vote period IS the analyst-observable buffer between decision and execution — the scanner surfaces this as a LOW 'Supply authority gated by governance vote', not a no-timelock HIGH.
-- **`set_debt_ceiling(address _controller, uint256 _debt_ceiling)`** 🔴 on [**ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC)**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc)
+- **3. `set_debt_ceiling(address _controller, uint256 _debt_ceiling)`** 🔴 on [**ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC)**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc)
     - *Role gate:* ControllerFactory.admin() = OwnershipProxy 0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79 (Curve DAO)
-    - *Live current value (as of block 24,923,298):* `31 markets · highest 1B (Factory) · 200M ×2 · 150M ×1 · 135M ×2 · 50M ×3 · 45M ×1 · 30M ×1 · 20M ×1 · 15M ×1 · +1 more tier · <1M ×3 · 0 ×14 (retired/unfunded)`
+    - *Live current value (as of block 26,299,424):* `31 markets · highest 1B (Factory) · 200M ×2 · 150M ×1 · 135M ×2 · 60M ×1 · 50M ×3 · 45M ×1 · 30M ×1 · 20M ×1 · +1 more tier · <1M ×3 · 0 ×14 (retired/unfunded)`
       *Full per-market breakdown in the Permissioned Parameters table.*
-    - *Recorded changes:* 66 historical event(s); last setter `0xc6f3aAc21d8282f166938a8B30a9Ec62De30aCcC`
-    - *Profile-declared value (verified at block 25,231,628):* `crvUSD totalSupply ≈ 2.09B (verified 2026-05-28). The scanner auto-binds and renders all 31 keyed debt_ceiling recipients with live values + names from SetDebtCeiling discovery — LLAMMA market controllers (~720M), 4× PegKeeper V2 (~324M), FlashLender (30M), CurveLendMinterFactory (15M), 3× FastBridge. Dominant off-registry lever: Yield Basis Factory = 1B ceiling (see ceiling_targets[]). Full per-key table + change history render live in the report's mapping block — omitted here per K1 (live values bind automatically; an EOA-held ceiling would auto-flag CRITICAL).`
+    - *Recorded changes:* 68 historical event(s); last setter `0xaE34c9738060137Ab0580587e813d1cfe637F506`
+    - *⚠️ Stale profile-declared value (verified at block 25,231,628):* `crvUSD totalSupply ≈ 2.09B (verified 2026-05-28). The scanner auto-binds and renders all 31 keyed debt_ceiling recipients with live values + names from SetDebtCeiling discovery — LLAMMA market controllers (~720M), 4× PegKeeper V2 (~324M), FlashLender (30M), CurveLendMinterFactory (15M), 3× FastBridge. Dominant off-registry lever: Yield Basis Factory = 1B ceiling (see ceiling_targets[]). Full per-key table + change history render live in the report's mapping block — omitted here per K1 (live values bind automatically; an EOA-held ceiling would auto-flag CRITICAL).`
+      *On-chain state advanced 1,067,796 blocks past the verification point; refresh per /debrief §9d.*
     - *Threshold:* Increase = direct crvUSD mint to the recipient (controller OR any off-registry target like YB Factory). Decrease = burnFrom() the recipient. PRIMARY supply expansion/contraction mechanism. Function description says it literally: 'mint the token amount given for it'.
     - *Impact:* SUPPLY (lender-CRITICAL). Calls STABLECOIN.mint(addr, to_mint) directly via _set_debt_ceiling. Recipient can be ANY address — registry membership is not required. Ceiling increases are inflationary and gated by full Curve DAO vote (veCRV, ~7-day Aragon vote period). The DAO-gate softens LIKELIHOOD but not CAPABILITY — a single DAO-approved tx can mint billions to any address. Ceiling decreases (deflationary) can also be triggered by the 5/9 emergency multisig via OwnershipProxy.reduce_debt_ceiling — asymmetric brake. Severity bumped HIGH→CRITICAL on 2026-05-28 J1+1 after source-grep revealed direct mint capability + Yield Basis 1B off-registry allocation.
-- **`add_market(address token, uint256 A, uint256 fee, uint256 admin_fee, address _price_oracle_contract, address monetary_policy, uint256 loan_discount, uint256 liquidation_discount, uint256 debt_ceiling)`** 🔴 on [**ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC)**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc)
+- **4. `add_market(address token, uint256 A, uint256 fee, uint256 admin_fee, address _price_oracle_contract, address monetary_policy, uint256 loan_discount, uint256 liquidation_discount, uint256 debt_ceiling)`** 🔴 on [**ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC)**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc)
     - *Role gate:* ControllerFactory.admin() = OwnershipProxy 0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79 (Curve DAO)
     - *Profile-declared value (verified at block 25,231,628):* `9 markets deployed historically (n_collaterals=9; 7 active, 2 retired with ceiling=0). Last add_market call: 2024 era (per ControllerCreated event history).`
     - *Threshold:* Each call deploys a new (controller, AMM) pair via blueprint + initial debt_ceiling allocation. Mints `debt_ceiling` crvUSD to the new controller in the same tx.
     - *Impact:* SUPPLY (lender-CRITICAL). Calls _set_debt_ceiling(new_controller, debt_ceiling, True) which calls STABLECOIN.mint(new_controller, to_mint). This is the primary entry point for net-new crvUSD market expansion. A malicious add_market call could deploy a controller with arbitrary collateral + monetary_policy + receive an unlimited ceiling allocation, then liquidate-to-self for free crvUSD. Gated by Curve DAO vote → softens LIKELIHOOD, not CAPABILITY. Severity surfaced 2026-05-28 J1+1 (gap in J1 cycle).
-- **`collect_fees_above_ceiling(address _to)`** 🟠 on [**ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC)**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc)
+- **5. `collect_fees_above_ceiling(address _to)`** 🟠 on [**ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC)**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc)
     - *Role gate:* ControllerFactory.admin() = OwnershipProxy 0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79 (Curve DAO)
     - *Profile-declared value (verified at block 25,231,628):* `Operational fee-collection function; called per-market when admin fees exceed controller balance.`
     - *Threshold:* If admin_fees > balanceOf(controller), calls STABLECOIN.mint(controller, diff) to fund the fee withdrawal. Mint amount = admin_fees - balanceOf.
     - *Impact:* SUPPLY (lender-HIGH). Direct mint of admin fees without explicit DAO vote per call — the DAO has already authorized the fee-stream via add_market + the controller config. Limited per-call magnitude (bounded by accrued fees), but unbounded in cumulative effect. Surfaced 2026-05-28 J1+1.
-- **`rug_debt_ceiling(address _to)`** 🟢 on [**ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC)**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc)
+- **6. `rug_debt_ceiling(address _to)`** 🟢 on [**ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC)**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc)
     - *Role gate:* PERMISSIONLESS (any caller; no msg.sender check)
     - *Profile-declared value (verified at block 25,231,628):* `Brake function — burns excess crvUSD if controller balance > current debt_ceiling.`
     - *Threshold:* Calls _set_debt_ceiling(_to, debt_ceiling[_to], False) which calls STABLECOIN.burnFrom(addr, diff). Only burns, never mints.
     - *Impact:* DEFLATIONARY BRAKE (low FiRM concern, but worth surfacing). Permissionless — any actor can call. Cannot expand supply. Designed for auto-cleanup of retired markets. Surfaced 2026-05-28 J1+1 for completeness; the permissionless property is itself a feature (anyone can enforce the deflationary brake without DAO action).
-- **`set_implementations(address _controller, address _amm)`** 🟠 on [**ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC)**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc)
+- **7. `set_implementations(address _controller, address _amm)`** 🟠 on [**ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC)**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc)
     - *Role gate:* ControllerFactory.admin() = OwnershipProxy 0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79 (Curve DAO)
     - *Live current value (as of block 17,257,965):* `0xe3e3Fb7E9f48d26817b7210C9bD6B22744790415`
     - *Recorded changes:* 1 historical event(s); last setter `0xbabe61887f1de2713c6f97e567623453d3C79f67`
     - *Profile-declared value (verified at block 25,231,628):* `Current controller + AMM blueprint addresses on the factory (resolve via scan)`
     - *Threshold:* Any change affects ONLY new markets, not existing ones — soft upgrade vector
     - *Impact:* UPGRADE (lender-high for new markets, neutral for existing collateral). Malicious blueprints in future markets could create controllers that divert minted crvUSD on deployment. FiRM lens: relevant only if FiRM ever opens markets backed by crvUSD minted into a future-blueprint controller. Existing collateral is structurally safe — old markets keep their old implementations.
-- **`reduce_debt_ceiling(address _factory, address _controller, uint256 _amount)`** 🟢 on [**OwnershipProxy (0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79)**](#c-0xb7400d2ea0f6dc1d7b153aa430b9e572f28afb79)
+- **8. `reduce_debt_ceiling(address _factory, address _controller, uint256 _amount)`** 🟢 on [**OwnershipProxy (0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79)**](#c-0xb7400d2ea0f6dc1d7b153aa430b9e572f28afb79)
     - *Role gate:* OwnershipProxy.emergency() = Gnosis Safe 5/9 0x467947EE34aF926cF1DCac093870f613C96B1E0c OR dao()
     - *Profile-declared value (verified at block 25,231,628):* `Reducer-only action — no current 'value' to surface`
     - *Threshold:* Any call shrinks a controller's debt ceiling and burns excess crvUSD. Cannot expand.
     - *Impact:* DEFLATIONARY BRAKE (low FiRM concern). Asymmetric by design — the 5/9 emergency multisig can act faster than a DAO vote to reduce exposure, but cannot mint. From a lender perspective, this is structurally safe (the multisig's worst case is shrinking the market, not expanding it).
-- **`set_monetary_policy(address _controller, address _policy)`** 🟡 on [**OwnershipProxy (0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79)**](#c-0xb7400d2ea0f6dc1d7b153aa430b9e572f28afb79)
+- **9. `set_monetary_policy(address _controller, address _policy)`** 🟡 on [**OwnershipProxy (0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79)**](#c-0xb7400d2ea0f6dc1d7b153aa430b9e572f28afb79)
     - *Role gate:* OwnershipProxy.emergency() OR dao() (5/9 multisig OR Curve DAO)
     - *Profile-declared value (verified at block 25,231,628):* `Per-market — each lending market has its own monetary policy contract`
     - *Threshold:* Replacing the policy changes the interest-rate model. Extreme rate settings could starve borrowers or accelerate liquidations.
@@ -213,35 +233,56 @@
 2. Contracts
    - [crvUSD ★](#c-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e)
    - [crvUSD ControllerFactory](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc)
-   - [Vyper_contract](#c-0xb7400d2ea0f6dc1d7b153aa430b9e572f28afb79)
+   - [Unified Owner Proxy](#c-0xeda010c47aef0574fe98d02b0de3648f81daf149)
    - [Agent](#c-0x40907540d8a6c65c637785e8f8b742ae6b0b9968)
 3. [⚡ Authority Concentration](#-authority-concentration)
 4. [⛔ Sanctions Screening](#-sanctions-screening)
 5. [EOA Exposure Summary](#eoa-exposure-summary)
 6. [✅ Scan Integrity](#scan-integrity)
 
-## Analyst Focus Areas
+## Analyst Focus Areas &nbsp;&nbsp;☑ Profile reviewed
 
 > **Observational findings — not risk determinations.** Each item below is a focus point for the Risk Analyst to interpret against collateralization context and the protocol's stated intent. Attention levels (CRITICAL / HIGH / LOW) reflect the scanner's heuristic weight — not a realized risk to FiRM. These observations support future risk assessments; they do not constitute one.
 
-> **1 critical-attention** and **7 high-attention** observation(s) across 5 contract(s).
+> **2 critical-attention** and **12 high-attention** observation(s) across 5 contract(s).
+
+<details>
+<summary><strong>View findings (collapsed — profile reviewed)</strong></summary>
 
 
-### 🔴 CRITICAL (1)
+### 🔴 CRITICAL (2)
 
 - 🎚️ [**Observed: 9 critical parameter levers (CRITICAL: 4, HIGH: 2, MEDIUM: 1, LOW: 2)**](#sec-critical-params) — Asset has 9 on-chain parameter levers curated as high-impact for lender-side risk. See the 🎚️ Critical Parameter Levers section for the role gate, current value, threshold, and impact of each. These are singular setters / function calls that flip risk surface in one tx — direct dilution, safety-mechanism closure, authority transfer, or oracle repointing. Verify role-gate identities and threshold distance-to-trigger against current operating posture.
+- 🔴 **Stale profile narrative: critical lever `set_debt_ceiling(address _controller, uint256 _debt_ceiling)` on ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC)** — Profile `current_value` text was last verified at block 25,231,628; on-chain state has advanced to block 26,299,424 (1,067,796 blocks later). The lever has 68 total recorded change(s) across bound ParamState(s). Refresh the `current_value` field in the profile and bump `reviewed_at_block` to the current scan tip during /debrief §9d.
 
-### 🟠 HIGH (7)
+### 🟠 HIGH (12)
 
-- 💰 **Observed: 2 role(s) with supply-altering capability** — Supply-altering surface detected: `admin()` on crvUSD ControllerFactory, `minter()` on crvUSD Stablecoin. Assess each holder's custody and governance.
+
+<details>
+<summary>💰 **Observed: 2 role(s) with supply-altering capability** — Supply-altering surface — assess each holder's custody and governance. Expand for all roles (each links to its contract card).</summary>
+
+- 💰 [**`admin()` on crvUSD ControllerFactory**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc) — 0xC933...38BC — held by 0xeDA0...f149 — open the role card for holder identities & admin chain.
+- 💰 [**`minter()` on crvUSD Stablecoin**](#c-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e) — 0xf939...1b4E — held by 0xC933...38BC — open the role card for holder identities & admin chain.
+
+</details>
+
+
+<details>
+<summary>⏸️ **Observed: 2 role(s) with pause capability** — Pause surface — assess pause-authority governance. Expand for all roles (each links to its contract card).</summary>
+
+- ⏸️ [**`dao()` on Unified Owner Proxy**](#c-0xeda010c47aef0574fe98d02b0de3648f81daf149) — 0xeDA0...f149 — held by 0x4090...9968 — open the role card for holder identities & admin chain.
+- ⏸️ [**`emergency_dao()` on Unified Owner Proxy**](#c-0xeda010c47aef0574fe98d02b0de3648f81daf149) — 0xeDA0...f149 — held by 0x4679...1E0c — open the role card for holder identities & admin chain.
+
+</details>
+
 - 🔗 [**Observed: supply authority chain on Agent**](#c-0x40907540d8a6c65c637785e8f8b742ae6b0b9968) — Chain: crvUSD ControllerFactory → `admin()` → crvUSD Stablecoin → `minter()` → Agent. Controlled by: `upgradeability (Proxy (ERC-1967))`. Assess custody — compromise of this chain could affect root token supply.
-- 🔗 [**Observed: supply authority chain on GnosisSafe**](#c-0xb7400d2ea0f6dc1d7b153aa430b9e572f28afb79) — Chain: crvUSD ControllerFactory → `admin()` → crvUSD Stablecoin → `minter()` → GnosisSafe. Controlled by: `Safe Owners (5/9 required)`. Assess custody — compromise of this chain could affect root token supply.
-- 🔗 [**Observed: supply authority chain on Vyper_contract**](#c-0xb7400d2ea0f6dc1d7b153aa430b9e572f28afb79) — Chain: crvUSD ControllerFactory → `admin()` → crvUSD Stablecoin → `minter()` → Vyper_contract. Controlled by: `dao()`, `emergency()`. Assess custody — compromise of this chain could affect root token supply.
+- 🔗 [**Observed: supply authority chain on GnosisSafe**](#c-0xeda010c47aef0574fe98d02b0de3648f81daf149) — Chain: crvUSD ControllerFactory → `admin()` → crvUSD Stablecoin → `minter()` → GnosisSafe. Controlled by: `Safe Owners (5/9 required)`. Assess custody — compromise of this chain could affect root token supply.
+- 🔗 [**Observed: supply authority chain on Unified Owner Proxy**](#c-0xeda010c47aef0574fe98d02b0de3648f81daf149) — Chain: crvUSD ControllerFactory → `admin()` → crvUSD Stablecoin → `minter()` → Unified Owner Proxy. Controlled by: `dao()`, `emergency_dao()`. Assess custody — compromise of this chain could affect root token supply.
 
 <details>
 <summary>🔄 **1 volatile parameter(s) observed across 1 contract(s) (≥5 historical changes each)** — Operational tempo signal — high-velocity setters indicate active governance maintenance, oracle keepers, or routinely-tuned risk parameters. Expand to review each parameter's change count and current value; assess against the protocol's stated intent.</summary>
 
-- 🔄 [**Observed: volatile parameter `debt_ceiling` on crvUSD ControllerFactory**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc) — `set_debt_ceiling(address _to, uint256 debt_ceiling)` changed 66 times. Current value: 31 markets · highest 1B (Factory) · 200M ×2 · 150M ×1 · 135M ×2 · 50M ×3 · 45M ×1 · 30M ×1 · 20M ×1 · 15M ×1 · +1 more tier · <1M ×3 · 0 ×14 (retired/unfunded) — full per-key breakdown in the Permissioned Parameters table on crvUSD ControllerFactory. Assess change pattern.
+- 🔄 [**Observed: volatile parameter `debt_ceiling` on crvUSD ControllerFactory**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc) — `set_debt_ceiling(address _to, uint256 debt_ceiling)` changed 68 times. Current value: 31 markets · highest 1B (Factory) · 200M ×2 · 150M ×1 · 135M ×2 · 60M ×1 · 50M ×3 · 45M ×1 · 30M ×1 · 20M ×1 · +1 more tier · <1M ×3 · 0 ×14 (retired/unfunded) — full per-key breakdown in the Permissioned Parameters table on crvUSD ControllerFactory. Assess change pattern.
 
 </details>
 
@@ -253,9 +294,8 @@
 - 🟢 [**Supply authority gated by governance vote: `minter()` on crvUSD Stablecoin**](#c-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e) — `minter()` has SUPPLY capability, but its authority chain resolves to a governance-controlled aragonOS Agent (`0x4090...9968` — Curve: Ownership Agent). Supply-altering calls require an on-chain governance vote (a multi-day voting period), not a single-block transaction. No separate TimelockController is present — the voting period IS the analyst-observable buffer.
 - 🟢 [**Supply authority gated by governance vote: `admin()` on crvUSD ControllerFactory**](#c-0xc9332fdcb1c491dcc683bae86fe3cb70360738bc) — `admin()` has SUPPLY capability, but its authority chain resolves to a governance-controlled aragonOS Agent (`0x4090...9968` — Curve: Ownership Agent). Supply-altering calls require an on-chain governance vote (a multi-day voting period), not a single-block transaction. No separate TimelockController is present — the voting period IS the analyst-observable buffer.
 
-### 🟡 MEDIUM (1)
+</details>
 
-- 🚦 **Observed: no pause() primitive — supply contractable via reduce/shutdown lever** — Supply-altering surface on `crvUSD ControllerFactory`, `crvUSD Stablecoin` has no pause()/unpause() primitive or PAUSE-tagged role, but new issuance can be halted at the source by contracting supply via `reduce_debt_ceiling` on Vyper_contract — a per-market/asset brake rather than a global freeze. Verify the contraction lever's authority is an acceptable incident response.
 
 > **Standard review checklist:** Verify role-holder identities, timelock delays, multisig quorum and signers, upgrade-path custody, and parameter bounds against current protocol spec — regardless of findings above.
 
@@ -334,7 +374,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > > 💰 **Inherited supply authority** — holds `minter()` on **crvUSD Stablecoin**. Access controls on this contract gate root token supply.
 
-> 🔒 **Immutable References:** `amm_implementation()` → LLAMMA - crvUSD AMM, `fee_receiver()` → FeeSplitter, `feeReceiver()` → FeeSplitter, `implementations()` → LLAMMA - crvUSD AMM, `controller_implementation()` → crvUSD Controller
+> 🔒 **Immutable References:** `implementations()` → LLAMMA - crvUSD AMM, `controller_implementation()` → crvUSD Controller, `feeReceiver()` → FeeSplitter, `amm_implementation()` → LLAMMA - crvUSD AMM, `fee_receiver()` → FeeSplitter
 
 ### > 🟠 `admin()`
 
@@ -350,7 +390,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79` | Contract | 🟠 HIGH | — | Storage+Events |  |
+> | `0xeDA010c47aeF0574fe98D02B0de3648f81Daf149` | Unified Owner Proxy | 🟠 HIGH | — | Storage+Events |  |
 
 ### > 🟠 `market()` · 📋 operational
 
@@ -376,7 +416,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Field | Value |
 > |---|---|
-> | Current Value | `0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79` |
+> | Current Value | `0xeDA010c47aeF0574fe98D02B0de3648f81Daf149` |
 > | Setter | `set_admin(address admin)` |
 > | Gated by | `admin()` |
 > | Tags | `CONFIG` |
@@ -430,9 +470,9 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > |---|---|---|---|
 > | 1 | `controller=0x856fF1aaff4782eEe27D2C6bbAd48781F57f88CC · amm=0x7Ec8e02b74CDD1C1c222DbF3Bf47F3256B734099` | `0xbabe...9f67` | 2023-05-14 |
 
-> **`debt_ceiling`** *(per-asset)* 🔄 **ACTIVE** (66 changes)
+> **`debt_ceiling`** *(per-asset)* 🔄 **ACTIVE** (68 changes)
 
-> > ⚠️ This parameter has been changed **66 times** — monitor for unexpected modifications.
+> > ⚠️ This parameter has been changed **68 times** — monitor for unexpected modifications.
 
 > | Asset | Current Value |
 > |---|---|
@@ -465,7 +505,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | Peg Keeper V2 `0xFb72...F9F3` | `135000000000000000000000000 (135,000,000.000000e18)` |
 > | Peg Keeper `0xaA34...ae22` | `0` |
 > | FastBridgeVault `0xadB1...843D` | `300000000000000000000000 (300,000.000000e18)` |
-> | CurveLendMinterFactory `0xd993...aFFF` | `15000000000000000000000000 (15,000,000.000000e18)` |
+> | CurveLendMinterFactory `0xd993...aFFF` | `60000000000000000000000000 (60,000,000.000000e18)` |
 > | cbBTC market `0xf8C7...cBe3` | `50000000000000000000000000 (50,000,000.000000e18)` |
 
 > | Field | Value |
@@ -473,19 +513,19 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | Setter | `set_debt_ceiling(address _to, uint256 debt_ceiling)` |
 > | Gated by | `admin()` |
 > | Tags | `SUPPLY` |
-> | Last changed | 2026-04-20 |
-> | Changed by | `0xc6f3...aCcC` (EOA (EIP-7702 → 0x63c0c19a…)) |
-> | Total changes | 66 🔄 |
+> | Last changed | 2026-10-29 |
+> | Changed by | `0xaE34...F506` |
+> | Total changes | 68 🔄 |
 
-> **Recent changes (showing last 5 of 66):**
+> **Recent changes (showing last 5 of 68):**
 
 > | # | Asset | Value | Set By | Date |
 > |---|---|---|---|---|
-> | 1 | Peg Keeper V2 | `0` | `0xc6f3...aCcC` (EOA (EIP-7702 → 0x63c0c19a…)) | 2026-04-20 |
-> | 2 | Peg Keeper V2 | `3000000000000000000000000 (3,000,000.000000e18)` | `0xD4f9...73eD` | 2026-03-13 |
-> | 3 | crvUSD FlashLender | `30000000000000000000000000 (30,000,000.000000e18)` | `0xB325...97B3` | 2026-03-05 |
-> | 4 | crvUSD FlashLender | `3000000000000000000000000 (3,000,000.000000e18)` | `0x71F7...1683` | 2026-01-29 |
-> | 5 | LBTC market | `0` | `0x2b47...e278` (EOA) | 2026-01-24 |
+> | 1 | CurveLendMinterFactory | `60000000000000000000000000 (60,000,000.000000e18)` | `0xaE34...F506` | 2026-10-29 |
+> | 2 | CurveLendMinterFactory | `30000000000000000000000000 (30,000,000.000000e18)` | `0x7c5E...E43f` | 2026-08-17 |
+> | 3 | Peg Keeper V2 | `0` | `0xc6f3...aCcC` (EOA (EIP-7702 → 0x63c0c19a…)) | 2026-04-20 |
+> | 4 | Peg Keeper V2 | `3000000000000000000000000 (3,000,000.000000e18)` | `0xD4f9...73eD` | 2026-03-13 |
+> | 5 | crvUSD FlashLender | `30000000000000000000000000 (30,000,000.000000e18)` | `0xB325...97B3` | 2026-03-05 |
 
 > **`fee_receiver`**
 
@@ -527,25 +567,44 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | Total calls | 0 ❄️ |
 
 ---
-<a id="c-0xb7400d2ea0f6dc1d7b153aa430b9e572f28afb79"></a>
-## > Vyper_contract `0xb7400D2EA0f6DC1d7b153aA430B9E572F28afB79`
+<a id="c-0xeda010c47aef0574fe98d02b0de3648f81daf149"></a>
+## > Unified Owner Proxy `0xeDA010c47aeF0574fe98D02B0de3648f81Daf149`
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **crvUSD Stablecoin**, `admin()` on **crvUSD ControllerFactory**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `admin()` on **crvUSD ControllerFactory**, upstream of `minter()` on **crvUSD Stablecoin**. Access controls on this contract gate root token supply.
+
+> 🔒 **Immutable References:** `emergencyDAO()` → Burn address (renounced)
 
 ### > 🟢 `dao()`
 
 > **Privileged write functions:**  
-> **Capabilities:** ⚙️ **CONFIG**
-> - `set_callback(address _controller, address _cb)`
-> - `set_amm_fee(address _controller, uint256 _fee)`
-> - `set_monetary_policy(address _controller, address _monetary_policy)`
-> - `set_borrowing_discounts(address _controller, uint256 _loan_discount, uint256 _liquidation_discount)`
-> - `set_admin_fee(address _controller, uint256 _fee)` `[CONFIG]`
+> **Capabilities:** ⏸️ **PAUSE**
+> - `set_gauge_manager(address _gauge, address _manager)`
+> - `set_killed(address _gauge)`
+> - `set_reward_invalidated(address _gauge, address _reward_token, bool _invalidated)` — @notice Leave a reward token out of a gauge's default claims, or bring it back.
+> - `ramp_A(address _pool, uint256 _future_A, uint256 _future_time)`
+> - `stop_ramp_A(address _pool)`
+> - `set_new_fee(address _pool, uint256 _new_fee, uint256 _new_offpeg_fee_multiplier)`
+> - `set_ma_exp_time(address _pool, uint256 _ma_exp_time, uint256 _D_ma_time)`
+> - `stop_ramp_A_gamma(address _pool)`
+> - `revert_new_parameters(address _pool)`
+> - `reset_policy(address _pool)`
+> - `set_callback(address _controller, address _callback)`
+> - `set_monetary_policy(address _controller, address _policy)`
+> - `increase_loan_discount(address _controller, uint256 _new_loan_discount)`
 > - `reduce_debt_ceiling(address _factory, address _to, uint256 _amount)`
+> - `set_use_chainlink(address _oracle, bool _do_it)`
+> - `set_v2_monetary_policy(address _controller, address _policy)`
+> - `increase_v2_loan_discount(address _controller, uint256 _new_loan_discount)`
+> - `set_v2_callback(address _controller, address _callback)`
+> - `remove_v2_custom_admin(address _controller)` — @notice Revoke an LLv2 market's custom admin; the market keeps only the default admin
+> - `set_v2_borrow_cap_zero(address _controller)`
+> - `set_v2_max_supply_zero(address _vault)`
+> - `pause(address _target)` — (auto) Pause contract operations — may disable transfers, minting, or other functions `[PAUSE]`
+> - `set_permission(address _controller, address _target, bytes4 _selector, bool _allowed)` — @notice Let `_controller` call the method `_selector` on `_target` through `forward`, or stop it.
 > - `execute(address _target, bytes _calldata)`
-> - `transfer_ownership(address _factory, address _owner)`
-> - `set_emergency(address _emergency)`
-> - `remove_emergency()` — Useful in case of compromise of the emergency address
+> - `commit_transfer_dao(address _future_dao)` — @notice Nominate a new DAO; pass zero to cancel a pending handover.
+> - `set_emergency_dao(address _new_emergency_dao)`
+> - `remove_emergency()`
 
 > **Members (1):**
 
@@ -553,17 +612,33 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > |---|---|---|---|---|---|
 > | `0x40907540d8a6C65c637785e8f8B742ae6b0b9968` | Curve: Ownership Agent | 🟢 LOW | — | Storage only |  |
 
-### > 🟢 `emergency()`
+### > 🟢 `emergency_dao()`
 
 > **Privileged write functions:**  
-> **Capabilities:** ⚙️ **CONFIG**
-> - `set_callback(address _controller, address _cb)`
-> - `set_amm_fee(address _controller, uint256 _fee)`
-> - `set_monetary_policy(address _controller, address _monetary_policy)`
-> - `set_borrowing_discounts(address _controller, uint256 _loan_discount, uint256 _liquidation_discount)`
-> - `set_admin_fee(address _controller, uint256 _fee)` `[CONFIG]`
+> **Capabilities:** ⏸️ **PAUSE**
+> - `set_gauge_manager(address _gauge, address _manager)`
+> - `set_killed(address _gauge)`
+> - `set_reward_invalidated(address _gauge, address _reward_token, bool _invalidated)` — @notice Leave a reward token out of a gauge's default claims, or bring it back.
+> - `ramp_A(address _pool, uint256 _future_A, uint256 _future_time)`
+> - `stop_ramp_A(address _pool)`
+> - `set_new_fee(address _pool, uint256 _new_fee, uint256 _new_offpeg_fee_multiplier)`
+> - `set_ma_exp_time(address _pool, uint256 _ma_exp_time, uint256 _D_ma_time)`
+> - `stop_ramp_A_gamma(address _pool)`
+> - `revert_new_parameters(address _pool)`
+> - `reset_policy(address _pool)`
+> - `set_callback(address _controller, address _callback)`
+> - `set_monetary_policy(address _controller, address _policy)`
+> - `increase_loan_discount(address _controller, uint256 _new_loan_discount)`
 > - `reduce_debt_ceiling(address _factory, address _to, uint256 _amount)`
-> - `remove_emergency()` — Useful in case of compromise of the emergency address
+> - `set_use_chainlink(address _oracle, bool _do_it)`
+> - `set_v2_monetary_policy(address _controller, address _policy)`
+> - `increase_v2_loan_discount(address _controller, uint256 _new_loan_discount)`
+> - `set_v2_callback(address _controller, address _callback)`
+> - `remove_v2_custom_admin(address _controller)` — @notice Revoke an LLv2 market's custom admin; the market keeps only the default admin
+> - `set_v2_borrow_cap_zero(address _controller)`
+> - `set_v2_max_supply_zero(address _vault)`
+> - `pause(address _target)` — (auto) Pause contract operations — may disable transfers, minting, or other functions `[PAUSE]`
+> - `remove_emergency()`
 
 > **Members (1):**
 
@@ -575,22 +650,40 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
-> | `0xe9A65fe8190fA5A4b5E277b84f0aAce686FDc174` | EOA | 2023-08-15 | EOA |
+> | `0x4046B37Ffc36B0C723d7Fc64e0C763B698D81934` | EOA | 2026-10-29 | EOA |
 > | `0x7A1057E6e9093DA9C1D4C1D049609B6889fC4c67` | EOA | — | EOA |
 > | `0x2b47C57A4c9Fc1649B43500f4c0cDa6cF29be278` | EOA | — | EOA |
 > | `0xDAa094A0Ed166FeDF8a0a4310f3F74a1e96F9195` | EOA | — | EOA |
-> | `0x99BC02c239025E431D5741cC1DbA8CE77fc51CE3` | EOA | — | EOA |
+> | `0xBd0a74e51729a4D0B92742e67183C4cBc97bCA92` | EOA | 2026-10-29 | EOA |
 > | `0xAF17517aCD484429fC0da2312fd1f42039592cd0` | EOA | — | EOA |
 > | `0xc6f3aAc21d8282f166938a8B30a9Ec62De30aCcC` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | — | EOA |
-> | `0xAAc0aa431c237C2C0B5f041c8e59B3f1a43aC78F` | EOA ⚠️ Hot wallet (2,921 txs) | — | EOA |
-> | `0x8a7dbC2824AcaC4d272289a33b255C3F1f3cdf32` | EOA | — | EOA |
+> | `0xAAc0aa431c237C2C0B5f041c8e59B3f1a43aC78F` | EOA ⚠️ Hot wallet (3,092 txs) | — | EOA |
+> | `0x87D47a0c57E287a19Ba1040101B2E9877EDea64a` | EOA | 2026-12-03 🆕 | EOA |
 
 > **Quorum history:**
 >   - 2021-07-26: ⚪ unchanged 5 → 5
 
 > #### 🔧 Permissioned Parameters
 
-> **`emergency`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)* 🔴 **SILENT** *(no event)*
+> **`emergency_dao`**
+
+> | Field | Value |
+> |---|---|
+> | Current Value | `0x467947EE34aF926cF1DCac093870f613C96B1E0c` |
+> | Setter | `set_emergency_dao(address _new_emergency_dao)` |
+> | Gated by | `dao()` |
+> | Tags | — |
+> | Last changed | 2026-11-26 |
+> | Changed by | `0x0000...0000` (Burn address (renounced)) |
+> | Total changes | 1 |
+
+> **Recent changes:**
+
+> | # | Value | Set By | Date |
+> |---|---|---|---|
+> | 1 | `0x0000000000000000000000000000000000000000` | `0x0000...0000` (Burn address (renounced)) | 2026-11-26 |
+
+> **`future_dao`** ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
 
 > > 🔴 **Silent setter** — no change event emitted. History reconstructed from calldata (txlist, Safe, Timelock, Governor); pre-governance eras may be missing.
 
@@ -598,13 +691,30 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > | Field | Value |
 > |---|---|
-> | Current Value | `0x467947EE34aF926cF1DCac093870f613C96B1E0c` |
-> | Setter | `set_emergency(address _emergency)` |
+> | Current Value | `0x0000000000000000000000000000000000000000` |
+> | Setter | `commit_transfer_dao(address _future_dao)` |
 > | Gated by | `dao()` |
 > | Tags | — |
 > | Last changed | — |
 > | Changed by | — |
 > | Total changes | 0 ❄️ |
+
+> **`pause`** *(per-asset)*
+
+> | Field | Value |
+> |---|---|
+> | Setter | `pause(address _target)` |
+> | Gated by | `emergency_dao()` |
+> | Tags | `PAUSE` |
+> | Last called | 2026-12-19 |
+> | Called by | `0x4679...1E0c` (Gnosis Safe 5/9) |
+> | Total calls | 1 |
+
+> **Recent changes:**
+
+> | # | Asset | Value | Set By | Date |
+> |---|---|---|---|---|
+> | 1 | CurveLMCallbackFactory | `(Safe-mediated)` | `0x4679...1E0c` (Gnosis Safe 5/9) | 2026-12-19 |
 
 ---
 <a id="c-0x40907540d8a6c65c637785e8f8b742ae6b0b9968"></a>
@@ -612,9 +722,9 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > > ✅ **Proxy — immutable** (Proxy (ERC-1967), impl exposes no upgrade function) — impl: `0x3A93C17FC82CC33420d1809dDA9Fb715cc89dd37`
 
-> > 💰 **Inherited supply authority** — holds `minter()` on **crvUSD Stablecoin**, `admin()` on **crvUSD ControllerFactory**. Access controls on this contract gate root token supply.
+> > 💰 **Inherited supply authority** — holds `dao()` on **Unified Owner Proxy**, upstream of `minter()` on **crvUSD Stablecoin**, `admin()` on **crvUSD ControllerFactory**. Access controls on this contract gate root token supply.
 
-> 🔒 **Immutable References:** `getEVMScriptRegistry()` → AppProxyPinned, `kernel()` → KernelProxy
+> 🔒 **Immutable References:** `kernel()` → KernelProxy, `getEVMScriptRegistry()` → AppProxyPinned
 
 ### > 🟢 `upgradeability (Proxy (ERC-1967))`
 
@@ -653,7 +763,7 @@ Controls **2 role(s)** across **2 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
-| Vyper_contract `0xb740...fB79` | `dao()` | `set_callback(address _controller, address _cb)`, `set_amm_fee(address _controller, uint256 _fee)`, `set_monetary_policy(address _controller, address _monetary_policy)`, `set_borrowing_discounts(address _controller, uint256 _loan_discount, uint256 _liquidation_discount)` +6 more | — |
+| Unified Owner Proxy `0xeDA0...f149` | `dao()` | `set_gauge_manager(address _gauge, address _manager)`, `set_killed(address _gauge)`, `set_reward_invalidated(address _gauge, address _reward_token, bool _invalidated)`, `ramp_A(address _pool, uint256 _future_A, uint256 _future_time)` +23 more | — |
 | Agent `0x4090...9968` | `upgradeability (Proxy (ERC-1967))` | `upgradeTo(address)`, `upgradeToAndCall(address,bytes)` | — |
 
 
@@ -662,9 +772,9 @@ Controls **2 role(s)** across **2 contract(s)**
 
 | Source | Status |
 |---|---|
-| OFAC SDN | ✅ OFAC SDN screened (97 ETH addresses, cache: 2026-06-29) |
-| Chainalysis | ✅ Chainalysis screened |
-| **Result** | 27 addresses screened · ✅ 0 flagged |
+| OFAC SDN | ✅ OFAC SDN screened (127 ETH addresses, cache: 2026-12-21) |
+| Chainalysis | — Chainalysis not configured (no API key) |
+| **Result** | 28 addresses screened · ✅ 0 flagged |
 
 ---
 ## EOA Exposure Summary

@@ -93,6 +93,37 @@ code{font-family:'SF Mono','Fira Code','Courier New',monospace;font-size:.82em;
 .toc-section-label{padding:.9rem 1.1rem .3rem;font-size:.62rem;
   text-transform:uppercase;letter-spacing:.12em;color:#5a7299;font-weight:700;
   font-family:'Consolas','Courier New',monospace}
+/* ── Contract-nav semantic groups (rendered only for large reports) ── */
+.toc-group{display:block}
+.toc-group-label{display:flex;align-items:center;gap:.5rem;
+  padding:.72rem 1.1rem .34rem;font-size:.6rem;text-transform:uppercase;
+  letter-spacing:.13em;color:#6b83aa;font-weight:700;
+  font-family:'Consolas','Courier New',monospace;-webkit-user-select:none;user-select:none}
+.toc-group + .toc-group > .toc-group-label{
+  margin-top:.12rem;border-top:1px solid rgba(103,232,249,.07)}
+.toc-group-label .g-dot{width:7px;height:7px;border-radius:2px;flex:0 0 auto;
+  background:currentColor;box-shadow:0 0 7px currentColor}
+.toc-group-label .g-name{flex:1 1 auto;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.toc-group-label .g-count{flex:0 0 auto;font-size:.58rem;color:#8ea4c5;
+  background:rgba(103,232,249,.06);border:1px solid rgba(103,232,249,.13);
+  border-radius:9px;padding:.02rem .42rem;font-weight:600;letter-spacing:.02em}
+.toc-group-label .g-caret{flex:0 0 auto;font-size:.55rem;color:#46607f;
+  transition:transform .16s ease}
+.toc-group.g-root .g-dot{color:#f472b6}
+.toc-group.g-authority .g-dot{color:#fbbf24}
+.toc-group.g-ops .g-dot{color:#67e8f9}
+.toc-group.g-oracle .g-dot{color:#c4b5fd}
+.toc-group.g-gov .g-dot{color:#a3e635}
+.toc-group.g-external .g-dot{color:#7f93b2}
+.toc-group.g-shared .g-dot{color:#7f93b2}
+.toc-group-items{list-style:none;padding:0;margin:0}
+.toc-group.ctx > .toc-group-label{cursor:pointer;color:#5a7299}
+.toc-group.ctx .toc-group-items a{opacity:.68}
+.toc-group.ctx > .toc-group-items{overflow:hidden;max-height:600px;
+  transition:max-height .2s ease}
+.toc-group.ctx.collapsed > .toc-group-items{max-height:0}
+.toc-group.ctx.collapsed > .toc-group-label .g-caret{transform:rotate(-90deg)}
 body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
 /* Anchor-target scroll padding so heading doesn't sit flush to top edge */
 [id]{scroll-margin-top:1.25rem}
@@ -165,6 +196,12 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .exec-summary.clean{border-color:rgba(74,222,128,.25)}
 .exec-summary h2{font-size:1rem;font-weight:700;color:#f8fafc;margin:0 0 .5rem 0}
+/* Reviewed-state checkbox badge next to the Analyst Focus heading. */
+.reviewed-badge{display:inline-flex;align-items:center;gap:.28rem;font-size:.72rem;
+  font-weight:600;padding:.12rem .5rem;border-radius:999px;vertical-align:middle;
+  margin-left:.55rem;letter-spacing:.02em;white-space:nowrap}
+.reviewed-yes{color:#86efac;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.38)}
+.reviewed-no{color:#fbbf24;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.32)}
 .exec-preamble{font-size:.78rem;color:#7f93b2;line-height:1.5;
   margin:0 0 .75rem 0;font-style:italic;
   border-left:2px solid rgba(103,232,249,.18);padding-left:.75rem}
@@ -174,6 +211,13 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   border:1px solid rgba(103,232,249,.08)}
 .exec-summary .exec-stats{font-size:.85rem;color:#94a3b8;margin-bottom:.75rem}
 .exec-summary .exec-stats strong{color:#f8fafc}
+.exec-findings > summary{cursor:pointer;list-style:none;font-size:.8rem;
+  color:#67e8f9;font-weight:600;padding:.15rem 0;user-select:none}
+.exec-findings > summary::-webkit-details-marker{display:none}
+.exec-findings > summary::before{content:"▸";color:#67e8f9;font-size:1.2rem;
+  font-weight:700;margin-right:.4rem;vertical-align:-2px;line-height:1}
+.exec-findings[open] > summary::before{content:"▾"}
+.exec-findings[open] > summary{margin-bottom:.25rem}
 .exec-finding{display:flex;align-items:flex-start;gap:.5rem;padding:.5rem 0;
   border-top:1px solid rgba(103,232,249,.08);font-size:.82rem;line-height:1.45}
 .exec-finding:first-of-type{border-top:none}
@@ -230,6 +274,13 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   box-shadow:0 18px 45px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.02)}
 .contract-card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;
   background:linear-gradient(180deg,rgba(103,232,249,.7),rgba(163,230,53,.55))}
+/* Left-stripe colour keyed to the card's sidebar nav group (large reports).
+   Cyan→lime default = Protocol Operations; each override matches the nav dot. */
+.contract-card.nav-g-authority::before{background:linear-gradient(180deg,rgba(251,191,36,.85),rgba(245,158,11,.6))}
+.contract-card.nav-g-oracle::before{background:linear-gradient(180deg,rgba(196,181,253,.85),rgba(139,92,246,.6))}
+.contract-card.nav-g-gov::before{background:linear-gradient(180deg,rgba(163,230,53,.8),rgba(132,204,22,.55))}
+.contract-card.nav-g-external::before{background:linear-gradient(180deg,rgba(127,147,178,.55),rgba(71,96,127,.4))}
+.contract-card.nav-g-shared::before{background:linear-gradient(180deg,rgba(127,147,178,.55),rgba(71,96,127,.4))}
 .contract-root-card{border-color:rgba(244,114,182,.42);
   box-shadow:0 22px 55px rgba(0,0,0,.36), 0 0 0 1px rgba(244,114,182,.12),
              inset 0 1px 0 rgba(255,255,255,.04)}
@@ -311,6 +362,9 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
 .profile-section:not([open]) > summary::after{transform:translateY(-50%) rotate(-90deg)}
 .profile-section > summary:hover{color:#67e8f9}
 .profile-section > summary strong{font-weight:700}
+/* Collapsed-visible one-line descriptor after each section name. */
+.profile-section > summary .section-sub{color:#94a3b8;font-weight:400;
+  font-size:.82rem;font-style:italic;margin-left:.3rem}
 .arch-list{margin:.4rem 0 0 0;padding:0;list-style:none}
 .arch-item{margin-bottom:.45rem;padding:.55rem .8rem .55rem .85rem;
   background:rgba(103,232,249,.035);border-left:2px solid rgba(103,232,249,.32);
@@ -319,6 +373,77 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   border-left-color:rgba(103,232,249,.55)}
 .arch-topic{color:#67e8f9;font-weight:700;font-size:.95rem;
   letter-spacing:.01em;margin-right:.15rem}
+/* Inline links inside architecture bullets: external URLs + on-chain
+   addresses (→ in-report contract card when in scope, else Etherscan). */
+.arch-item a.arch-link,.arch-item a.arch-addr{color:#7dd3fc;text-decoration:none;
+  border-bottom:1px dotted rgba(125,211,252,.5);word-break:break-word}
+.arch-item a.arch-link:hover,.arch-item a.arch-addr:hover{color:#bae6fd;
+  border-bottom-style:solid}
+.arch-item a.arch-addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.82em}
+/* "Referenced material" chip row at the foot of the Architecture section. */
+.arch-refs{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;
+  margin:.75rem 0 .1rem 0;padding:.65rem .2rem 0 .2rem;
+  border-top:1px dashed rgba(103,232,249,.18)}
+.arch-refs-label{width:100%;font-size:.7rem;text-transform:uppercase;
+  letter-spacing:.07em;color:#64748b;margin-bottom:.15rem}
+.arch-ref-chip{display:inline-flex;align-items:center;gap:.4rem;font-size:.77rem;
+  padding:.3rem .6rem;border-radius:999px;text-decoration:none;color:#cbd5e1;
+  background:rgba(103,232,249,.07);border:1px solid rgba(103,232,249,.2);
+  max-width:100%;transition:background .12s,border-color .12s,color .12s}
+.arch-ref-chip:hover{background:rgba(103,232,249,.14);
+  border-color:rgba(103,232,249,.42);color:#f1f5f9}
+.arch-ref-tag{font-size:.62rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.04em;color:#0b1220;background:#67e8f9;
+  padding:.06rem .32rem;border-radius:4px}
+/* Optional inline flow diagram at the top of the Architecture section. Scrolls
+   inside its own box so a wide diagram never widens the page. */
+.arch-diagram{margin:.15rem 0 .95rem 0;padding:.7rem .6rem;overflow-x:auto;
+  background:rgba(11,18,32,.5);border:1px solid rgba(103,232,249,.12);
+  border-radius:8px;text-align:center}
+.arch-diagram svg{max-width:100%;height:auto;display:inline-block}
+
+/* ── Risk-lever & off-chain-dependency cards ──────────────────────────
+   Shared card chrome for #sec-critical-params and #sec-off-chain-deps.
+   Severity left-stripe, muted uppercase field labels, emphasised takeaway
+   field. Namespaced .lvr-* — no overlap with .exec-*/.profile-section/
+   .badge-*/.risk-border-*. */
+.lvr-list{display:flex;flex-direction:column;gap:.7rem;margin:.5rem 0 0 0}
+/* Reference number badge on each Off-Chain / Critical-Lever item (e.g. "OCD 3"). */
+.item-num{display:inline-flex;align-items:center;justify-content:center;
+  min-width:1.3rem;height:1.3rem;padding:0 .32rem;margin-right:.5rem;
+  font-size:.7rem;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:#67e8f9;background:rgba(103,232,249,.10);border:1px solid rgba(103,232,249,.30);
+  border-radius:999px;flex:0 0 auto;vertical-align:middle}
+.lvr-card{position:relative;background:rgba(19,29,47,.55);
+  border:1px solid rgba(103,232,249,.10);border-left:3px solid #4ade80;
+  border-radius:0 8px 8px 0;padding:.85rem 1rem .9rem 1.05rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.02);transition:background .15s,border-color .15s}
+.lvr-card:hover{background:rgba(19,29,47,.78);border-color:rgba(103,232,249,.20)}
+.lvr-critical{border-left-color:#f87171;background:linear-gradient(90deg,rgba(248,113,113,.06),rgba(19,29,47,.55) 58%)}
+.lvr-high    {border-left-color:#fb923c;background:linear-gradient(90deg,rgba(251,146,60,.055),rgba(19,29,47,.55) 58%)}
+.lvr-medium  {border-left-color:#fbbf24;background:linear-gradient(90deg,rgba(251,191,36,.05),rgba(19,29,47,.55) 58%)}
+.lvr-low     {border-left-color:#4ade80;background:linear-gradient(90deg,rgba(74,222,128,.04),rgba(19,29,47,.55) 58%)}
+.lvr-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}
+.lvr-fn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.9rem;font-weight:700;color:#f1f5f9;letter-spacing:.01em;word-break:break-word}
+.lvr-fn--plain{font-family:inherit;letter-spacing:.02em;text-transform:capitalize}
+.lvr-loc{flex-basis:100%;margin-top:.05rem;font-size:.74rem;color:#7f93b2;line-height:1.45}
+.lvr-loc a{color:#8bb8e8;text-decoration:none;border-bottom:1px dashed rgba(139,184,232,.35)}
+.lvr-loc a:hover{color:#a5f3fc;border-bottom-color:rgba(165,243,252,.55)}
+.lvr-fields{display:flex;flex-direction:column;gap:.5rem}
+.lvr-field{padding-left:.7rem;border-left:2px solid rgba(103,232,249,.10)}
+.lvr-label{display:block;font-size:.63rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:#6b82a0;margin-bottom:.15rem}
+.lvr-value{font-size:.82rem;line-height:1.55;color:#cdd8e8}
+.lvr-value code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.76rem;color:#a5f3fc;background:rgba(103,232,249,.06);
+  padding:.05rem .3rem;border-radius:3px;word-break:break-word}
+.lvr-field--emphasis{border-left-color:rgba(251,191,36,.42);
+  background:rgba(251,191,36,.035);border-radius:0 5px 5px 0;
+  padding:.4rem .6rem .45rem .7rem}
+.lvr-field--emphasis .lvr-label{color:#e0b64a}
+.lvr-field--emphasis .lvr-value{color:#efe4c8}
 
 /* ── Roles ── */
 .roles-container{padding:1.1rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
@@ -369,6 +494,19 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
 .fn-table tr:hover td,.members-table tr:hover td{background:rgba(103,232,249,.045)}
 .fn-sig{word-break:break-all;font-size:.82em}
 .fn-desc{color:#9cb1cd;font-style:italic;font-size:.8rem}
+/* In-page cross-reference link (member name -> its contract card). Distinct
+   from the external Etherscan address link by a leading jump glyph + dotted
+   cyan underline. */
+.xref{color:var(--cyan);text-decoration:none;
+  border-bottom:1px dotted rgba(103,232,249,.35)}
+.xref:hover{border-bottom-color:var(--cyan)}
+.xref::before{content:"↳";margin-right:.2em;opacity:.55;font-size:.9em}
+/* Terms glossary (opt-in profile.glossary) */
+.gloss-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem}
+.gloss-item{font-size:.82rem;line-height:1.5}
+.gloss-term{font-family:'Consolas','Courier New',monospace;color:var(--cyan);
+  font-weight:700;margin-right:.35rem}
+.gloss-def{color:var(--text-soft)}
 .mut-badge{font-size:.68rem;padding:.12em .45em;border-radius:4px;
   font-weight:700;white-space:nowrap}
 .mut-write  {background:rgba(120,53,15,.24);color:#fde68a;border:1px solid rgba(245,158,11,.28)}
@@ -481,7 +619,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
         <span class="sep">·</span>
         <span class="control-surface control-surface-unset">—</span>
         <span class="sep">·</span>
-        <span>2026-06-29 21:55 UTC</span>
+        <span>2026-12-21 18:26 UTC</span>
       </div>
     </div>
     <div class="header-right">
@@ -494,7 +632,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
         <div class="stat-label">Role slots</div>
       </div>
       <div class="stat-card" title="Distinct privileged functions — deduplicated by (contract, signature)">
-        <div class="stat-num">28</div>
+        <div class="stat-num">34</div>
         <div class="stat-label">Privileged Fns</div>
       </div>
       <div class="stat-card ">
@@ -516,16 +654,18 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     <span class="legend-item"><span class="badge badge-info">⚪ INFO</span> Reference</span>
   </div>
 
-  <div class="section" id="sec-changes-since"><h2>Changes Since Last Scan</h2><p>Comparing <code>2026-06-22T15:43:54Z</code> (block 25374098) → <code>2026-06-29T21:54:57Z</code> (block 25426135).</p><h3>Analyst Focus Areas</h3><ul><li>➕ New: HIGH::Observed: supply authority chain on Timelock</li><li>➖ Resolved (no longer surfaced): HIGH::Observed: supply authority chain on Safe</li></ul></div>
+  <div class="section" id="sec-changes-since"><h2>Changes Since Last Scan</h2><p>Comparing <code>2026-12-14T19:36:45Z</code> (block 26630612) → <code>2026-12-21T18:26:22Z</code> (block 26680487).</p><p>✅ No changes to roles, parameters, contracts, or findings.</p></div>
 
   
 <div class="exec-summary" id="sec-exec-summary">
-  <h2>Analyst Focus Areas</h2>
+  <h2>Analyst Focus Areas <span class="reviewed-badge reviewed-yes">&#9745; Profile reviewed</span></h2>
   <p class="exec-preamble">Observational findings — not risk determinations. Each item is a focus point
   for the Risk Analyst to interpret against collateralization context and the protocol's stated intent.
   Attention levels reflect heuristic weight, not realized risk to FiRM.</p>
-  <div class="exec-stats"><strong>3 critical-attention</strong> and <strong>10 high-attention</strong> observation(s) across 8 contract(s).</div>
-  <h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🔴 CRITICAL <span style="color:#64748b;font-weight:400">(3)</span></h3><div class="exec-finding"><span class="ef-icon">🔴</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">Observed: upgrade path has no timelock on SfrxUSD</span></a> <span class="ef-detail">— Proxy can be upgraded without a timelock delay — no observation window for users. Verify governance design.</span></span></div><div class="exec-finding"><span class="ef-icon">🔴</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">Observed: upgrade surfaced new inflationary/upgrade authority on SfrxUSD</span></a> <span class="ef-detail">— Upgrade on 2025-09-02 (+13/-4 fn) [+SUPPLY | +ACCESS_CONTROL | -SUPPLY]. Access-control primitives: added <code>addMinter</code>, <code>removeMinter</code>. Review the Upgrade History table to verify intent.</span></span></div><div class="exec-finding"><span class="ef-icon">🔴</span><span><a href="#c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126" class="ef-title-link"><span class="ef-title">Observed: upgrade surfaced new access-control authority on FraxOFTMintableAdapterUpgradeable</span></a> <span class="ef-detail">— Upgrade on 2025-02-04 (+6/-0 fn) [+ACCESS_CONTROL]. Access-control primitives: added <code>renounceOwnership</code>, <code>transferOwnership</code>. Review the Upgrade History table to verify intent.</span></span></div><h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🟠 HIGH <span style="color:#64748b;font-weight:400">(10)</span></h3><div class="exec-finding"><span class="ef-icon">🟠</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">Observed: Gnosis Safe 3/5 controls both admin and upgrades</span></a> <span class="ef-detail">— <code>0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27</code> holds admin + upgrade authority across FraxOFTMintableAdapterUpgradeable, ProxyAdmin, SfrxUSD — single entity controls full stack. Verify governance design.</span></span></div><div class="exec-finding"><span class="ef-icon">💰</span><span><span class="ef-title">Observed: 2 role(s) with supply-altering capability</span> <span class="ef-detail">— Supply-altering surface detected: <code>minter()</code> on SfrxUSD, <code>timelockAddress()</code> on SfrxUSD. Assess each holder&#x27;s custody and governance.</span></span></div><div class="exec-finding"><span class="ef-icon">🚦</span><span><span class="ef-title">Observed: no observable pause mechanism for supply</span> <span class="ef-detail">— Supply-altering surface detected on <code>SfrxUSD</code> but no PAUSE-capable role or pause()/unpause() ABI declaration was found across any in-scope contract. In an incident, there is no on-chain path to halt new issuance. Verify whether this is intentional (e.g. supply gated at a higher-level Fed or Custodian contract) or an oversight.</span></span></div><div class="exec-finding"><span class="ef-icon">🔗</span><span><a href="#c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126" class="ef-title-link"><span class="ef-title">Observed: supply authority chain on FraxOFTMintableAdapterUpgradeable</span></a> <span class="ef-detail">— Chain: SfrxUSD → <code>minter()</code> → FraxOFTMintableAdapterUpgradeable. Controlled by: <code>endpoint()</code>, <code>owner()</code>, <code>upgradeability (TransparentUpgradeable)</code>. Assess custody — compromise of this chain could affect root token supply.</span></span></div><div class="exec-finding"><span class="ef-icon">🔗</span><span><a href="#c-0xb898ad2976b4d8f2e21521c9db16b7497825e503" class="ef-title-link"><span class="ef-title">Observed: supply authority chain on GnosisSafeL2</span></a> <span class="ef-detail">— Chain: SfrxUSD → <code>minter()</code> → GnosisSafeL2. Controlled by: <code>Safe Owners (4/7 required)</code>. Assess custody — compromise of this chain could affect root token supply.</span></span></div><div class="exec-finding"><span class="ef-icon">🔗</span><span><a href="#c-0xb898ad2976b4d8f2e21521c9db16b7497825e503" class="ef-title-link"><span class="ef-title">Observed: supply authority chain on Timelock</span></a> <span class="ef-detail">— Chain: SfrxUSD → <code>minter()</code> → Timelock. Controlled by: <code>admin()</code>. Assess custody — compromise of this chain could affect root token supply.</span></span></div><div class="exec-finding"><span class="ef-icon">⚠️</span><span><a href="#c-0xb898ad2976b4d8f2e21521c9db16b7497825e503" class="ef-title-link"><span class="ef-title">No Timelock in admin chain: <code>timelockAddress()</code> on SfrxUSD</span></a> <span class="ef-detail">— <code>timelockAddress()</code> has SUPPLY capability and is held by: <code>0x4b45...1Bc1</code> (Safe). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder&#x27;s governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.</span></span></div><details class="exec-cluster"><summary class="exec-finding cluster-header"><span class="ef-icon">🔄</span><span><span class="ef-title">2 volatile parameter(s) observed across 1 contract(s) (≥5 historical changes each)</span> <span class="ef-detail">— Operational tempo signal — high-velocity setters indicate active governance maintenance, oracle keepers, or routinely-tuned risk parameters. Expand to review each parameter&#x27;s change count and current value; assess against the protocol&#x27;s stated intent.</span></span></summary><div class="cluster-children"><div class="exec-finding cluster-child"><span class="ef-icon">🔄</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">Observed: volatile parameter <code>pricePerShareIncPerSecond</code> on SfrxUSD</span></a> <span class="ef-detail">— <code>setPricePerShareIncPerSecond(uint256 _newPricePerShareIncPerSecond)</code> changed 22 times. Current value: <code>1197911451</code>. Assess change pattern.</span></span></div><div class="exec-finding cluster-child"><span class="ef-icon">🔄</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">Observed: volatile parameter <code>addMinter</code> on SfrxUSD</span></a> <span class="ef-detail">— <code>addMinter(address minter_address)</code> changed 7 times. Current value: ``. Assess change pattern.</span></span></div></div></details><h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🟢 LOW <span style="color:#64748b;font-weight:400">(2)</span></h3><div class="exec-finding"><span class="ef-icon">🟢</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">Observed: upgrade large non-privileged surface change on SfrxUSD</span></a> <span class="ef-detail">— Upgrade on 2026-01-26 (+9/-1 fn). Review the Upgrade History table to verify intent.</span></span></div><div class="exec-finding"><span class="ef-icon">🟢</span><span><a href="#c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126" class="ef-title-link"><span class="ef-title">Observed: upgrade large non-privileged surface change on FraxOFTMintableAdapterUpgradeable</span></a> <span class="ef-detail">— Upgrade on 2025-10-16 (+6/-1 fn). Review the Upgrade History table to verify intent.</span></span></div>
+  <div class="exec-stats"><strong>3 critical-attention</strong> and <strong>12 high-attention</strong> observation(s) across 8 contract(s).</div>
+  <details class="exec-findings"><summary class="exec-findings-summary">View findings (collapsed — profile reviewed)</summary>
+  <h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🔴 CRITICAL <span style="color:#64748b;font-weight:400">(3)</span></h3><div class="exec-finding"><span class="ef-icon">🔴</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">Observed: upgrade path has no timelock on SfrxUSD</span></a> <span class="ef-detail">— Proxy can be upgraded without a timelock delay — no observation window for users. Verify governance design.</span></span></div><div class="exec-finding"><span class="ef-icon">🔴</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">Observed: upgrade surfaced new inflationary/upgrade authority on SfrxUSD</span></a> <span class="ef-detail">— Upgrade on 2025-09-02 (+13/-4 fn) [+SUPPLY | +ACCESS_CONTROL | -SUPPLY]. Access-control primitives: added <code>addMinter</code>, <code>removeMinter</code>. Review the Upgrade History table to verify intent.</span></span></div><div class="exec-finding"><span class="ef-icon">🔴</span><span><a href="#c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126" class="ef-title-link"><span class="ef-title">Observed: upgrade surfaced new access-control authority on FraxOFTMintableAdapterUpgradeable</span></a> <span class="ef-detail">— Upgrade on 2025-02-04 (+6/-0 fn) [+ACCESS_CONTROL]. Access-control primitives: added <code>renounceOwnership</code>, <code>transferOwnership</code>. Review the Upgrade History table to verify intent.</span></span></div><h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🟠 HIGH <span style="color:#64748b;font-weight:400">(12)</span></h3><div class="exec-finding"><span class="ef-icon">🟠</span><span><span class="ef-title">Observed: Gnosis Safe 3/5 controls both admin and upgrades</span> <span class="ef-detail">— <code>0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27</code> holds admin + upgrade authority across FraxOFTMintableAdapterUpgradeable, ProxyAdmin, SfrxUSD — single entity controls full stack. Verify governance design.</span></span></div><details class="exec-cluster"><summary class="exec-finding cluster-header"><span class="ef-icon">💰</span><span><span class="ef-title">Observed: 2 role(s) with supply-altering capability</span> <span class="ef-detail">— Supply-altering surface — assess each holder&#x27;s custody and governance. Expand for all roles (each links to its contract card).</span></span></summary><div class="cluster-children"><div class="exec-finding cluster-child"><span class="ef-icon">💰</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title"><code>minter()</code> on SfrxUSD</span></a> <span class="ef-detail">— 0xcf62...c5b6 — 2 holders — open the role card for holder identities &amp; admin chain.</span></span></div><div class="exec-finding cluster-child"><span class="ef-icon">💰</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title"><code>timelockAddress()</code> on SfrxUSD</span></a> <span class="ef-detail">— 0xcf62...c5b6 — held by 0x4b45...1Bc1 — open the role card for holder identities &amp; admin chain.</span></span></div></div></details><div class="exec-finding"><span class="ef-icon">🚦</span><span><span class="ef-title">Observed: no observable pause mechanism for supply</span> <span class="ef-detail">— Supply-altering surface detected on <code>SfrxUSD</code> but no PAUSE-capable role or pause()/unpause() ABI declaration was found across any in-scope contract. In an incident, there is no on-chain path to halt new issuance. Verify whether this is intentional (e.g. supply gated at a higher-level Fed or Custodian contract) or an oversight.</span></span></div><div class="exec-finding"><span class="ef-icon">🔗</span><span><a href="#c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126" class="ef-title-link"><span class="ef-title">Observed: supply authority chain on FraxOFTMintableAdapterUpgradeable</span></a> <span class="ef-detail">— Chain: SfrxUSD → <code>minter()</code> → FraxOFTMintableAdapterUpgradeable. Controlled by: <code>endpoint()</code>, <code>owner()</code>, <code>upgradeability (TransparentUpgradeable)</code>. Assess custody — compromise of this chain could affect root token supply.</span></span></div><div class="exec-finding"><span class="ef-icon">🔗</span><span><a href="#c-0xb898ad2976b4d8f2e21521c9db16b7497825e503" class="ef-title-link"><span class="ef-title">Observed: supply authority chain on GnosisSafeL2</span></a> <span class="ef-detail">— Chain: SfrxUSD → <code>minter()</code> → GnosisSafeL2. Controlled by: <code>Safe Owners (4/7 required)</code>. Assess custody — compromise of this chain could affect root token supply.</span></span></div><div class="exec-finding"><span class="ef-icon">🔗</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">Observed: supply authority chain on Safe</span></a> <span class="ef-detail">— Chain: SfrxUSD → <code>minter()</code> → Safe. Controlled by: <code>Safe Owners (3/6 required)</code>. Assess custody — compromise of this chain could affect root token supply.</span></span></div><details class="exec-cluster"><summary class="exec-finding cluster-header"><span class="ef-icon">🔓</span><span><span class="ef-title">1 No-Timelock-in-admin-chain supply finding(s) across 1 contract(s)</span> <span class="ef-detail">— Supply-capable roles with no Timelock in the direct admin chain — a supply-altering call can land in one block once the holder&#x27;s governance threshold is met. Expand to review each role + holder and verify whether it is a real supply path or a transitive getter-pointer edge. FiRM-lens: no analyst-observable buffer between decision and action.</span></span></summary><div class="cluster-children"><div class="exec-finding cluster-child"><span class="ef-icon">⚠️</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">No Timelock in admin chain: <code>timelockAddress()</code> on SfrxUSD</span></a> <span class="ef-detail">— <code>timelockAddress()</code> has SUPPLY capability and is held by: <code>0x4b45...1Bc1</code> (Safe). No Timelock contract appears in the direct admin chain — supply-altering calls can land in a single block once the role-holder&#x27;s governance threshold is met. FiRM-lens: no analyst-observable buffer between decision and action.</span></span></div></div></details><details class="exec-cluster"><summary class="exec-finding cluster-header"><span class="ef-icon">🔄</span><span><span class="ef-title">1 volatile parameter(s) observed across 1 contract(s) (≥5 historical changes each)</span> <span class="ef-detail">— Operational tempo signal — high-velocity setters indicate active governance maintenance, oracle keepers, or routinely-tuned risk parameters. Expand to review each parameter&#x27;s change count and current value; assess against the protocol&#x27;s stated intent.</span></span></summary><div class="cluster-children"><div class="exec-finding cluster-child"><span class="ef-icon">🔄</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">Observed: volatile parameter <code>pricePerShareIncPerSecond</code> on SfrxUSD</span></a> <span class="ef-detail">— <code>setPricePerShareIncPerSecond(uint256 _newPricePerShareIncPerSecond)</code> changed 26 times. Current value: <code>1516911764</code>. Assess change pattern.</span></span></div></div></details><h3 class="exec-sev-bucket" style="margin-top:1.25rem;font-size:1rem;color:#94a3b8;letter-spacing:.04em">🟢 LOW <span style="color:#64748b;font-weight:400">(2)</span></h3><div class="exec-finding"><span class="ef-icon">🟢</span><span><a href="#c-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6" class="ef-title-link"><span class="ef-title">Observed: upgrade large non-privileged surface change on SfrxUSD</span></a> <span class="ef-detail">— Upgrade on 2026-01-26 (+9/-1 fn). Review the Upgrade History table to verify intent.</span></span></div><div class="exec-finding"><span class="ef-icon">🟢</span><span><a href="#c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126" class="ef-title-link"><span class="ef-title">Observed: upgrade large non-privileged surface change on FraxOFTMintableAdapterUpgradeable</span></a> <span class="ef-detail">— Upgrade on 2025-10-16 (+6/-1 fn). Review the Upgrade History table to verify intent.</span></span></div>
+  </details>
   <p class="exec-checklist">Standard review checklist: Verify role-holder identities, timelock delays,
   multisig quorum &amp; signers, upgrade-path custody, and parameter bounds against current protocol spec.</p>
 </div>
@@ -541,8 +681,11 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   <h2 style="font-size:1rem;margin:0 0 .5rem 0">📋 Protocol Context</h2>
   <p class="muted" style="margin-bottom:.75rem;font-size:.82rem">
     From protocol profile: Frax Finance / sfrxUSD (ERC-4626 Vault)</p>
-  <details class="profile-section"><summary><strong>Architecture</strong></summary><div class="arch-list"><div class="arch-item"><span class="arch-topic">Architectural shape:</span> Same Safe-only Frax-family pattern as frxUSD — 3/5 Gnosis Safe owns the upgrade path (ProxyAdmin) and minter() on the FraxOFTAdapter; vault-side timelock 3/6 Safe controls yield-rate setters. NO on-chain Timelock contract anywhere.</div><div class="arch-item"><span class="arch-topic">ERC-4626 vault:</span> deposit frxUSD, receive sfrxUSD shares that appreciate over time</div><div class="arch-item"><span class="arch-topic">Yield accrual:</span> linear model — pricePerShareIncPerSecond continuously inflates share price between sync() calls</div><div class="arch-item">sync() is public — anyone can trigger reward materialization, no keeper dependency</div><div class="arch-item"><span class="arch-topic">No cooldown / no withdrawal gate:</span> withdraw and redeem are instant standard ERC-4626</div><div class="arch-item"><span class="arch-topic">No pause mechanism:</span> contract has no emergency pause or circuit breaker</div><div class="arch-item"><span class="arch-topic">No blacklist:</span> unlike Ethena sUSDe, no address-level transfer restrictions</div><div class="arch-item"><span class="arch-topic">Minter system:</span> timelock can add/remove minters who can mint sfrxUSD without depositing frxUSD (and burn from any address)</div><div class="arch-item">TransparentUpgradeableProxy (EIP-1967) with ProxyAdmin at 0xeA0a6EC8114a0Af6Cf74Ca0036Ab31d892Df13cB</div><div class="arch-item"><span class="arch-topic">Two-step timelock transfer:</span> transferTimelock() + acceptTransferTimelock() prevents accidental admin loss</div><div class="arch-item">EIP-3009 + EIP-2612 permit support for gasless transfers and approvals</div><div class="arch-item">DEPRECATED__timelockAddress (immutable) points to 3/5 Safe; timelockAddress (immutable) points to 3/6 Safe</div><div class="arch-item"><span class="arch-topic">Signer note (informational):</span> Safe 3/5 and Safe 3/6 use overlapping EOA signers, many with high on-chain activity (hot wallets). This is shared Frax operational governance — documented for context, not flagged as a finding.</div></div></details>
+  <details class="profile-section"><summary><strong>Architecture</strong><span class="section-sub">&mdash; how the asset works</span></summary><div class="arch-list"><div class="arch-item"><span class="arch-topic">Architectural shape:</span> Same Safe-only Frax-family pattern as frxUSD — 3/5 Gnosis Safe owns the upgrade path (ProxyAdmin) and minter() on the FraxOFTAdapter; vault-side timelock 3/6 Safe controls yield-rate setters. NO on-chain Timelock contract anywhere.</div><div class="arch-item"><span class="arch-topic">ERC-4626 vault:</span> deposit frxUSD, receive sfrxUSD shares that appreciate over time</div><div class="arch-item"><span class="arch-topic">Yield accrual:</span> linear model — pricePerShareIncPerSecond continuously inflates share price between sync() calls</div><div class="arch-item">sync() is public — anyone can trigger reward materialization, no keeper dependency</div><div class="arch-item"><span class="arch-topic">No cooldown / no withdrawal gate:</span> withdraw and redeem are instant standard ERC-4626</div><div class="arch-item"><span class="arch-topic">No pause mechanism:</span> contract has no emergency pause or circuit breaker</div><div class="arch-item"><span class="arch-topic">No blacklist:</span> unlike Ethena sUSDe, no address-level transfer restrictions</div><div class="arch-item"><span class="arch-topic">Minter system:</span> timelock can add/remove minters who can mint sfrxUSD without depositing frxUSD (and burn from any address)</div><div class="arch-item">TransparentUpgradeableProxy (EIP-1967) with ProxyAdmin at <a class="arch-addr" href="#c-0xea0a6ec8114a0af6cf74ca0036ab31d892df13cb">0xeA0a6EC8114a0Af6Cf74Ca0036Ab31d892Df13cB</a></div><div class="arch-item"><span class="arch-topic">Two-step timelock transfer:</span> transferTimelock() + acceptTransferTimelock() prevents accidental admin loss</div><div class="arch-item">EIP-3009 + EIP-2612 permit support for gasless transfers and approvals</div><div class="arch-item">DEPRECATED__timelockAddress (immutable) points to 3/5 Safe; timelockAddress (immutable) points to 3/6 Safe</div><div class="arch-item"><span class="arch-topic">Signer note (informational):</span> Safe 3/5 and Safe 3/6 use overlapping EOA signers, many with high on-chain activity (hot wallets). This is shared Frax operational governance — documented for context, not flagged as a finding.</div></div><div class="arch-refs"><span class="arch-refs-label">Referenced material</span><a class="arch-ref-chip" href="https://docs.frax.finance" target="_blank" rel="noopener noreferrer"><span class="arch-ref-tag">DOCS</span>Frax Finance documentation</a></div></details>
+  
   <details class="profile-section"><summary><strong>Function Interaction Paths</strong></summary><div style="margin-bottom:.5rem"><code>setPricePerShareIncPerSecond(newRate)</code> <span class="muted">(timelockAddress)</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Changes the per-second rate at which pricePerShare grows</li><li>All existing sfrxUSD holders see share price appreciation speed change</li><li>Setting to 0 freezes yield accrual — vault stops generating returns</li><li>Setting abnormally high inflates share price rapidly — mispriced collateral risk</li><li style="color:#fde68a;font-style:italic">⚠️ Direct control over yield rate. Malicious rate could distort sfrxUSD/frxUSD exchange rate, affecting all DeFi integrations using sfrxUSD as collateral.</li></ul></div><div style="margin-bottom:.5rem"><code>setAllPricingParams(newPricePerShare, newRate, newLastSync)</code> <span class="muted">(timelockAddress)</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Overwrites pricePerShareStored, pricePerShareIncPerSecond, and lastSync atomically</li><li>Can retroactively change the exchange rate — shares immediately worth more or less</li><li>Bypasses gradual accrual — instantaneous jump in vault share price</li><li style="color:#fde68a;font-style:italic">⚠️ Most powerful yield function — can instantly reprice all sfrxUSD. A malicious call could drain or inflate collateral value in a single transaction.</li></ul></div><div style="margin-bottom:.5rem"><code>addMinter(minterAddress)</code> <span class="muted">(timelockAddress)</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Grants address ability to call minter_mint (create sfrxUSD from nothing) and minter_burn_from (destroy any holder&#x27;s sfrxUSD)</li><li>No per-address mint cap — minter has unlimited supply authority</li><li>Minter array is publicly enumerable via minters_array()</li><li style="color:#fde68a;font-style:italic">⚠️ Adding a malicious minter grants uncapped mint+burn. This is SUPPLY-tier authority — must verify every minter address is a trusted protocol contract.</li></ul></div><div style="margin-bottom:.5rem"><code>minter_mint(to, amount)</code> <span class="muted">(minters (any address in minter array))</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Creates sfrxUSD tokens without frxUSD deposit — dilutes existing holders</li><li>Does NOT go through ERC-4626 deposit flow — no totalAssets increase</li><li>Breaks share-price invariant: totalSupply increases but totalAssets unchanged</li><li style="color:#fde68a;font-style:italic">⚠️ Uncollateralized minting directly dilutes vault. If minted sfrxUSD is used as collateral, it represents unbacked value.</li></ul></div><div style="margin-bottom:.5rem"><code>minter_burn_from(from, amount)</code> <span class="muted">(minters (any address in minter array))</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Destroys sfrxUSD from any address without approval requirement</li><li>Reduces totalSupply — remaining holders&#x27; share price increases</li><li style="color:#fde68a;font-style:italic">⚠️ Confiscation capability equivalent — minter can burn anyone&#x27;s sfrxUSD. No blacklist needed when minters have this power.</li></ul></div><div style="margin-bottom:.5rem"><code>upgradeToAndCall(newImpl, data) via ProxyAdmin</code> <span class="muted">(ProxyAdmin owner (Gnosis Safe 3/5))</span><ul style="margin:.2rem 0 0 1rem;padding:0;font-size:.82rem"><li>Replaces entire contract logic — all functions, storage layout, access control</li><li>No timelock delay between proposal and execution</li><li>Can add new privileged functions, remove safety checks, or drain funds</li><li style="color:#fde68a;font-style:italic">⚠️ Instant upgrade with no timelock is CRITICAL — users have zero window to react. 3/5 multisig is the only barrier.</li></ul></div></details>
+  
+  
   
   
   
@@ -3122,7 +3265,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     <div class="section-label">Write Functions</div>
     <table class="fn-table"><thead><tr><th>Function</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code class="fn-sig">upgradeTo(address)</code> <span style="font-size:.65rem;padding:1px 5px;border-radius:3px;background:#2563eb22;color:#2563eb">⬆️UPGRADE</span> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Upgrade proxy implementation to a new address</td></tr><tr><td><code class="fn-sig">upgradeToAndCall(address,bytes)</code> <span style="font-size:.65rem;padding:1px 5px;border-radius:3px;background:#2563eb22;color:#2563eb">⬆️UPGRADE</span> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Upgrade proxy implementation and call an initializer</td></tr></tbody></table>
   </div>
-  <div class="role-section"><div class="section-label">Role Members</div><table class="members-table"><thead><tr><th>Address</th><th>Name / Type</th><th>Risk</th><th>Granted</th><th>Source</th><th>Details</th></tr></thead><tbody><tr><td><a class="addr-link" href="https://etherscan.io/address/0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27" target="_blank" rel="noopener">0xB174…3f27 <span class="ext-icon">↗</span></a></td><td>Gnosis Safe 3/5</td><td><span class="badge badge-low"><span class="badge-dot" aria-hidden="true"></span><span class="badge-label">LOW</span></span></td><td><span>—</span></td><td><span class="src-tag">Storage only</span></td><td>3/5 signers required</td></tr><tr class="signer-row"><td colspan="4" style="padding-left:2rem;font-size:.8rem"><span class="badge badge-info">⚪ Unchanged</span> Quorum 3 → 3 on 2022-08-21</td><td colspan="2"></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2" target="_blank" rel="noopener">0x6933…A4F2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (1,993 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2022-08-21</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xcbc616D595D38483e6AdC45C7E426f44bF230928" target="_blank" rel="noopener">0xcbc6…0928 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (1,092 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2024-03-06</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e" target="_blank" rel="noopener">0x17e0…c96e <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (2,122 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228" target="_blank" rel="noopener">0xc8dE…2228 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5</td><td><span class="badge badge-info">EOA</span></td><td><span>2024-03-05</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6e74053a3798e0fC9a9775F7995316b27f21c4D2" target="_blank" rel="noopener">0x6e74…c4D2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (4,940 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2025-02-08</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr></tbody></table></div>
+  <div class="role-section"><div class="section-label">Role Members</div><table class="members-table"><thead><tr><th>Address</th><th>Name / Type</th><th>Risk</th><th>Granted</th><th>Source</th><th>Details</th></tr></thead><tbody><tr><td><a class="addr-link" href="https://etherscan.io/address/0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27" target="_blank" rel="noopener">0xB174…3f27 <span class="ext-icon">↗</span></a></td><td>Gnosis Safe 3/5</td><td><span class="badge badge-low"><span class="badge-dot" aria-hidden="true"></span><span class="badge-label">LOW</span></span></td><td><span>—</span></td><td><span class="src-tag">Storage only</span></td><td>3/5 signers required</td></tr><tr class="signer-row"><td colspan="4" style="padding-left:2rem;font-size:.8rem"><span class="badge badge-info">⚪ Unchanged</span> Quorum 3 → 3 on 2022-08-21</td><td colspan="2"></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2" target="_blank" rel="noopener">0x6933…A4F2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (2,200 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2022-08-21</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xcbc616D595D38483e6AdC45C7E426f44bF230928" target="_blank" rel="noopener">0xcbc6…0928 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (1,308 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2024-03-06</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e" target="_blank" rel="noopener">0x17e0…c96e <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (2,171 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228" target="_blank" rel="noopener">0xc8dE…2228 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5</td><td><span class="badge badge-info">EOA</span></td><td><span>2024-03-05</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6e74053a3798e0fC9a9775F7995316b27f21c4D2" target="_blank" rel="noopener">0x6e74…c4D2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (5,710 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2025-02-08</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr></tbody></table></div>
   
   
 </div>
@@ -3140,7 +3283,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     <div class="section-label">Write Functions</div>
     <table class="fn-table"><thead><tr><th>Function</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code class="fn-sig">addMinter(address minter_address)</code> <span style="font-size:.65rem;padding:1px 5px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Adds a minter</td></tr><tr><td><code class="fn-sig">removeMinter(address minter_address)</code> <span style="font-size:.65rem;padding:1px 5px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Removes a non-bridge minter</td></tr><tr><td><code class="fn-sig">setAllPricingParams(uint256 _newPricePerShareStored, uint256 _newPricePerShareIncPerSecond, uint256 _newLastSync)</code> <span style="font-size:.65rem;padding:1px 5px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Set pricePerShareStored, pricePerShareIncPerSecond, and lastSync in one call p(t) = p0*e^(r(t-t0))</td></tr><tr><td><code class="fn-sig">setPricePerShareIncPerSecond(uint256 _newPricePerShareIncPerSecond)</code> <span style="font-size:.65rem;padding:1px 5px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Set pricePerShare increase rate, per second (pricePerShareIncPerSecond). Also sets lastSync to now and pricePerShareStored to the current pricePerShare</td></tr><tr><td><code class="fn-sig">setPricePerShareStored(uint256 _newPricePerShareStored)</code> <span style="font-size:.65rem;padding:1px 5px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Set pricePerShareStored</td></tr><tr><td><code class="fn-sig">transferTimelock(address _newTimelock)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">The ```transferTimelock``` function initiates the timelock transfer Must be called by the current timelock</td></tr><tr><td><code class="fn-sig">renounceTimelock()</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">The ```renounceTimelock``` function renounces the timelock after setting pending timelock to current timelock Pending timelock must be set to current timelock before renouncing, creating a 2-step renounce process</td></tr></tbody></table>
   </div>
-  <div class="role-section"><div class="section-label">Role Members</div><table class="members-table"><thead><tr><th>Address</th><th>Name / Type</th><th>Risk</th><th>Granted</th><th>Source</th><th>Details</th></tr></thead><tbody><tr><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45…1Bc1 <span class="ext-icon">↗</span></a></td><td>Gnosis Safe 3/6</td><td><span class="badge badge-low"><span class="badge-dot" aria-hidden="true"></span><span class="badge-label">LOW</span></span></td><td><span>—</span></td><td><span class="src-tag">Storage only</span></td><td>3/6 signers required</td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x381e2495e683868F693AA5B1414F712f21d34b40" target="_blank" rel="noopener">0x381e…4b40 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6</td><td><span class="badge badge-info">EOA</span></td><td><span>2026-02-12</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xcbc616D595D38483e6AdC45C7E426f44bF230928" target="_blank" rel="noopener">0xcbc6…0928 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6 —  <span class="badge badge-high">⚠️ Hot wallet (1,092 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6e74053a3798e0fC9a9775F7995316b27f21c4D2" target="_blank" rel="noopener">0x6e74…c4D2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6 —  <span class="badge badge-high">⚠️ Hot wallet (4,940 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e" target="_blank" rel="noopener">0x17e0…c96e <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6 —  <span class="badge badge-high">⚠️ Hot wallet (2,122 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2" target="_blank" rel="noopener">0x6933…A4F2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6 —  <span class="badge badge-high">⚠️ Hot wallet (1,993 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228" target="_blank" rel="noopener">0xc8dE…2228 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6</td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr></tbody></table></div>
+  <div class="role-section"><div class="section-label">Role Members</div><table class="members-table"><thead><tr><th>Address</th><th>Name / Type</th><th>Risk</th><th>Granted</th><th>Source</th><th>Details</th></tr></thead><tbody><tr><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45…1Bc1 <span class="ext-icon">↗</span></a></td><td>Gnosis Safe 3/6</td><td><span class="badge badge-low"><span class="badge-dot" aria-hidden="true"></span><span class="badge-label">LOW</span></span></td><td><span>—</span></td><td><span class="src-tag">Storage only</span></td><td>3/6 signers required</td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x381e2495e683868F693AA5B1414F712f21d34b40" target="_blank" rel="noopener">0x381e…4b40 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6</td><td><span class="badge badge-info">EOA</span></td><td><span>2026-02-12</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xcbc616D595D38483e6AdC45C7E426f44bF230928" target="_blank" rel="noopener">0xcbc6…0928 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6 —  <span class="badge badge-high">⚠️ Hot wallet (1,308 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6e74053a3798e0fC9a9775F7995316b27f21c4D2" target="_blank" rel="noopener">0x6e74…c4D2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6 —  <span class="badge badge-high">⚠️ Hot wallet (5,710 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e" target="_blank" rel="noopener">0x17e0…c96e <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6 —  <span class="badge badge-high">⚠️ Hot wallet (2,171 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2" target="_blank" rel="noopener">0x6933…A4F2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6 —  <span class="badge badge-high">⚠️ Hot wallet (2,200 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228" target="_blank" rel="noopener">0xc8dE…2228 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/6</td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr></tbody></table></div>
   
   
 </div></div>
@@ -3148,23 +3291,24 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
 <div style="background:#0c1929;border:1px solid #1e3a5f;border-radius:8px;padding:1rem;margin-bottom:.75rem">
   <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem">
     <code style="color:#60a5fa;font-size:.95rem">pricePerShareIncPerSecond</code>
-    <span style="font-size:.65rem;padding:1px 5px;margin-right:3px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span><span style="color:#dc2626;font-weight:600"> 🔄 ACTIVE (22 changes)</span>
+    <span style="font-size:.65rem;padding:1px 5px;margin-right:3px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span><span style="color:#dc2626;font-weight:600"> 🔄 ACTIVE (26 changes)</span>
   </div>
+  
   
   
   
   <table class="members-table">
     <tbody>
-      <tr><td style="width:140px"><strong>Current Value</strong></td><td><code>1197911451</code></td></tr>
+      <tr><td style="width:140px"><strong>Current Value</strong></td><td><code>1516911764</code></td></tr>
       
       <tr><td style="width:140px"><strong>Setter</strong></td><td><code>setPricePerShareIncPerSecond(uint256 _newPricePerShareIncPerSecond)</code></td></tr>
       <tr><td><strong>Gated by</strong></td><td><code>timelockAddress()</code></td></tr>
-      <tr><td><strong>Last changed</strong></td><td>2026-05-28</td></tr>
+      <tr><td><strong>Last changed</strong></td><td>2026-11-19</td></tr>
       <tr><td><strong>Changed by</strong></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td></tr>
-      <tr><td><strong>Total changes</strong></td><td>22  🔄</td></tr>
+      <tr><td><strong>Total changes</strong></td><td>26  🔄</td></tr>
     </tbody>
   </table>
-  <details open style="margin-top:.5rem"><summary style="cursor:pointer;color:#60a5fa;font-size:.85rem">Change history (22 changes)</summary><table class="members-table" style="margin-top:.3rem"><thead><tr><th>#</th><th>Value</th><th>Set By</th><th>Date</th></tr></thead><tbody><tr><td>1</td><td><code>_newPricePerShareIncPerSecond=1197911451</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2026-05-28</td></tr><tr><td>2</td><td><code>_newPricePerShareIncPerSecond=1197911451</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2026-05-28</td></tr><tr><td>3</td><td><code>_newPricePerShareIncPerSecond=1197911451</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2026-05-28</td></tr><tr><td>4</td><td><code>_newPricePerShareIncPerSecond=1197911451</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2026-05-28</td></tr><tr><td>5</td><td><code>_newPricePerShareIncPerSecond=1197911451</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2026-05-28</td></tr></tbody></table><p class="muted" style="margin-top:.3rem">Showing last 5 of 22 total changes.</p></details>
+  <details open style="margin-top:.5rem"><summary style="cursor:pointer;color:#60a5fa;font-size:.85rem">Change history (26 changes)</summary><table class="members-table" style="margin-top:.3rem"><thead><tr><th>#</th><th>Value</th><th>Set By</th><th>Date</th></tr></thead><tbody><tr><td>1</td><td><code>_newPricePerShareIncPerSecond=1516911764</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2026-11-19</td></tr><tr><td>2</td><td><code>_newPricePerShareIncPerSecond=1637596180</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2026-11-05</td></tr><tr><td>3</td><td><code>_newPricePerShareIncPerSecond=1562222263</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2026-10-22</td></tr><tr><td>4</td><td><code>_newPricePerShareIncPerSecond=1516911764</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2026-10-15</td></tr><tr><td>5</td><td><code>_newPricePerShareIncPerSecond=1577311386</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2026-09-24</td></tr></tbody></table><p class="muted" style="margin-top:.3rem">Showing last 5 of 26 total changes.</p></details>
 </div>
 <div style="background:#0c1929;border:1px solid #1e3a5f;border-radius:8px;padding:1rem;margin-bottom:.75rem">
   <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem">
@@ -3174,9 +3318,10 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   
   
   
+  
   <table class="members-table">
     <tbody>
-      <tr><td style="width:140px"><strong>Current Value</strong></td><td><code>1196116812288257575 (1.196117e18)</code></td></tr>
+      <tr><td style="width:140px"><strong>Current Value</strong></td><td><code>1221439949210141007 (1.221440e18)</code></td></tr>
       
       <tr><td style="width:140px"><strong>Setter</strong></td><td><code>setPricePerShareStored(uint256 _newPricePerShareStored)</code></td></tr>
       <tr><td><strong>Gated by</strong></td><td><code>timelockAddress()</code></td></tr>
@@ -3190,8 +3335,9 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
 <div style="background:#0c1929;border:1px solid #1e3a5f;border-radius:8px;padding:1rem;margin-bottom:.75rem">
   <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem">
     <code style="color:#60a5fa;font-size:.95rem">addMinter</code> <span style="font-size:.75rem;color:#94a3b8">(per-asset)</span>
-    <span style="font-size:.65rem;padding:1px 5px;margin-right:3px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span><span style="color:#dc2626;font-weight:600"> 🔄 ACTIVE (7 changes)</span>
+    <span style="font-size:.65rem;padding:1px 5px;margin-right:3px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span>
   </div>
+  
   
   
   
@@ -3203,16 +3349,17 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
       <tr><td><strong>Gated by</strong></td><td><code>timelockAddress()</code></td></tr>
       <tr><td><strong>Last called</strong></td><td>2025-10-16</td></tr>
       <tr><td><strong>Called by</strong></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td></tr>
-      <tr><td><strong>Total calls</strong></td><td>7  🔄</td></tr>
+      <tr><td><strong>Total calls</strong></td><td>2</td></tr>
     </tbody>
   </table>
-  <details style="margin-top:.5rem"><summary style="cursor:pointer;color:#60a5fa;font-size:.85rem">Change history (7 changes)</summary><table class="members-table" style="margin-top:.3rem"><thead><tr><th>#</th><th>Asset</th><th>Value</th><th>Set By</th><th>Date</th></tr></thead><tbody><tr><td>1</td><td><a class="addr-link" href="https://etherscan.io/address/0x7311CEA93ccf5f4F7b789eE31eBA5D9B9290E126" target="_blank" rel="noopener">TransparentUpgradeableProxy <span class="ext-icon">↗</span></a></td><td><code>(Safe-mediated)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-10-16</td></tr><tr><td>2</td><td><a class="addr-link" href="https://etherscan.io/address/0x7311CEA93ccf5f4F7b789eE31eBA5D9B9290E126" target="_blank" rel="noopener">TransparentUpgradeableProxy <span class="ext-icon">↗</span></a></td><td><code>(Safe-mediated)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-10-16</td></tr><tr><td>3</td><td><a class="addr-link" href="https://etherscan.io/address/0x7311CEA93ccf5f4F7b789eE31eBA5D9B9290E126" target="_blank" rel="noopener">TransparentUpgradeableProxy <span class="ext-icon">↗</span></a></td><td><code>(Safe-mediated)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-10-16</td></tr><tr><td>4</td><td><a class="addr-link" href="https://etherscan.io/address/0x7311CEA93ccf5f4F7b789eE31eBA5D9B9290E126" target="_blank" rel="noopener">TransparentUpgradeableProxy <span class="ext-icon">↗</span></a></td><td><code>(Safe-mediated)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-10-16</td></tr><tr><td>5</td><td><a class="addr-link" href="https://etherscan.io/address/0x7311CEA93ccf5f4F7b789eE31eBA5D9B9290E126" target="_blank" rel="noopener">TransparentUpgradeableProxy <span class="ext-icon">↗</span></a></td><td><code>(Safe-mediated)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-10-16</td></tr></tbody></table><p class="muted" style="margin-top:.3rem">Showing last 5 of 7 total changes.</p></details>
+  <details style="margin-top:.5rem"><summary style="cursor:pointer;color:#60a5fa;font-size:.85rem">Change history (2 changes)</summary><table class="members-table" style="margin-top:.3rem"><thead><tr><th>#</th><th>Asset</th><th>Value</th><th>Set By</th><th>Date</th></tr></thead><tbody><tr><td>1</td><td><a class="addr-link" href="https://etherscan.io/address/0x7311CEA93ccf5f4F7b789eE31eBA5D9B9290E126" target="_blank" rel="noopener">TransparentUpgradeableProxy <span class="ext-icon">↗</span></a></td><td><code>(Safe-mediated)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-10-16</td></tr><tr><td>2</td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">Gnosis Safe 3/6 <span class="ext-icon">↗</span></a></td><td><code>(Safe-mediated)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27" target="_blank" rel="noopener">0xB174...3f27 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/5)</span></td><td>2025-09-02</td></tr></tbody></table></details>
 </div>
 <div style="background:#0c1929;border:1px solid #1e3a5f;border-radius:8px;padding:1rem;margin-bottom:.75rem">
   <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem">
     <code style="color:#60a5fa;font-size:.95rem">minter_burn_from</code> <span style="font-size:.75rem;color:#94a3b8">(per-asset)</span>
     <span style="font-size:.65rem;padding:1px 5px;margin-right:3px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span>
   </div>
+  
   
   
   
@@ -3237,24 +3384,26 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   
   
   
+  
   <table class="members-table">
     <tbody>
       
       
       <tr><td style="width:140px"><strong>Setter</strong></td><td><code>minter_mint(address m_address, uint256 m_amount)</code></td></tr>
       <tr><td><strong>Gated by</strong></td><td><code>minter()</code></td></tr>
-      <tr><td><strong>Last called</strong></td><td>2025-10-30</td></tr>
+      <tr><td><strong>Last called</strong></td><td>2026-11-11</td></tr>
       <tr><td><strong>Called by</strong></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td></tr>
-      <tr><td><strong>Total calls</strong></td><td>3</td></tr>
+      <tr><td><strong>Total calls</strong></td><td>4</td></tr>
     </tbody>
   </table>
-  <details style="margin-top:.5rem"><summary style="cursor:pointer;color:#60a5fa;font-size:.85rem">Change history (3 changes)</summary><table class="members-table" style="margin-top:.3rem"><thead><tr><th>#</th><th>Asset</th><th>Value</th><th>Set By</th><th>Date</th></tr></thead><tbody><tr><td>1</td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">Gnosis Safe 3/6 <span class="ext-icon">↗</span></a></td><td><code>m_amount=250000000000000000000000 (250,000.000000e18)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-10-30</td></tr><tr><td>2</td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">Gnosis Safe 3/6 <span class="ext-icon">↗</span></a></td><td><code>m_amount=50000000000000000000000 (50,000.000000e18)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-10-27</td></tr><tr><td>3</td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">Gnosis Safe 3/6 <span class="ext-icon">↗</span></a></td><td><code>m_amount=5000000000000000000000000 (5,000,000.000000e18)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-09-02</td></tr></tbody></table></details>
+  <details style="margin-top:.5rem"><summary style="cursor:pointer;color:#60a5fa;font-size:.85rem">Change history (4 changes)</summary><table class="members-table" style="margin-top:.3rem"><thead><tr><th>#</th><th>Asset</th><th>Value</th><th>Set By</th><th>Date</th></tr></thead><tbody><tr><td>1</td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">Gnosis Safe 3/6 <span class="ext-icon">↗</span></a></td><td><code>m_amount=2458903000000000000000000 (2,458,903.000000e18)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2026-11-11</td></tr><tr><td>2</td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">Gnosis Safe 3/6 <span class="ext-icon">↗</span></a></td><td><code>m_amount=250000000000000000000000 (250,000.000000e18)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-10-30</td></tr><tr><td>3</td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">Gnosis Safe 3/6 <span class="ext-icon">↗</span></a></td><td><code>m_amount=50000000000000000000000 (50,000.000000e18)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-10-27</td></tr><tr><td>4</td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">Gnosis Safe 3/6 <span class="ext-icon">↗</span></a></td><td><code>m_amount=5000000000000000000000000 (5,000,000.000000e18)</code></td><td><a class="addr-link" href="https://etherscan.io/address/0x4b45D73b83686e69d08E61105FdB7F7b51f41Bc1" target="_blank" rel="noopener">0x4b45...1Bc1 <span class="ext-icon">↗</span></a> <span class="muted">(Gnosis Safe 3/6)</span></td><td>2025-09-02</td></tr></tbody></table></details>
 </div>
 <div style="background:#0c1929;border:1px solid #1e3a5f;border-radius:8px;padding:1rem;margin-bottom:.75rem">
   <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem">
     <code style="color:#60a5fa;font-size:.95rem">removeMinter</code> <span style="font-size:.75rem;color:#94a3b8">(per-asset)</span>
     <span style="font-size:.65rem;padding:1px 5px;margin-right:3px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span><span style="color:#60a5fa;font-weight:600"> ❄️ DORMANT</span>
   </div>
+  
   
   
   
@@ -3277,6 +3426,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     <span style="font-size:.65rem;padding:1px 5px;margin-right:3px;border-radius:3px;background:#dc262622;color:#dc2626">💰SUPPLY</span><span style="color:#60a5fa;font-weight:600"> ❄️ DORMANT</span><span class="badge badge-critical" style="margin-left:.35rem">🔴 SILENT (no event)</span>
   </div>
   <div style="padding:.5rem;margin:.5rem 0;border-left:3px solid #dc2626;background:rgba(220,38,38,0.08);font-size:.85rem">🔴 <strong>Silent setter</strong> — no change event emitted. History reconstructed from calldata (txlist, Safe, Timelock, Governor); pre-governance eras may be missing.</div>
+  
   
   
   <table class="members-table">
@@ -3307,7 +3457,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   </div>
   <div>
   
-  <div class="proxy-badge">⚠️ Upgradeable (TransparentUpgradeable) → <a class="addr-link" href="https://etherscan.io/address/0xF07571beDB8cbd98e6cA43B5Ee0fB178477d2219" target="_blank" rel="noopener">0xF075…2219 <span class="ext-icon">↗</span></a></div><details open id="c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126-upgrades" style="margin-top:.5rem"><summary style="cursor:pointer;color:#60a5fa;font-size:.9rem;font-weight:600">Proxy History (5 events)</summary><table class="members-table" style="margin-top:.3rem"><thead><tr><th>#</th><th>Date</th><th>Event</th><th>Address</th><th>Key Changes</th><th>Tx</th></tr></thead><tbody><tr><td>1</td><td>2025-02-04</td><td>Upgrade</td><td><a class="addr-link" href="https://etherscan.io/address/0x8f1B9c1fd67136D525E14D96Efb3887a33f16250" target="_blank" rel="noopener">0x8f1B...6250 <span class="ext-icon">↗</span></a></td><td>Initial deployment</td><td><a href="https://etherscan.io/tx/0x365cc9b758003f63517e06d2559c7b6d57a1bf3a0595b4931ee7677914a77623" target="_blank" rel="noopener">0x365cc9b7…</a></td></tr><tr><td>2</td><td>2025-02-04</td><td>Upgrade</td><td><a class="addr-link" href="https://etherscan.io/address/0x98c48a6442bab5628d4776f84Cd1b0f92545a9F5" target="_blank" rel="noopener">0x98c4...a9F5 <span class="ext-icon">↗</span></a></td><td>+6 fn; added <code>allowInitializePath((uint32,bytes32,uint64))</code>; added <code>initialize(address)</code>; added <code>owner()</code>; added <code>renounceOwnership()</code>; added <code>setDelegate(address)</code>; added <code>transferOwnership(address)</code></td><td><a href="https://etherscan.io/tx/0xa8ab12bd80da972df404c173e74b4bf8f1be0210b03b8053ec7e379cca2eb75b" target="_blank" rel="noopener">0xa8ab12bd…</a></td></tr><tr><td>3</td><td>2025-02-04</td><td>Admin Changed</td><td><a class="addr-link" href="https://etherscan.io/address/0x0990be6dB8c785FBbF9deD8bAEc612A10CaE814b" target="_blank" rel="noopener">0x0990...814b <span class="ext-icon">↗</span></a></td><td>Previous: <a class="addr-link" href="https://etherscan.io/address/0x0000000000000000000000000000000000000000" target="_blank" rel="noopener">0x0000...0000 <span class="ext-icon">↗</span></a></td><td><a href="https://etherscan.io/tx/0x365cc9b758003f63517e06d2559c7b6d57a1bf3a0595b4931ee7677914a77623" target="_blank" rel="noopener">0x365cc9b7…</a></td></tr><tr><td>4</td><td>2025-02-04</td><td>Admin Changed</td><td><a class="addr-link" href="https://etherscan.io/address/0x223a681fc5c5522c85C96157c0efA18cd6c5405c" target="_blank" rel="noopener">0x223a...405c <span class="ext-icon">↗</span></a></td><td>Previous: <a class="addr-link" href="https://etherscan.io/address/0x0990be6dB8c785FBbF9deD8bAEc612A10CaE814b" target="_blank" rel="noopener">0x0990...814b <span class="ext-icon">↗</span></a></td><td><a href="https://etherscan.io/tx/0x80bc49873fe59275b48fa8bc3d851c199943433d46a79a3722e3072924ccf6cc" target="_blank" rel="noopener">0x80bc4987…</a></td></tr><tr><td>5</td><td>2025-10-16</td><td>Upgrade</td><td><a class="addr-link" href="https://etherscan.io/address/0xF07571beDB8cbd98e6cA43B5Ee0fB178477d2219" target="_blank" rel="noopener">0xF075...2219 <span class="ext-icon">↗</span></a></td><td>+6 fn; added <code>totalTransferFrom(uint32)</code>; added <code>totalTransferFromSum()</code>; added <code>totalTransferTo(uint32)</code>; added <code>totalTransferToSum()</code>; added <code>totalTransfers(uint32)</code>; added <code>totalTransfersAndInitialTotalSupply(uint32)</code>; -1 fn; removed <code>initialize(address)</code>; 📝 src +214/-18</td><td><a href="https://etherscan.io/tx/0xe795bc10ed1655920cbbeb147c4f4599519d0cdae4e0279e9ae80e1b03b04bc7" target="_blank" rel="noopener">0xe795bc10…</a></td></tr></tbody></table><details style="margin-top:.5rem"><summary style="cursor:pointer;font-size:.9rem">📝 Source diff — upgrade #5: <code>0x98c4...a9F5</code> → <code>0xF075...2219</code>; +214/-18 lines</summary><pre style="background:#0a0a0a;padding:.5rem;overflow:auto;max-height:60vh;font-size:.85rem;line-height:1.4"><code>--- old_impl
+  <div class="proxy-badge">⚠️ Upgradeable (TransparentUpgradeable) → <a class="addr-link" href="https://etherscan.io/address/0x7786c1d12F0e5eF1c1eC47DC00Faa846e6C84c68" target="_blank" rel="noopener">0x7786…4c68 <span class="ext-icon">↗</span></a></div><details open id="c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126-upgrades" style="margin-top:.5rem"><summary style="cursor:pointer;color:#60a5fa;font-size:.9rem;font-weight:600">Proxy History (6 events)</summary><table class="members-table" style="margin-top:.3rem"><thead><tr><th>#</th><th>Date</th><th>Event</th><th>Address</th><th>Key Changes</th><th>Tx</th></tr></thead><tbody><tr><td>1</td><td>2025-02-04</td><td>Upgrade</td><td><a class="addr-link" href="https://etherscan.io/address/0x8f1B9c1fd67136D525E14D96Efb3887a33f16250" target="_blank" rel="noopener">0x8f1B...6250 <span class="ext-icon">↗</span></a></td><td>Initial deployment</td><td><a href="https://etherscan.io/tx/0x365cc9b758003f63517e06d2559c7b6d57a1bf3a0595b4931ee7677914a77623" target="_blank" rel="noopener">0x365cc9b7…</a></td></tr><tr><td>2</td><td>2025-02-04</td><td>Upgrade</td><td><a class="addr-link" href="https://etherscan.io/address/0x98c48a6442bab5628d4776f84Cd1b0f92545a9F5" target="_blank" rel="noopener">0x98c4...a9F5 <span class="ext-icon">↗</span></a></td><td>+6 fn; added <code>allowInitializePath((uint32,bytes32,uint64))</code>; added <code>initialize(address)</code>; added <code>owner()</code>; added <code>renounceOwnership()</code>; added <code>setDelegate(address)</code>; added <code>transferOwnership(address)</code></td><td><a href="https://etherscan.io/tx/0xa8ab12bd80da972df404c173e74b4bf8f1be0210b03b8053ec7e379cca2eb75b" target="_blank" rel="noopener">0xa8ab12bd…</a></td></tr><tr><td>3</td><td>2025-02-04</td><td>Admin Changed</td><td><a class="addr-link" href="https://etherscan.io/address/0x0990be6dB8c785FBbF9deD8bAEc612A10CaE814b" target="_blank" rel="noopener">0x0990...814b <span class="ext-icon">↗</span></a></td><td>Previous: <a class="addr-link" href="https://etherscan.io/address/0x0000000000000000000000000000000000000000" target="_blank" rel="noopener">0x0000...0000 <span class="ext-icon">↗</span></a></td><td><a href="https://etherscan.io/tx/0x365cc9b758003f63517e06d2559c7b6d57a1bf3a0595b4931ee7677914a77623" target="_blank" rel="noopener">0x365cc9b7…</a></td></tr><tr><td>4</td><td>2025-02-04</td><td>Admin Changed</td><td><a class="addr-link" href="https://etherscan.io/address/0x223a681fc5c5522c85C96157c0efA18cd6c5405c" target="_blank" rel="noopener">0x223a...405c <span class="ext-icon">↗</span></a></td><td>Previous: <a class="addr-link" href="https://etherscan.io/address/0x0990be6dB8c785FBbF9deD8bAEc612A10CaE814b" target="_blank" rel="noopener">0x0990...814b <span class="ext-icon">↗</span></a></td><td><a href="https://etherscan.io/tx/0x80bc49873fe59275b48fa8bc3d851c199943433d46a79a3722e3072924ccf6cc" target="_blank" rel="noopener">0x80bc4987…</a></td></tr><tr><td>5</td><td>2025-10-16</td><td>Upgrade</td><td><a class="addr-link" href="https://etherscan.io/address/0xF07571beDB8cbd98e6cA43B5Ee0fB178477d2219" target="_blank" rel="noopener">0xF075...2219 <span class="ext-icon">↗</span></a></td><td>+6 fn; added <code>totalTransferFrom(uint32)</code>; added <code>totalTransferFromSum()</code>; added <code>totalTransferTo(uint32)</code>; added <code>totalTransferToSum()</code>; added <code>totalTransfers(uint32)</code>; added <code>totalTransfersAndInitialTotalSupply(uint32)</code>; -1 fn; removed <code>initialize(address)</code>; 📝 src +214/-18</td><td><a href="https://etherscan.io/tx/0xe795bc10ed1655920cbbeb147c4f4599519d0cdae4e0279e9ae80e1b03b04bc7" target="_blank" rel="noopener">0xe795bc10…</a></td></tr><tr><td>6</td><td>2026-12-01</td><td>Upgrade</td><td><a class="addr-link" href="https://etherscan.io/address/0x7786c1d12F0e5eF1c1eC47DC00Faa846e6C84c68" target="_blank" rel="noopener">0x7786...4c68 <span class="ext-icon">↗</span></a></td><td>📝 src +1226/-639</td><td><a href="https://etherscan.io/tx/0xf53cc706164b70992e760026534115fb8a032fd2e8d433987caf51bbdeb0dfad" target="_blank" rel="noopener">0xf53cc706…</a></td></tr></tbody></table><details style="margin-top:.5rem"><summary style="cursor:pointer;font-size:.9rem">📝 Source diff — upgrade #5: <code>0x98c4...a9F5</code> → <code>0xF075...2219</code>; +214/-18 lines</summary><pre style="background:#0a0a0a;padding:.5rem;overflow:auto;max-height:60vh;font-size:.85rem;line-height:1.4"><code>--- old_impl
 +++ new_impl
 @@ -2,27 +2,69 @@
  pragma solidity ^0.8.22;
@@ -3558,11 +3708,1169 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
  
  // SPDX-License-Identifier: MIT
  // OpenZeppelin Contracts v4.4.1 (token/ERC20/extensions/IERC20Metadata.sol)
+</code></pre></details><details style="margin-top:.5rem"><summary style="cursor:pointer;font-size:.9rem">📝 Source diff — upgrade #6: <code>0xF075...2219</code> → <code>0x7786...4c68</code>; +1226/-639 lines (truncated)</summary><pre style="background:#0a0a0a;padding:.5rem;overflow:auto;max-height:60vh;font-size:.85rem;line-height:1.4"><code>--- old_impl
++++ new_impl
+@@ -2,14 +2,16 @@
+ pragma solidity ^0.8.22;
+ 
+ import { OFTAdapterUpgradeable } from &quot;@fraxfinance/layerzero-v2-upgradeable/oapp/contracts/oft/OFTAdapterUpgradeable.sol&quot;;
++import { SendParam, OFTLimit, OFTFeeDetail, OFTReceipt } from &quot;@fraxfinance/layerzero-v2-upgradeable/oapp/contracts/oft/interfaces/IOFT.sol&quot;;
+ import { SupplyTrackingModule } from &quot;./modules/SupplyTrackingModule.sol&quot;;
++import { RateLimiterModule } from &quot;./modules/RateLimiterModule.sol&quot;;
+ 
+ interface IERC20PermitPermissionedOptiMintable {
+     function minter_burn_from(address, uint256) external;
+     function minter_mint(address, uint256) external;
+ }
+ 
+-contract FraxOFTMintableAdapterUpgradeable is OFTAdapterUpgradeable, SupplyTrackingModule {
++contract FraxOFTMintableAdapterUpgradeable is OFTAdapterUpgradeable, SupplyTrackingModule, RateLimiterModule {
+     constructor(
+         address _token,
+         address _lzEndpoint
+@@ -18,7 +20,7 @@
+     }
+ 
+     function version() public pure returns (string memory) {
+-        return &quot;1.1.0&quot;;
++        return &quot;1.2.0&quot;;
+     }
+ 
+     /// @notice Recover all tokens to owner
+@@ -34,6 +36,58 @@
+     /// @dev added in v1.1.0
+     function setInitialTotalSupply(uint32 _eid, uint256 _amount) external onlyOwner {
+         _setInitialTotalSupply(_eid, _amount);
++    }
++
++    /// @notice Set whether negative supply is allowed for a given chain ID
++    /// @dev added in v1.2.0
++    function setAllowNegativeSupply(uint32 _eid, bool _allow) external onlyOwner {
++        _setAllowNegativeSupply(_eid, _allow);
++    }    
++
++    //==============================================================================
++    // Rate limit admin
++    //==============================================================================
++
++    function setRateLimitGlobalConfig(RateLimitGlobalConfig calldata _globalConfig) external onlyOwner {
++        _setRateLimitGlobalConfig(_globalConfig);
++    }
++
++    function setDefaultRateLimitConfig(RateLimitConfig calldata _defaultConfig) external onlyOwner {
++        _setDefaultRateLimitConfig(_defaultConfig);
++    }
++
++    function setRateLimitConfigs(SetRateLimitConfigParam[] calldata _params) external onlyOwner {
++        _setRateLimitConfigs(_params);
++    }
++
++    function setRateLimitStates(SetRateLimitStateParam[] calldata _params) external onlyOwner {
++        _setRateLimitStates(_params);
++    }
++
++    function checkpointRateLimits(uint32[] calldata _eids) external onlyOwner {
++        _checkpointRateLimits(_eids);
++    }
++
++    function quoteOFT(
++        SendParam calldata _sendParam
++    )
++        external
++        view
++        override
++        returns (OFTLimit memory oftLimit, OFTFeeDetail[] memory oftFeeDetails, OFTReceipt memory oftReceipt)
++    {
++        uint256 minAmountLD = 0;
++        uint256 maxAmountLD = _removeDust(_rateLimitedMaxAmountLD(_sendParam.dstEid, _toLD(type(uint64).max)));
++        oftLimit = OFTLimit(minAmountLD, maxAmountLD);
++
++        oftFeeDetails = new OFTFeeDetail[](0);
++
++        (uint256 amountSentLD, uint256 amountReceivedLD) = _debitView(
++            _sendParam.amountLD,
++            _sendParam.minAmountLD,
++            _sendParam.dstEid
++        );
++        oftReceipt = OFTReceipt(amountSentLD, amountReceivedLD);
+     }
+ 
+     /// @dev overrides OFTAdapterUpgradeable.sol to burn the tokens from the sender/track supply
+@@ -44,6 +98,7 @@
+         uint32 _dstEid
+     ) internal override returns (uint256 amountSentLD, uint256 amountReceivedLD) {
+         (amountSentLD, amountReceivedLD) = _debitView(_amountLD, _minAmountLD, _dstEid);
++        _consumeOutboundRateLimit(_dstEid, amountSentLD);
+ 
+         _addToTotalTransferTo(_dstEid, amountSentLD);
+ 
+@@ -57,6 +112,7 @@
+         uint256 _amountLD,
+         uint32 _srcEid
+     ) internal override returns (uint256 amountReceivedLD) {
++        _consumeInboundRateLimit(_srcEid, _amountLD);
+ 
+         _addToTotalTransferFrom(_srcEid, _amountLD);
+ 
+@@ -198,6 +254,167 @@
+ }
+ 
+ 
++// SPDX-License-Identifier: MIT
++
++pragma solidity ^0.8.20;
++
++import { MessagingReceipt, MessagingFee } from &quot;../../oapp/OAppSenderUpgradeable.sol&quot;;
++
++/**
++ * @dev Struct representing token parameters for the OFT send() operation.
++ */
++struct SendParam {
++    uint32 dstEid; // Destination endpoint ID.
++    bytes32 to; // Recipient address.
++    uint256 amountLD; // Amount to send in local decimals.
++    uint256 minAmountLD; // Minimum amount to send in local decimals.
++    bytes extraOptions; // Additional options supplied by the caller to be used in the LayerZero message.
++    bytes composeMsg; // The composed message for the send() operation.
++    bytes oftCmd; // The OFT command to be executed, unused in default OFT implementations.
++}
++
++/**
++ * @dev Struct representing OFT limit information.
++ * @dev These amounts can change dynamically and are up the the specific oft implementation.
++ */
++struct OFTLimit {
++    uint256 minAmountLD; // Minimum amount in local decimals that can be sent to the recipient.
++    uint256 maxAmountLD; // Maximum amount in local decimals that can be sent to the recipient.
++}
++
++/**
++ * @dev Struct representing OFT receipt information.
++ */
++struct OFTReceipt {
++    uint256 amountSentLD; // Amount of tokens ACTUALLY debited from the sender in local decimals.
++    // @dev In non-default implementations, the amountReceivedLD COULD differ from this value.
++    uint256 amountReceivedLD; // Amount of tokens to be received on the remote side.
++}
++
++/**
++ * @dev Struct representing OFT fee details.
++ * @dev Future proof mechanism to provide a standardized way to communicate fees to things like a UI.
++ */
++struct OFTFeeDetail {
++    int256 feeAmountLD; // Amount of the fee in local decimals.
++    string description; // Description of the fee.
++}
++
++/**
++ * @title IOFT
++ * @dev Interface for the OftChain (OFT) token.
++ * @dev Does not inherit ERC20 to accommodate usage by OFTAdapter as well.
++ * @dev This specific interface ID is &#x27;0x02e49c2c&#x27;.
++ */
++interface IOFT {
++    // Custom error messages
++    error InvalidLocalDecimals();
++    error SlippageExceeded(uint256 amountLD, uint256 minAmountLD);
++    error InvalidRecipient();
++
++    // Events
++    event OFTSent(
++        // GUID of the OFT message.
++        // Destination Endpoint ID.
++        // Address of the sender on the src chain.
++        // Amount of tokens sent in local decimals.
++        // Amount of tokens received in local decimals.
++        bytes32 indexed guid,
++        uint32 dstEid,
++        address indexed fromAddress,
++        uint256 amountSentLD,
++        uint256 amountReceivedLD
++    );
++    event OFTReceived(
++        // GUID of the OFT message.
++        // Source Endpoint ID.
++        // Address of the recipient on the dst chain.
++        // Amount of tokens received in local decimals.
++        bytes32 indexed guid,
++        uint32 srcEid,
++        address indexed toAddress,
++        uint256 amountReceivedLD
++    );
++
++    /**
++     * @notice Retrieves interfaceID and the version of the OFT.
++     * @return interfaceId The interface ID.
++     * @return version The version.
++     *
++     * @dev interfaceId: This specific interface ID is &#x27;0x02e49c2c&#x27;.
++     * @dev version: Indicates a cross-chain compatible msg encoding with other OFTs.
++     * @dev If a new feature is added to the OFT cross-chain msg encoding, the version will be incremented.
++     * ie. localOFT version(x,1) CAN send messages to remoteOFT version(x,1)
++     */
++    function oftVersion() external view returns (bytes4 interfaceId, uint64 version);
++
++    /**
++     * @notice Retrieves the address of the token associated with the OFT.
++     * @return token The address of the ERC20 token implementation.
++     */
++    function token() external view returns (address);
++
++    /**
++     * @notice Indicates whether the OFT contract requires approval of the &#x27;token()&#x27; to send.
++     * @return requiresApproval Needs approval of the underlying token implementation.
++     *
++     * @dev Allows things like wallet implementers to determine integration requirements,
++     * without understanding the underlying token implementation.
++     */
++    function approvalRequired() external view returns (bool);
++
++    /**
++     * @notice Retrieves the shared decimals of the OFT.
++     * @return sharedDecimals The shared decimals of the OFT.
++     */
++    function sharedDecimals() external view returns (uint8);
++
++    /**
++     * @notice Provides a quote for OFT-related operations.
++     * @param _sendParam The parameters for the send operation.
++     * @return limit The OFT limit information.
++     * @return oftFeeDetails The details of OFT fees.
++     * @return receipt The OFT receipt information.
++     */
++    function quoteOFT(
++        SendParam calldata _sendParam
++    ) external view returns (OFTLimit memory, OFTFeeDetail[] memory oftFeeDetails, OFTReceipt memory);
++
++    /**
++     * @notice Provides a quote for the send() operation.
++     * @param _sendParam The parameters for the send() operation.
++     * @param _payInLzToken Flag indicating whether the caller is paying in the LZ token.
++     * @return fee The calculated LayerZero messaging fee from the send() operation.
++     *
++     * @dev MessagingFee: LayerZero msg fee
++     *  - nativeFee: The native fee.
++     *  - lzTokenFee: The lzToken fee.
++     */
++    function quoteSend(SendParam calldata _sendParam, bool _payInLzToken) external view returns (MessagingFee memory);
++
++    /**
++     * @notice Executes the send() operation.
++     * @param _sendParam The parameters for the send operation.
++     * @param _fee The fee information supplied by the caller.
++     *      - nativeFee: The native fee.
++     *      - lzTokenFee: The lzToken fee.
++     * @param _refundAddress The address to receive any excess funds from fees etc. on the src.
++     * @return receipt The LayerZero messaging receipt from the send() operation.
++     * @return oftReceipt The OFT receipt information.
++     *
++     * @dev MessagingReceipt: LayerZero msg receipt
++     *  - guid: The unique identifier for the sent message.
++     *  - nonce: The nonce of the sent message.
++     *  - fee: The LayerZero fee incurred for the message.
++     */
++    function send(
++        SendParam calldata _sendParam,
++        MessagingFee calldata _fee,
++        address _refundAddress
++    ) external payable returns (MessagingReceipt memory, OFTReceipt memory);
++}
++
++
+ pragma solidity ^0.8.0;
+ 
+ /**
+@@ -212,6 +429,7 @@
+         mapping(uint32 eid =&gt; uint256 amount) totalTransferFrom;
+         mapping(uint32 eid =&gt; uint256 amount) totalTransferTo;
+         mapping(uint32 eid =&gt; uint256 totalSupply) initialTotalSupply;
++        mapping(uint32 eid =&gt; bool) allowNegativeSupply;
+     }
+ 
+     /// @dev keccak256(abi.encode(uint256(keccak256(&quot;frax.storage.SupplyTrackingModule&quot;)) - 1)) &amp; ~bytes32(uint256(0xff))
+@@ -234,6 +452,15 @@
+         $.totalTransferFrom[_eid] += _amount;
+         $.totalTransferFromSum += _amount;
+ 
++        if (!$.allowNegativeSupply[_eid] &amp;&amp; $.totalTransferFrom[_eid] &gt; $.initialTotalSupply[_eid] + $.totalTransferTo[_eid]) {
++            revert TotalTransferFromExceedsInitialTotalSupply(
++                _eid,
++                $.totalTransferFrom[_eid],
++                $.initialTotalSupply[_eid],
++                $.totalTransferTo[_eid]
++            );
++        }
++
+         emit AddToTotalTransferFromEid(_eid, previousTotalTransferFromEid, _amount);
+         emit AddToTotalTransferFromSum(previousTotalTransferFromSum, _amount);
+     }
+@@ -254,12 +481,13 @@
+     function _setInitialTotalSupply(uint32 _eid, uint256 _amount) internal {
+         SupplyTrackingStorage storage $ = _getSupplyTrackingStorage();
+         $.initialTotalSupply[_eid] = _amount;
+-        // reset the transfer amounts for the EID as well as initialTotalSupply == current supply,
+-        // which means there should be no pre-existing transferFrom/transferTo
+-        $.totalTransferFrom[_eid] = 0;
+-        $.totalTransferTo[_eid] = 0;
+-
+         emit SetInitialTotalSupply(_eid, _amount);
++    }
++
++    function _setAllowNegativeSupply(uint32 _eid, bool _allow) internal {
++        SupplyTrackingStorage storage $ = _getSupplyTrackingStorage();
++        $.allowNegativeSupply[_eid] = _allow;
++        emit SetAllowNegativeSupply(_eid, _allow);
+     }
+ 
+     // Views
+@@ -350,7 +578,197 @@
+ 
+     /// @notice Event emitted when calling `_setInitialTotalSupply()`
+     event SetInitialTotalSupply(uint32 indexed eid, uint256 amount);
+-}
++
++    /// @notice Event emitted when calling `_setAllowNegativeSupply()`
++    event SetAllowNegativeSupply(uint32 indexed eid, bool allow);
++
++    /// @notice Error emitted when totalTransferFrom exceeds initialTotalSupply
++    error TotalTransferFromExceedsInitialTotalSupply(uint32 eid, uint256 totalTransferFrom, uint256 initialTotalSupply, uint256 totalTransferTo);
++}
++
++// SPDX-License-Identifier: UNLICENSED
++pragma solidity ^0.8.22;
++
++import {RateLimiterLib} from &quot;contracts/libraries/RateLimiterLib.sol&quot;;
++
++/// @notice Rate limiting for OFT transfers.
++abstract contract RateLimiterModule {
++    struct RateLimitGlobalConfig {
++        bool isGloballyDisabled;
++    }
++
++    /// @dev packed into 2 storage slots: (bools + windows + outboundLimit) | (inboundLimit)
++    struct RateLimitConfig {
++        bool overrideDefaultConfig;
++        bool outboundEnabled;
++        bool inboundEnabled;
++        uint32 outboundWindow;
++        uint32 inboundWindow;
++        uint112 outboundLimit;
++        uint112 inboundLimit;
++    }
++
++    /// @dev packed into a single storage slot; usage never exceeds the uint112 limit
++    struct RateLimitState {
++        uint112 outboundUsage;
++        uint112 inboundUsage;
++        uint32 lastUpdated;
++    }
++
++    struct SetRateLimitConfigParam {
++        uint32 eid;
++        RateLimitConfig config;
++    }
++
++    struct SetRateLimitStateParam {
++        uint32 eid;
++        RateLimitState state;
++    }
++
++    struct RateLimiterStorage {
++        RateLimitGlobalConfig globalConfig;
++        RateLimitConfig defaultConfig;
++        mapping(uint32 eid =&gt; RateLimitConfig config) configs;
++        mapping(uint32 eid =&gt; RateLimitState state) states;
++        /// @dev every EID whose state has been written, so a default change can settle them first
++        uint32[] trackedEids;
++    }
++
++    /// @dev keccak256(abi.encode(uint256(keccak256(&quot;frax.storage.RateLimiterModule&quot;)) - 1)) &amp; ~bytes32(uint256(0xff))
++    bytes32 private constant RateLimiterStorageLocation =
++        0xf02f50e1c246a23e457c592e128a403f9c1cc60baa3a1ad2dc69bb4a5a51be00;
++
++    event RateLimitGlobalConfigSet(bool isGloballyDisabled);
++    event DefaultRateLimitConfigSet(
++        bool outboundEnabled,
++        bool inboundEnabled,
++        uint256 outboundLimit,
++        uint256 inboundLimit,
++        uint32 outboundWindow,
++        uint32 inboundWindow
++    );
++    event RateLimitConfigSet(
++        uint32 indexed eid,
++        bool overrideDefaultConfig,
++        bool outboundEnabled,
++        bool inboundEnabled,
++        uint256 outboundLimit,
++        uint256 inboundLimit,
++        uint32 outboundWindow,
++        uint32 inboundWindow
++    );
++    event RateLimitStateSet(
++        uint32 indexed eid,
++        uint256 outboundUsage,
++        uint256 inboundUsage,
++        uint32 lastUpdated
++    );
++    event RateLimitCheckpointed(
++        uint32 indexed eid,
++        uint256 outboundUsage,
++        uint256 inboundUsage,
++        uint32 lastUpdated
++    );
++    event RateLimitConsumed(
++        uint32 indexed eid,
++        bool indexed isOutbound,
++        uint256 amountLD,
++        uint256 usage,
++        uint256 limit
++    );
++
++    error RateLimitExceeded(uint32 eid, bool isOutbound, uint256 amountLD, uint256 availableLD);
++    error InvalidRateLimitConfig();
++    error InvalidRateLimitState();
++
++    function _getRateLimiterStorage() private pure returns (RateLimiterStorage storage $) {
++        assembly {
++            $.slot := RateLimiterStorageLocation
++        }
++    }
++
++    function rateLimitGlobalConfig() public view returns (RateLimitGlobalConfig memory config) {
++        RateLimiterStorage storage $ = _getRateLimiterStorage();
++        return $.globalConfig;
++    }
++
++    function defaultRateLimitConfig() public view returns (RateLimitConfig memory config) {
++        RateLimiterStorage storage $ = _getRateLimiterStorage();
++        return $.defaultConfig;
++    }
++
++    function storedRateLimitConfig(uint32 _eid) public view returns (RateLimitConfig memory config) {
++        RateLimiterStorage storage $ = _getRateLimiterStorage();
++        return $.configs[_eid];
++    }
++
++    function rateLimitConfig(uint32 _eid) public view returns (RateLimitConfig memory config) {
++        return RateLimiterLib.effectiveRateLimitConfig(_eid);
++    }
++
++    function storedRateLimitState(uint32 _eid) public view returns (RateLimitState memory state) {
++        RateLimiterStorage storage $ = _getRateLimiterStorage();
++        return $.states[_eid];
++    }
++
++    function rateLimitState(uint32 _eid) public view returns (RateLimitState memory state) {
++        return RateLimiterLib.currentRateLimitState(_eid);
++    }
++
++    function outboundRateLimitAvailable(uint32 _eid) public view returns (uint256 availableLD) {
++        return RateLimiterLib.outboundRateLimitAvailable(_eid);
++    }
++
++    function inboundRateLimitAvailable(uint32 _eid) public view returns (uint256 availableLD) {
++        return RateLimiterLib.inboundRateLimitAvailable(_eid);
++    }
++
++    function _setRateLimitGlobalConfig(RateLimitGlobalConfig calldata _globalConfig) internal {
++        RateLimiterLib.setRateLimitGlobalConfig(_globalConfig);
++    }
++
++    function _setDefaultRateLimitConfig(RateLimitConfig calldata _defaultConfig) internal {
++        RateLimiterLib.setDefaultRateLimitConfig(_defaultConfig);
++    }
++
++    function _setRateLimitConfigs(SetRateLimitConfigParam[] calldata _params) internal {
++        RateLimiterLib.setRateLimitConfigs(_params);
++    }
++
++    function _setRateLimitStates(SetRateLimitStateParam[] calldata _params) internal {
++        RateLimiterLib.setRateLimitStates(_params);
++    }
++
++    function _checkpointRateLimits(uint32[] calldata _eids) internal {
++        RateLimiterLib.checkpointRateLimits(_eids);
++    }
++
++    function _consumeOutboundRateLimit(uint32 _dstEid, uint256 _amountLD) internal {
++        RateLimiterLib.consumeRateLimit(_dstEid, _amountLD, true);
++    }
++
++    function _consumeInboundRateLimit(uint32 _srcEid, uint256 _amountLD) internal {
++        RateLimiterLib.consumeRateLimit(_srcEid, _amountLD, false);
++    }
++
++    function _outboundRateLimitAvailable(uint32 _dstEid) internal view returns (uint256 availableLD) {
++        return RateLimiterLib.outboundRateLimitAvailable(_dstEid);
++    }
++
++    function _inboundRateLimitAvailable(uint32 _srcEid) internal view returns (uint256 availableLD) {
++        return RateLimiterLib.inboundRateLimitAvailable(_srcEid);
++    }
++
++    /// @param _ceilingLD Largest amount representable in shared decimals, in local decimals.
++    function _rateLimitedMaxAmountLD(uint32 _dstEid, uint256 _ceilingLD) internal view returns (uint256 maxAmountLD) {
++        return _min(RateLimiterLib.outboundRateLimitAvailable(_dstEid), _ceilingLD);
++    }
++
++    function _min(uint256 _a, uint256 _b) internal pure returns (uint256) {
++        return _a &lt; _b ? _a : _b;
++    }
++}
++
+ 
+ // SPDX-License-Identifier: MIT
+ // OpenZeppelin Contracts v4.4.1 (token/ERC20/extensions/IERC20Metadata.sol)
+@@ -758,6 +1176,13 @@
+         SendParam calldata _sendParam,
+         uint256 _amountLD
+     ) internal view virtual returns (bytes memory message, bytes memory options) {
++        // Recipient shape check, shared by quoteSend() and every send path:
++        // - the low 160 bits must be nonzero on every route, they decode to address(0) otherwise;
++        // - when the destination peer is a left-padded 20-byte address (an EVM-style chain) the
++        //   recipient must be one too, otherwise the destination would silently truncate it.
++        bytes32 to = _sendParam.to;
++        if (uint160(uint256(to)) == 0) revert InvalidRecipient();
++        if (uint256(to) &gt;&gt; 160 != 0 &amp;&amp; uint256(peers(_sendParam.dstEid)) &gt;&gt; 160 == 0) revert InvalidRecipient();
+         bool hasCompose;
+         // @dev This generated message has the msg.sender encoded into the payload so the remote knows who the caller is.
+         (message, hasCompose) = OFTMsgCodec.encode(
+@@ -799,7 +1224,11 @@
+     ) internal virtual override {
+         // @dev The src sending chain doesnt know the address length on this chain (potentially non-evm)
+         // Thus everything is bytes32() encoded in flight.
+-        address toAddress = _message.sendTo().bytes32ToAddress();
++        // A recipient that is not a left-padded nonzero 20-byte address is rejected rather than
++        // truncated, so the packet stays retryable instead of crediting address(0) or a stranger.
++        bytes32 sendTo = _message.sendTo();
++        if (uint160(uint256(sendTo)) == 0 || uint256(sendTo) &gt;&gt; 160 != 0) revert InvalidRecipient();
++        address toAddress = address(uint160(uint256(sendTo)));
+         // @dev Credit the amountLD to the recipient and return the ACTUAL amount the recipient received in local decimals
+         uint256 amountReceivedLD = _credit(toAddress, _toLD(_message.amountSD()), _origin.srcEid);
+ 
+@@ -884,9 +1313,14 @@
+      * @dev Internal function to convert an amount from local decimals into shared decimals.
+      * @param _amountLD The amount in local decimals.
+      * @return amountSD The amount in shared decimals.
++     *
++     * @dev Reverts instead of truncating when the amount does not fit the uint64 shared-decimal field: the same check as
++     * upstream LayerZero&#x27;s AmountSDOverflowed, without the custom error to keep the largest OFTs under EIP-170.
+      */
+     function _toSD(uint256 _amountLD) internal view virtual returns (uint64 amountSD) {
+-        return uint64(_amountLD / decimalConversionRate);
++        uint256 _amountSD = _amountLD / decimalConversionRate;
++        require(_amountSD &lt;= type(uint64).max);
++        return uint64(_amountSD);
+     }
+ 
+     /**
+@@ -947,6 +1381,453 @@
+         uint256 _amountLD,
+         uint32 _srcEid
+     ) internal virtual returns (uint256 amountReceivedLD);
++}
++
++
++// SPDX-License-Identifier: MIT
++
++pragma solidity ^0.8.20;
++
++import { SafeERC20, IERC20 } from &quot;@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol&quot;;
++import { MessagingParams, MessagingFee, MessagingReceipt } from &quot;@layerzerolabs/lz-evm-protocol-v2/contracts/interfaces/ILayerZeroEndpointV2.sol&quot;;
++import { OAppCoreUpgradeable } from &quot;./OAppCoreUpgradeable.sol&quot;;
++
++/**
++ * @title OAppSender
++ * @dev Abstract contract implementing the OAppSender functionality for sending messages to a LayerZero endpoint.
++ */
++abstract contract OAppSenderUpgradeable is OAppCoreUpgradeable {
++    using SafeERC20 for IERC20;
++
++    // Custom error messages
++    error NotEnoughNative(uint256 msgValue);
++    error LzTokenUnavailable();
++
++    // @dev The version of the OAppSender implementation.
++    // @dev Version is bumped when changes are made to this contract.
++    uint64 internal constant SENDER_VERSION = 1;
++
++    /**
++     * @dev Ownable is not initialized here on purpose. It should be initialized in the child contract to
++     * accommodate the different version of Ownable.
++     */
++    function __OAppSender_init() internal onlyInitializing {}
++
++    function __OAppSender_init_unchained() internal onlyInitializing {}
++
++    /**
++     * @notice Retrieves the OApp version information.
++     * @return senderVersion The version of the OAppSender.sol contract.
++     * @return receiverVersion The version of the OAppReceiver.sol contract.
++     *
++     * @dev Providing 0 as the default for OAppReceiver version. Indicates that the OAppReceiver is not implemented.
++     * ie. this is a SEND only OApp.
++     * @dev If the OApp uses both OAppSender and OAppReceiver, then this needs to be override returning the correct versions
++     */
++    function oAppVersion() public view virtual returns (uint64 senderVersion, uint64 receiverVersion) {
++        return (SENDER_VERSION, 0);
++    }
++
++    /**
++     * @dev Internal function to interact with the LayerZero EndpointV2.quote() for fee calculation.
++     * @param _dstEid The destination endpoint ID.
++     * @param _message The message payload.
++     * @param _options Additional options for the message.
++     * @param _payInLzToken Flag indicating whether to pay the fee in LZ tokens.
++     * @return fee The calculated MessagingFee for the message.
++     *      - nativeFee: The native fee for the message.
++     *      - lzTokenFee: The LZ token fee for the message.
++     */
++    function _quote(
++        uint32 _dstEid,
++        bytes memory _message,
++        bytes memory _options,
++        bool _payInLzToken
++    ) internal view virtual returns (MessagingFee memory fee) {
++        return
++            endpoint.quote(
++                MessagingParams(_dstEid, _getPeerOrRevert(_dstEid), _message, _options, _payInLzToken),
++                address(this)
++            );
++    }
++
++    /**
++     * @dev Internal function to interact with the LayerZero EndpointV2.send() for sending a message.
++     * @param _dstEid The destination endpoint ID.
++     * @param _message The message payload.
++     * @param _options Additional options for the message.
++     * @param _fee The calculated LayerZero fee for the message.
++     *      - nativeFee: The native fee.
++     *      - lzTokenFee: The lzToken fee.
++     * @param _refundAddress The address to receive any excess fee values sent to the endpoint.
++     * @return receipt The receipt for the sent message.
++     *      - guid: The unique identifier for the sent message.
++     *      - nonce: The nonce of the sent message.
++     *      - fee: The LayerZero fee incurred for the message.
++     */
++    function _lzSend(
++        uint32 _dstEid,
++        bytes memory _message,
++        bytes memory _options,
++        MessagingFee memory _fee,
++        address _refundAddress
++    ) internal virtual returns (MessagingReceipt memory receipt) {
++        // @dev Push corresponding fees to the endpoint, any excess is sent back to the _refundAddress from the endpoint.
++        uint256 messageValue = _payNative(_fee.nativeFee);
++        if (_fee.lzTokenFee &gt; 0) _payLzToken(_fee.lzTokenFee);
++
++        return
++            endpoint.send{ value: messageValue }(
++            // solhint-disable-next-line check-send-result
++                MessagingParams(_dstEid, _getPeerOrRevert(_dstEid), _message, _options, _fee.lzTokenFee &gt; 0),
++                _refundAddress
++            );
++    }
++
++    /**
++     * @dev Internal function to pay the native fee associated with the message.
++     * @param _nativeFee The native fee to be paid.
++     * @return nativeFee The amount of native currency paid.
++     *
++     * @dev If the OApp needs to initiate MULTIPLE LayerZero messages in a single transaction,
++     * this will need to be overridden because msg.value would contain multiple lzFees.
++     * @dev Should be overridden in the event the LayerZero endpoint requires a different native currency.
++     * @dev Some EVMs use an ERC20 as a method for paying transactions/gasFees.
++     * @dev The endpoint is EITHER/OR, ie. it will NOT support both types of native payment at a time.
++     */
++    function _payNative(uint256 _nativeFee) internal virtual returns (uint256 nativeFee) {
++        if (msg.value != _nativeFee) revert NotEnoughNative(msg.value);
++        return _nativeFee;
++    }
++
++    /**
++     * @dev Internal function to pay the LZ token fee associated with the message.
++     * @param _lzTokenFee The LZ token fee to be paid.
++     *
++     * @dev If the caller is trying to pay in the specified lzToken, then the lzTokenFee is passed to the endpoint.
++     * @dev Any excess sent, is passed back to the specified _refundAddress in the _lzSend().
++     */
++    function _payLzToken(uint256 _lzTokenFee) internal virtual {
++        // @dev Cannot cache the token because it is not immutable in the endpoint.
++        address lzToken = endpoint.lzToken();
++        if (lzToken == address(0)) revert LzTokenUnavailable();
++
++        // Pay LZ token fee by sending tokens to the endpoint.
++        IERC20(lzToken).safeTransferFrom(msg.sender, address(endpoint), _lzTokenFee);
++    }
++}
++
++
++// SPDX-License-Identifier: UNLICENSED
++pragma solidity ^0.8.22;
++
++import {RateLimiterModule} from &quot;contracts/modules/RateLimiterModule.sol&quot;;
++
++/// @notice Rate limit accounting for OFT transfers.
++/// @dev Linked library. Runs via delegatecall against RateLimiterModule&#x27;s namespaced storage
++///      and emits its events, so callers observe the module&#x27;s own logs and revert data.
++library RateLimiterLib {
++    /// @dev Must equal RateLimiterModule.RateLimiterStorageLocation.
++    ///      keccak256(abi.encode(uint256(keccak256(&quot;frax.storage.RateLimiterModule&quot;)) - 1)) &amp; ~bytes32(uint256(0xff))
++    bytes32 private constant RateLimiterStorageLocation =
++        0xf02f50e1c246a23e457c592e128a403f9c1cc60baa3a1ad2dc69bb4a5a51be00;
++
++    function _getRateLimiterStorage() private pure returns (RateLimiterModule.RateLimiterStorage storage $) {
++        assembly {
++            $.slot := RateLimiterStorageLocation
++        }
++    }
++
++    /// @dev The global switch only stops consumption. Nothing changes rate, so no lane is settled: usage keeps
++    ///      decaying at each lane&#x27;s configured rate while the switch is on.
++    function setRateLimitGlobalConfig(RateLimiterModule.RateLimitGlobalConfig calldata _globalConfig) external {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        $.globalConfig = _globalConfig;
++        emit RateLimiterModule.RateLimitGlobalConfigSet(_globalConfig.isGloballyDisabled);
++    }
++
++    function setDefaultRateLimitConfig(RateLimiterModule.RateLimitConfig calldata _defaultConfig) external {
++        _validateRateLimitConfig(_defaultConfig);
++
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++
++        // Settle every EID still on the default under the outgoing default before replacing it;
++        // otherwise its next read would decay the whole interval since its last write under the
++        // new limit and window. setRateLimitConfigs does the same per EID.
++        RateLimiterModule.RateLimitConfig memory outgoing = $.defaultConfig;
++        uint256 count = $.trackedEids.length;
++        for (uint256 i; i &lt; count; ++i) {
++            uint32 eid = $.trackedEids[i];
++            if (!$.configs[eid].overrideDefaultConfig) _settleRateLimit(eid, outgoing, _defaultConfig);
++        }
++
++        $.defaultConfig = _defaultConfig;
++
++        emit RateLimiterModule.DefaultRateLimitConfigSet(
++            _defaultConfig.outboundEnabled,
++            _defaultConfig.inboundEnabled,
++            _defaultConfig.outboundLimit,
++            _defaultConfig.inboundLimit,
++            _defaultConfig.outboundWindow,
++            _defaultConfig.inboundWindow
++        );
++    }
++
++    function setRateLimitConfigs(RateLimiterModule.SetRateLimitConfigParam[] calldata _params) external {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++
++        uint256 length = _params.length;
++        for (uint256 i; i &lt; length; ++i) {
++            _validateRateLimitConfig(_params[i].config);
++            // A per-EID config without the override flag is stored but never read, so limits passed
++            // with it would silently not apply. Clearing an override takes an all-empty config.
++            if (!_params[i].config.overrideDefaultConfig &amp;&amp; !_isEmpty(_params[i].config)) {
++                revert RateLimiterModule.InvalidRateLimitConfig();
++            }
++            RateLimiterModule.RateLimitConfig memory incoming = _params[i].config;
++            if (!incoming.overrideDefaultConfig) incoming = $.defaultConfig;
++            _settleRateLimit(_params[i].eid, _effectiveRateLimitConfig(_params[i].eid), incoming);
++
++            $.configs[_params[i].eid] = _params[i].config;
++
++            emit RateLimiterModule.RateLimitConfigSet(
++                _params[i].eid,
++                _params[i].config.overrideDefaultConfig,
++                _params[i].config.outboundEnabled,
++                _params[i].config.inboundEnabled,
++                _params[i].config.outboundLimit,
++                _params[i].config.inboundLimit,
++                _params[i].config.outboundWindow,
++                _params[i].config.inboundWindow
++            );
++        }
++    }
++
++    function setRateLimitStates(RateLimiterModule.SetRateLimitStateParam[] calldata _params) external {
++        uint256 length = _params.length;
++        for (uint256 i; i &lt; length; ++i) {
++            _validateRateLimitState(_params[i].state);
++            RateLimiterModule.RateLimitConfig memory config = _effectiveRateLimitConfig(_params[i].eid);
++            // A disabled direction holds no usage, whatever its limit field says.
++            if (
++                _params[i].state.outboundUsage &gt; (config.outboundEnabled ? config.outboundLimit : 0) ||
++                _params[i].state.inboundUsage &gt; (config.inboundEnabled ? config.inboundLimit : 0)
++            ) revert RateLimiterModule.InvalidRateLimitState();
++            _storeRateLimitState(_params[i].eid, _params[i].state);
++
++            emit RateLimiterModule.RateLimitStateSet(
++                _params[i].eid,
++                _params[i].state.outboundUsage,
++                _params[i].state.inboundUsage,
++                _params[i].state.lastUpdated
++            );
++        }
++    }
++
++    function checkpointRateLimits(uint32[] calldata _eids) external {
++        uint256 length = _eids.length;
++        for (uint256 i; i &lt; length; ++i) {
++            _checkpointRateLimit(_eids[i], _effectiveRateLimitConfig(_eids[i]));
++        }
++    }
++
++    function consumeRateLimit(uint32 _eid, uint256 _amountLD, bool _isOutbound) external {
++        if (_amountLD == 0) return;
++
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        if ($.globalConfig.isGloballyDisabled) return;
++
++        RateLimiterModule.RateLimitConfig memory config = _effectiveRateLimitConfig(_eid);
++        if (_isOutbound &amp;&amp; !config.outboundEnabled) return;
++        if (!_isOutbound &amp;&amp; !config.inboundEnabled) return;
++
++        RateLimiterModule.RateLimitState memory currentState = _currentRateLimitState(_eid, config);
++
++        uint256 limit = _isOutbound ? config.outboundLimit : config.inboundLimit;
++        uint256 usage = _isOutbound ? currentState.outboundUsage : currentState.inboundUsage;
++        uint256 available = usage &gt;= limit ? 0 : limit - usage;
++        if (_amountLD &gt; available) {
++            revert RateLimiterModule.RateLimitExceeded(_eid, _isOutbound, _amountLD, available);
++        }
++
++        // safe downcasts: usage + _amountLD &lt;= limit &lt;= type(uint112).max (checked above)
++        if (_isOutbound) {
++            currentState.outboundUsage = uint112(usage + _amountLD);
++        } else {
++            currentState.inboundUsage = uint112(usage + _amountLD);
++        }
++
++        _storeRateLimitState(_eid, currentState);
++
++        emit RateLimiterModule.RateLimitConsumed(
++            _eid,
++            _isOutbound,
++            _amountLD,
++            _isOutbound ? currentState.outboundUsage : currentState.inboundUsage,
++            limit
++        );
++    }
++
++    function effectiveRateLimitConfig(
++        uint32 _eid
++    ) external view returns (RateLimiterModule.RateLimitConfig memory config) {
++        return _effectiveRateLimitConfig(_eid);
++    }
++
++    function currentRateLimitState(uint32 _eid) external view returns (RateLimiterModule.RateLimitState memory state) {
++        return _currentRateLimitState(_eid, _effectiveRateLimitConfig(_eid));
++    }
++
++    function outboundRateLimitAvailable(uint32 _dstEid) external view returns (uint256 availableLD) {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        if ($.globalConfig.isGloballyDisabled) return type(uint256).max;
++
++        RateLimiterModule.RateLimitConfig memory config = _effectiveRateLimitConfig(_dstEid);
++        if (!config.outboundEnabled) return type(uint256).max;
++
++        RateLimiterModule.RateLimitState memory state = _currentRateLimitState(_dstEid, config);
++        if (state.outboundUsage &gt;= config.outboundLimit) return 0;
++
++        return config.outboundLimit - state.outboundUsage;
++    }
++
++    function inboundRateLimitAvailable(uint32 _srcEid) external view returns (uint256 availableLD) {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        if ($.globalConfig.isGloballyDisabled) return type(uint256).max;
++
++        RateLimiterModule.RateLimitConfig memory config = _effectiveRateLimitConfig(_srcEid);
++        if (!config.inboundEnabled) return type(uint256).max;
++
++        RateLimiterModule.RateLimitState memory state = _currentRateLimitState(_srcEid, config);
++        if (state.inboundUsage &gt;= config.inboundLimit) return 0;
++
++        return config.inboundLimit - state.inboundUsage;
++    }
++
++    function _effectiveRateLimitConfig(
++        uint32 _eid
++    ) internal view returns (RateLimiterModule.RateLimitConfig memory config) {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        RateLimiterModule.RateLimitConfig storage stored = $.configs[_eid];
++        // peek the flag before copying so the common (default) case skips the per-eid struct copy
++        config = stored.overrideDefaultConfig ? stored : $.defaultConfig;
++    }
++
++    /// @dev The enabled flag is authoritative: a disabled direction reads as zero usage, so re-enabling it
++    ///      starts from an empty bucket however its limit and window fields were left.
++    function _currentRateLimitState(
++        uint32 _eid,
++        RateLimiterModule.RateLimitConfig memory _config
++    ) internal view returns (RateLimiterModule.RateLimitState memory state) {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        state = $.states[_eid];
++
++        uint32 currentTimestamp = uint32(block.timestamp);
++        uint32 lastUpdated = state.lastUpdated;
++        if (lastUpdated != 0 &amp;&amp; lastUpdated &lt; currentTimestamp) {
++            uint256 elapsed = currentTimestamp - lastUpdated;
++            // safe downcasts: decayed usage never exceeds the stored uint112 usage
++            state.outboundUsage =
++                uint112(_decayUsage(state.outboundUsage, _config.outboundLimit, _config.outboundWindow, elapsed));
++            state.inboundUsage =
++                uint112(_decayUsage(state.inboundUsage, _config.inboundLimit, _config.inboundWindow, elapsed));
++        }
++        if (!_config.outboundEnabled) state.outboundUsage = 0;
++        if (!_config.inboundEnabled) state.inboundUsage = 0;
++        state.lastUpdated = currentTimestamp;
++    }
++
++    /// @dev Settles an EID across a config change: decays under the outgoing config, then fits the usage
++    ///      to the incoming one so it never exceeds the limit in force. A tightened limit therefore costs
++    ///      at most one incoming window of refill, independent of other traffic on the EID.
++    function _settleRateLimit(
++        uint32 _eid,
++        RateLimiterModule.RateLimitConfig memory _outgoing,
++        RateLimiterModule.RateLimitConfig memory _incoming
++    ) internal {
++        RateLimiterModule.RateLimitState memory state = _currentRateLimitState(_eid, _outgoing);
++        state.outboundUsage = _fitUsage(state.outboundUsage, _incoming.outboundEnabled, _incoming.outboundLimit);
++        state.inboundUsage = _fitUsage(state.inboundUsage, _incoming.inboundEnabled, _incoming.inboundLimit);
++        _storeRateLimitState(_eid, state);
++
++        emit RateLimiterModule.RateLimitCheckpointed(_eid, state.outboundUsage, state.inboundUsage, state.lastUpdated);
++    }
++
++    function _fitUsage(uint112 _usage, bool _enabled, uint112 _limit) internal pure returns (uint112) {
++        if (!_enabled) return 0;
++        return _usage &gt; _limit ? _limit : _usage;
++    }
++
++    function _checkpointRateLimit(uint32 _eid, RateLimiterModule.RateLimitConfig memory _config) internal {
++        RateLimiterModule.RateLimitState memory currentState = _currentRateLimitState(_eid, _config);
++        _storeRateLimitState(_eid, currentState);
++
++        emit RateLimiterModule.RateLimitCheckpointed(
++            _eid,
++            currentState.outboundUsage,
++            currentState.inboundUsage,
++            currentState.lastUpdated
++        );
++    }
++
++    function _storeRateLimitState(uint32 _eid, RateLimiterModule.RateLimitState memory _state) internal {
++        RateLimiterModule.RateLimiterStorage storage $ = _getRateLimiterStorage();
++        // First write for this EID. Every write stores a non-zero lastUpdated, so this runs once per EID.
++        if ($.states[_eid].lastUpdated == 0) $.trackedEids.push(_eid);
++        $.states[_eid] = _state;
++    }
++
++    function _isEmpty(RateLimiterModule.RateLimitConfig memory _config) internal pure returns (bool) {
++        return !_config.outboundEnabled &amp;&amp; !_config.inboundEnabled &amp;&amp; _config.outboundLimit == 0
++            &amp;&amp; _config.inboundLimit == 0 &amp;&amp; _config.outboundWindow == 0 &amp;&amp; _config.inboundWindow == 0;
++    }
++
++    /// @dev An enabled direction must recover at least one base unit per second (limit &gt;= window, which
++    ///      also rules out a zero limit). Every write that advances the shared lastUpdated covers at least
++    ///      one second, so it credits each direction at least one unit and the per-write floor in
++    ///      _decayUsage can never stall recovery.
++    function _validateRateLimitConfig(RateLimiterModule.RateLimitConfig memory _config) internal pure {
++        if (
++            _config.outboundEnabled &amp;&amp; (_config.outboundWindow == 0 || _config.outboundLimit &lt; _config.outboundWindow)
++        ) {
++            revert RateLimiterModule.InvalidRateLimitConfig();
++        }
++        if (
++            _config.inboundEnabled &amp;&amp; (_config.inboundWindow == 0 || _config.inboundLimit &lt; _config.inboundWindow)
++        ) {
++            revert RateLimiterModule.InvalidRateLimitConfig();
++        }
++    }
++
++    function _validateRateLimitState(RateLimiterModule.RateLimitState memory _state) internal view {
++        if (_state.lastUpdated &gt; block.timestamp) revert RateLimiterModule.InvalidRateLimitState();
++        // Zero means &quot;never written&quot; and would re-list the EID for default settlement. To reset a lane,
++        // write zero usage at the current timestamp, which behaves identically.
++        if (_state.lastUpdated == 0) revert RateLimiterModule.InvalidRateLimitState();
++    }
++
++    /// @dev Floors each direction independently. Both directions share one lastUpdated, so each write that
++    ///      advances it discards under one base unit of recovery per direction. The loss only ever slows
++    ///      recovery, never over-replenishes, and _validateRateLimitConfig keeps it from stalling.
++    function _decayUsage(
++        uint256 _usage,
++        uint256 _limit,
++        uint32 _window,
++        uint256 _elapsed
++    ) internal pure returns (uint256 decayedUsage) {
++        if (_usage == 0 || _elapsed == 0) {
++            return _usage;
++        }
++        // A zero limit or window only occurs on a disabled direction, which _currentRateLimitState zeroes
++        // anyway; returning 0 here keeps the division safe.
++        if (_limit == 0 || _window == 0 || _elapsed &gt;= _window) {
++            return 0;
++        }
++
++        // cannot overflow: _limit &lt;= type(uint112).max and _elapsed &lt; _window &lt;= type(uint32).max
++        uint256 replenished = (_limit * _elapsed) / _window;
++        return replenished &gt;= _usage ? 0 : _usage - replenished;
++    }
+ }
+ 
+ 
+@@ -1714,166 +2595,6 @@
+ 
+ pragma solidity ^0.8.20;
+ 
+-import { MessagingReceipt, MessagingFee } from &quot;../../oapp/OAppSenderUpgradeable.sol&quot;;
+-
+-/**
+- * @dev Struct representing token parameters for the OFT send() operation.
+- */
+-struct SendParam {
+-    uint32 dstEid; // Destination endpoint ID.
+-    bytes32 to; // Recipient address.
+-    uint256 amountLD; // Amount to send in local decimals.
+-    uint256 minAmountLD; // Minimum amount to send in local decimals.
+-    bytes extraOptions; // Additional options supplied by the caller to be used in the LayerZero message.
+-    bytes composeMsg; // The composed message for the send() operation.
+-    bytes oftCmd; // The OFT command to be executed, unused in default OFT implementations.
+-}
+-
+-/**
+- * @dev Struct representing OFT limit information.
+- * @dev These amounts can change dynamically and are up the the specific oft implementation.
+- */
+-struct OFTLimit {
+-    uint256 minAmountLD; // Minimum amount in local decimals that can be sent to the recipient.
+-    uint256 maxAmountLD; // Maximum amount in local decimals that can be sent to the recipient.
+-}
+-
+-/**
+- * @dev Struct representing OFT receipt information.
+- */
+-struct OFTReceipt {
+-    uint256 amountSentLD; // Amount of tokens ACTUALLY debited from the sender in local decimals.
+-    // @dev In non-default implementations, the amountReceivedLD COULD differ from this value.
+-    uint256 amountReceivedLD; // Amount of tokens to be received on the remote side.
+-}
+-
+-/**
+- * @dev Struct representing OFT fee details.
+- * @dev Future proof mechanism to provide a standardized way to communicate fees to things like a UI.
+- */
+-struct OFTFeeDetail {
+-    int256 feeAmountLD; // Amount of the fee in local decimals.
+-    string description; // Description of the fee.
+-}
+-
+-/**
+- * @title IOFT
+- * @dev Interface for the OftChain (OFT) token.
+- * @dev Does not inherit ERC20 to accommodate usage by OFTAdapter as well.
+- * @dev This specific interface ID is &#x27;0x02e49c2c&#x27;.
+- */
+-interface IOFT {
+-    // Custom error messages
+-    error InvalidLocalDecimals();
+-    error SlippageExceeded(uint256 amountLD, uint256 minAmountLD);
+-
+-    // Events
+-    event OFTSent(
+-        // GUID of the OFT message.
+-        // Destination Endpoint ID.
+-        // Address of the sender on the src chain.
+-        // Amount of tokens sent in local decimals.
+-        // Amount of tokens received in local decimals.
+-        bytes32 indexed guid,
+-        uint32 dstEid,
+-        address indexed fromAddress,
+-        uint256 amountSentLD,
+-        uint256 amountReceivedLD
+-    );
+-    event OFTReceived(
+-        // GUID of the OFT message.
+-        // Source Endpoint ID.
+-        // Address of the recipient on the dst chain.
+-        // Amount of tokens received in local decimals.
+-        bytes32 indexed guid,
+-        uint32 srcEid,
+-        address indexed toAddress,
+-        uint256 amountReceivedLD
+-    );
+-
+-    /**
+-     * @notice Retrieves interfaceID and the version of the OFT.
+-     * @return interfaceId The interface ID.
+-     * @return version The version.
+-     *
+-     * @dev interfaceId: This specific interface ID is &#x27;0x02e49c2c&#x27;.
+-     * @dev version: Indicates a cross-chain compatible msg encoding with other OFTs.
+-     * @dev If a new feature is added to the OFT cross-chain msg encoding, the version will be incremented.
+-     * ie. localOFT version(x,1) CAN send messages to remoteOFT version(x,1)
+-     */
+-    function oftVersion() external view returns (bytes4 interfaceId, uint64 version);
+-
+-    /**
+-     * @notice Retrieves the address of the token associated with the OFT.
+-     * @return token The address of the ERC20 token implementation.
+-     */
+-    function token() external view returns (address);
+-
+-    /**
+-     * @notice Indicates whether the OFT contract requires approval of the &#x27;token()&#x27; to send.
+-     * @return requiresApproval Needs approval of the underlying token implementation.
+-     *
+-     * @dev Allows things like wallet implementers to determine integration requirements,
+-     * without understanding the underlying token implementation.
+-     */
+-    function approvalRequired() external view returns (bool);
+-
+-    /**
+-     * @notice Retrieves the shared decimals of the OFT.
+-     * @return sharedDecimals The shared decimals of the OFT.
+-     */
+-    function sharedDecimals() external view returns (uint8);
+-
+-    /**
+-     * @notice Provides a quote for OFT-related operations.
+-     * @param _sendParam The parameters for the send operation.
+-     * @return limit The OFT limit information.
+-     * @return oftFeeDetails The details of OFT fees.
+-     * @return receipt The OFT receipt information.
+-     */
+-    function quoteOFT(
+-        SendParam calldata _sendParam
+-    ) external view returns (OFTLimit memory, OFTFeeDetail[] memory oftFeeDetails, OFTReceipt memory);
+-
+-    /**
+-     * @notice Provides a quote for the send() operation.
+-     * @param _sendParam The parameters for the send() operation.
+-     * @param _payInLzToken Flag indicating whether the caller is paying in the LZ token.
+-     * @return fee The calculated LayerZero messaging fee from the send() operation.
+-     *
+-     * @dev MessagingFee: LayerZero msg fee
+-     *  - nativeFee: The native fee.
+-     *  - lzTokenFee: The lzToken fee.
+-     */
+-    function quoteSend(SendParam calldata _sendParam, bool _payInLzToken) external view returns (MessagingFee memory);
+-
+-    /**
+-     * @notice Executes the send() operation.
+-     * @param _sendParam The parameters for the send operation.
+-     * @param _fee The fee information supplied by the caller.
+-     *      - nativeFee: The native fee.
+-     *      - lzTokenFee: The lzToken fee.
+-     * @param _refundAddress The address to receive any excess funds from fees etc. on the src.
+-     * @return receipt The LayerZero messaging receipt from the send() operation.
+-     * @return oftReceipt The OFT rece
+[truncated — full diff is 83,387 bytes]
 </code></pre></details></details>
   <div class="role-section"><div class="section-label">🌉 LayerZero v2 — Cross-chain Verifier (DVN) Config</div><div class="dvn-meta" style="margin:.25rem 0 .6rem;color:#8fa5c6;font-size:.82rem">Endpoint <code>0x1a44...728c</code> · 0 peer(s)</div><p class="muted" style="font-style:italic">No peers configured — OFT surface exists but is dormant.</p></div>
   
   
-  <div class="roles-container" id="c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126-roles"><div style="padding:.6rem 1rem;margin-bottom:.75rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;font-size:.85rem">🔒 <strong>Immutable References:</strong> <code>composeMsgSender()</code> → <a class="addr-link" href="https://etherscan.io/address/0x7311CEA93ccf5f4F7b789eE31eBA5D9B9290E126" target="_blank" rel="noopener">TransparentUpgradeableProxy <span class="ext-icon">↗</span></a>, <code>oApp()</code> → <a class="addr-link" href="https://etherscan.io/address/0x7311CEA93ccf5f4F7b789eE31eBA5D9B9290E126" target="_blank" rel="noopener">TransparentUpgradeableProxy <span class="ext-icon">↗</span></a></div>
+  <div class="roles-container" id="c-0x7311cea93ccf5f4f7b789ee31eba5d9b9290e126-roles"><div style="padding:.6rem 1rem;margin-bottom:.75rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;font-size:.85rem">🔒 <strong>Immutable References:</strong> <code>oApp()</code> → <a class="addr-link" href="https://etherscan.io/address/0x7311CEA93ccf5f4F7b789eE31eBA5D9B9290E126" target="_blank" rel="noopener">TransparentUpgradeableProxy <span class="ext-icon">↗</span></a>, <code>composeMsgSender()</code> → <a class="addr-link" href="https://etherscan.io/address/0x7311CEA93ccf5f4F7b789eE31eBA5D9B9290E126" target="_blank" rel="noopener">TransparentUpgradeableProxy <span class="ext-icon">↗</span></a></div>
 <div class="role-card risk-border-critical">
   <div class="role-header">
     <span class="role-name">upgradeability (TransparentUpgradeable)</span>
@@ -3593,9 +4901,9 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   
   <div class="role-section">
     <div class="section-label">Write Functions</div>
-    <table class="fn-table"><thead><tr><th>Function</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code class="fn-sig">setInitialTotalSupply(uint32 _eid, uint256 _amount)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Set the initial total supply for a given chain ID added in v1.1.0</td></tr><tr><td><code class="fn-sig">setMsgInspector(address _msgInspector)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Sets the message inspector address for the OFT. This is an optional contract that can be used to inspect both &#x27;message&#x27; and &#x27;options&#x27;.</td></tr><tr><td><code class="fn-sig">setEnforcedOptions(EnforcedOptionParam[] calldata _enforcedOptions)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Sets the enforced options for specific endpoint and message type combinations. Only the owner/admin of the OApp can call this function.</td></tr><tr><td><code class="fn-sig">setPreCrime(address _preCrime)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Sets the preCrime contract address. /</td></tr><tr><td><code class="fn-sig">setPeer(uint32 _eid, bytes32 _peer)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Sets the peer address (OApp instance) for a corresponding endpoint. Only the owner/admin of the OApp can call this function.</td></tr><tr><td><code class="fn-sig">setDelegate(address _delegate)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Sets the delegate address for the OApp. Only the owner/admin of the OApp can call this function.</td></tr><tr><td><code class="fn-sig">renounceOwnership()</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner.</td></tr><tr><td><code class="fn-sig">transferOwnership(address newOwner)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.</td></tr></tbody></table>
+    <table class="fn-table"><thead><tr><th>Function</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code class="fn-sig">setInitialTotalSupply(uint32 _eid, uint256 _amount)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Set the initial total supply for a given chain ID added in v1.1.0</td></tr><tr><td><code class="fn-sig">setAllowNegativeSupply(uint32 _eid, bool _allow)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Set whether negative supply is allowed for a given chain ID added in v1.2.0</td></tr><tr><td><code class="fn-sig">setRateLimitGlobalConfig(RateLimitGlobalConfig calldata _globalConfig)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">The global switch only stops consumption. Nothing changes rate, so no lane is settled: usage keeps decaying at each lane&#x27;s configured rate while the switch is on.</td></tr><tr><td><code class="fn-sig">setDefaultRateLimitConfig(RateLimitConfig calldata _defaultConfig)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc"><span class="muted">—</span></td></tr><tr><td><code class="fn-sig">setRateLimitConfigs(SetRateLimitConfigParam[] calldata _params)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc"><span class="muted">—</span></td></tr><tr><td><code class="fn-sig">setRateLimitStates(SetRateLimitStateParam[] calldata _params)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc"><span class="muted">—</span></td></tr><tr><td><code class="fn-sig">checkpointRateLimits(uint32[] calldata _eids)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc"><span class="muted">—</span></td></tr><tr><td><code class="fn-sig">setMsgInspector(address _msgInspector)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Sets the message inspector address for the OFT. This is an optional contract that can be used to inspect both &#x27;message&#x27; and &#x27;options&#x27;.</td></tr><tr><td><code class="fn-sig">setEnforcedOptions(EnforcedOptionParam[] calldata _enforcedOptions)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Sets the enforced options for specific endpoint and message type combinations. Only the owner/admin of the OApp can call this function.</td></tr><tr><td><code class="fn-sig">setPreCrime(address _preCrime)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Sets the preCrime contract address. /</td></tr><tr><td><code class="fn-sig">setPeer(uint32 _eid, bytes32 _peer)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Sets the peer address (OApp instance) for a corresponding endpoint. Only the owner/admin of the OApp can call this function.</td></tr><tr><td><code class="fn-sig">setDelegate(address _delegate)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Sets the delegate address for the OApp. Only the owner/admin of the OApp can call this function.</td></tr><tr><td><code class="fn-sig">renounceOwnership()</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner.</td></tr><tr><td><code class="fn-sig">transferOwnership(address newOwner)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.</td></tr></tbody></table>
   </div>
-  <div class="role-section"><div class="section-label">Role Members</div><table class="members-table"><thead><tr><th>Address</th><th>Name / Type</th><th>Risk</th><th>Granted</th><th>Source</th><th>Details</th></tr></thead><tbody><tr><td><a class="addr-link" href="https://etherscan.io/address/0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27" target="_blank" rel="noopener">0xB174…3f27 <span class="ext-icon">↗</span></a></td><td>Gnosis Safe 3/5</td><td><span class="badge badge-low"><span class="badge-dot" aria-hidden="true"></span><span class="badge-label">LOW</span></span></td><td><span>—</span></td><td><span class="src-tag">Storage+Events</span></td><td>3/5 signers required</td></tr><tr class="signer-row"><td colspan="4" style="padding-left:2rem;font-size:.8rem"><span class="badge badge-info">⚪ Unchanged</span> Quorum 3 → 3 on 2022-08-21</td><td colspan="2"></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2" target="_blank" rel="noopener">0x6933…A4F2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (1,993 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2022-08-21</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xcbc616D595D38483e6AdC45C7E426f44bF230928" target="_blank" rel="noopener">0xcbc6…0928 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (1,092 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2024-03-06</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e" target="_blank" rel="noopener">0x17e0…c96e <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (2,122 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228" target="_blank" rel="noopener">0xc8dE…2228 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5</td><td><span class="badge badge-info">EOA</span></td><td><span>2024-03-05</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6e74053a3798e0fC9a9775F7995316b27f21c4D2" target="_blank" rel="noopener">0x6e74…c4D2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (4,940 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2025-02-08</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr></tbody></table></div>
+  <div class="role-section"><div class="section-label">Role Members</div><table class="members-table"><thead><tr><th>Address</th><th>Name / Type</th><th>Risk</th><th>Granted</th><th>Source</th><th>Details</th></tr></thead><tbody><tr><td><a class="addr-link" href="https://etherscan.io/address/0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27" target="_blank" rel="noopener">0xB174…3f27 <span class="ext-icon">↗</span></a></td><td>Gnosis Safe 3/5</td><td><span class="badge badge-low"><span class="badge-dot" aria-hidden="true"></span><span class="badge-label">LOW</span></span></td><td><span>—</span></td><td><span class="src-tag">Storage+Events</span></td><td>3/5 signers required</td></tr><tr class="signer-row"><td colspan="4" style="padding-left:2rem;font-size:.8rem"><span class="badge badge-info">⚪ Unchanged</span> Quorum 3 → 3 on 2022-08-21</td><td colspan="2"></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2" target="_blank" rel="noopener">0x6933…A4F2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (2,200 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2022-08-21</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xcbc616D595D38483e6AdC45C7E426f44bF230928" target="_blank" rel="noopener">0xcbc6…0928 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (1,308 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2024-03-06</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e" target="_blank" rel="noopener">0x17e0…c96e <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (2,171 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228" target="_blank" rel="noopener">0xc8dE…2228 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5</td><td><span class="badge badge-info">EOA</span></td><td><span>2024-03-05</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6e74053a3798e0fC9a9775F7995316b27f21c4D2" target="_blank" rel="noopener">0x6e74…c4D2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 3/5 —  <span class="badge badge-high">⚠️ Hot wallet (5,710 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>2025-02-08</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr></tbody></table></div>
   
   
 </div>
@@ -3611,7 +4919,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   
   <div class="role-section">
     <div class="section-label">Write Functions</div>
-    <table class="fn-table"><thead><tr><th>Function</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code class="fn-sig">send(SendParam calldata _sendParam, MessagingFee calldata _fee, address _refundAddress)</code> </td><td><span class="mut-badge mut-payable">payable</span></td><td class="fn-desc">Executes the send operation. - nativeFee: The native fee.</td></tr></tbody></table>
+    <table class="fn-table"><thead><tr><th>Function</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code class="fn-sig">send(SendParam calldata _sendParam, MessagingFee calldata _fee, address _refundAddress)</code> </td><td><span class="mut-badge mut-payable">payable</span></td><td class="fn-desc">Executes the send() operation. - nativeFee: The native fee.</td></tr></tbody></table>
   </div>
   <div class="role-section"><div class="section-label">Role Members</div><table class="members-table"><thead><tr><th>Address</th><th>Name / Type</th><th>Risk</th><th>Granted</th><th>Source</th><th>Details</th></tr></thead><tbody><tr><td><a class="addr-link" href="https://etherscan.io/address/0x1a44076050125825900e736c501f859c50fE728c" target="_blank" rel="noopener">0x1a44…728c <span class="ext-icon">↗</span></a></td><td>EndpointV2</td><td><span class="badge badge-high"><span class="badge-dot" aria-hidden="true"></span><span class="badge-label">HIGH</span></span></td><td><span>—</span></td><td><span class="src-tag">Storage only</span></td><td></td></tr></tbody></table></div>
   
@@ -3623,6 +4931,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     <code style="color:#60a5fa;font-size:.95rem">msgInspector</code>
     <span style="color:#60a5fa;font-weight:600"> ❄️ DORMANT</span>
   </div>
+  
   
   
   
@@ -3644,6 +4953,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     <code style="color:#60a5fa;font-size:.95rem">preCrime</code>
     <span style="color:#60a5fa;font-weight:600"> ❄️ DORMANT</span>
   </div>
+  
   
   
   
@@ -3690,7 +5000,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
       <div class="contract-eyebrow"><span class="contract-kind kind-dependency">Dependency contract</span><span class="contract-role-total">1 role</span></div>
       <h2>Timelock</h2>
       <div class="contract-addr"><a class="addr-link" href="https://etherscan.io/address/0xb898Ad2976b4d8f2E21521C9db16b7497825E503" target="_blank" rel="noopener">0xb898Ad2976b4d8f2E21521C9db16b7497825E503 <span class="ext-icon">↗</span></a></div>
-      <div class="dependency-note inherited-supply">💰 <strong>Inherited supply authority</strong> — holds <code>minter()</code> on <strong>SfrxUSD</strong>. Access controls on this contract gate root token supply.</div>
+      <div class="dependency-note inherited-supply">💰 <strong>Inherited supply authority</strong> — holds <code>upgradeability (TransparentUpgradeable)</code> on <strong>FraxOFTMintableAdapterUpgradeable</strong>, upstream of <code>minter()</code> on <strong>SfrxUSD</strong>. Access controls on this contract gate root token supply.</div>
     </div>
     <div class="contract-meta"></div>
   </div>
@@ -3715,7 +5025,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     <div class="section-label">Write Functions</div>
     <table class="fn-table"><thead><tr><th>Function</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code class="fn-sig">queueTransaction(address target, uint256 value, string memory signature, bytes memory data, uint256 eta)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc">// SPDX-License-Identifier: BSD-3-Clause pragma solidity ^0.8.0;</td></tr><tr><td><code class="fn-sig">cancelTransaction(address target, uint256 value, string memory signature, bytes memory data, uint256 eta)</code> </td><td><span class="mut-badge mut-write">nonpayable</span></td><td class="fn-desc"><span class="muted">—</span></td></tr><tr><td><code class="fn-sig">executeTransaction(address target, uint256 value, string memory signature, bytes memory data, uint256 eta)</code> </td><td><span class="mut-badge mut-payable">payable</span></td><td class="fn-desc"><span class="muted">—</span></td></tr></tbody></table>
   </div>
-  <div class="role-section"><div class="section-label">Role Members</div><table class="members-table"><thead><tr><th>Address</th><th>Name / Type</th><th>Risk</th><th>Granted</th><th>Source</th><th>Details</th></tr></thead><tbody><tr><td><a class="addr-link" href="https://etherscan.io/address/0xfFFffF4F3baC444b2C0ecf2A1840d018bE783937" target="_blank" rel="noopener">0xfFFf…3937 <span class="ext-icon">↗</span></a></td><td>Gnosis Safe 4/7</td><td><span class="badge badge-low"><span class="badge-dot" aria-hidden="true"></span><span class="badge-label">LOW</span></span></td><td><span>—</span></td><td><span class="src-tag">Storage only</span></td><td>4/7 signers required</td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2" target="_blank" rel="noopener">0x6933…A4F2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7 —  <span class="badge badge-high">⚠️ Hot wallet (1,993 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xcbc616D595D38483e6AdC45C7E426f44bF230928" target="_blank" rel="noopener">0xcbc6…0928 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7 —  <span class="badge badge-high">⚠️ Hot wallet (1,092 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e" target="_blank" rel="noopener">0x17e0…c96e <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7 —  <span class="badge badge-high">⚠️ Hot wallet (2,122 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228" target="_blank" rel="noopener">0xc8dE…2228 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7</td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6e74053a3798e0fC9a9775F7995316b27f21c4D2" target="_blank" rel="noopener">0x6e74…c4D2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7 —  <span class="badge badge-high">⚠️ Hot wallet (4,940 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xDf41722D7b1355dB08D4e7D0528fE9c82377Bb37" target="_blank" rel="noopener">0xDf41…Bb37 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7</td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xC6EF452b0de9E95Ccb153c2A5A7a90154aab3419" target="_blank" rel="noopener">0xC6EF…3419 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7</td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr></tbody></table></div>
+  <div class="role-section"><div class="section-label">Role Members</div><table class="members-table"><thead><tr><th>Address</th><th>Name / Type</th><th>Risk</th><th>Granted</th><th>Source</th><th>Details</th></tr></thead><tbody><tr><td><a class="addr-link" href="https://etherscan.io/address/0xfFFffF4F3baC444b2C0ecf2A1840d018bE783937" target="_blank" rel="noopener">0xfFFf…3937 <span class="ext-icon">↗</span></a></td><td>Gnosis Safe 4/7</td><td><span class="badge badge-low"><span class="badge-dot" aria-hidden="true"></span><span class="badge-label">LOW</span></span></td><td><span>—</span></td><td><span class="src-tag">Storage only</span></td><td>4/7 signers required</td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6933BCC3e96f1C4d2cb73Cb391d854b18Ab7A4F2" target="_blank" rel="noopener">0x6933…A4F2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7 —  <span class="badge badge-high">⚠️ Hot wallet (2,200 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xcbc616D595D38483e6AdC45C7E426f44bF230928" target="_blank" rel="noopener">0xcbc6…0928 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7 —  <span class="badge badge-high">⚠️ Hot wallet (1,308 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x17e06ce6914E3969f7BD37D8b2a563890cA1c96e" target="_blank" rel="noopener">0x17e0…c96e <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7 —  <span class="badge badge-high">⚠️ Hot wallet (2,171 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xc8dE9f45601DA8C76158b8CAF3E56E8A037F2228" target="_blank" rel="noopener">0xc8dE…2228 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7</td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0x6e74053a3798e0fC9a9775F7995316b27f21c4D2" target="_blank" rel="noopener">0x6e74…c4D2 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7 —  <span class="badge badge-high">⚠️ Hot wallet (5,710 txs)</span></td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xDf41722D7b1355dB08D4e7D0528fE9c82377Bb37" target="_blank" rel="noopener">0xDf41…Bb37 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7</td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr><tr class="signer-row"><td style="padding-left:2rem">↳ <a class="addr-link" href="https://etherscan.io/address/0xC6EF452b0de9E95Ccb153c2A5A7a90154aab3419" target="_blank" rel="noopener">0xC6EF…3419 <span class="ext-icon">↗</span></a></td><td>Signer of Gnosis Safe 4/7</td><td><span class="badge badge-info">EOA</span></td><td><span>—</span></td><td><span class="src-tag">Safe signer</span></td><td></td></tr></tbody></table></div>
   
   
 </div></div>
@@ -3775,7 +5085,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   
   <table class="fn-table" style="margin-top:.5rem">
     <thead><tr><th>Contract</th><th>Role</th><th>Privileged Functions</th><th>Granted</th></tr></thead>
-    <tbody><tr><td>SfrxUSD</td><td><code>upgradeability (TransparentUpgradeable)</code></td><td><code>upgradeTo(address)</code>, <code>upgradeToAndCall(address,bytes)</code></td><td><span>—</span></td></tr><tr><td>ProxyAdmin</td><td><code>owner()</code></td><td><code>upgradeAndCall(ITransparentUpgradeableProxy proxy, address implementation, bytes memory data)</code>, <code>renounceOwnership()</code>, <code>transferOwnership(address newOwner)</code></td><td><span>—</span></td></tr><tr><td>FraxOFTMintableAdapterUpgradeable</td><td><code>owner()</code></td><td><code>setInitialTotalSupply(uint32 _eid, uint256 _amount)</code>, <code>setMsgInspector(address _msgInspector)</code>, <code>setEnforcedOptions(EnforcedOptionParam[] calldata _enforcedOptions)</code>, <code>setPreCrime(address _preCrime)</code> <span class="muted">+4 more</span></td><td><span>—</span></td></tr></tbody>
+    <tbody><tr><td>SfrxUSD</td><td><code>upgradeability (TransparentUpgradeable)</code></td><td><code>upgradeTo(address)</code>, <code>upgradeToAndCall(address,bytes)</code></td><td><span>—</span></td></tr><tr><td>FraxOFTMintableAdapterUpgradeable</td><td><code>owner()</code></td><td><code>setInitialTotalSupply(uint32 _eid, uint256 _amount)</code>, <code>setAllowNegativeSupply(uint32 _eid, bool _allow)</code>, <code>setRateLimitGlobalConfig(RateLimitGlobalConfig calldata _globalConfig)</code>, <code>setDefaultRateLimitConfig(RateLimitConfig calldata _defaultConfig)</code> <span class="muted">+10 more</span></td><td><span>—</span></td></tr><tr><td>ProxyAdmin</td><td><code>owner()</code></td><td><code>upgradeAndCall(ITransparentUpgradeableProxy proxy, address implementation, bytes memory data)</code>, <code>renounceOwnership()</code>, <code>transferOwnership(address newOwner)</code></td><td><span>—</span></td></tr></tbody>
   </table>
 </div>
 <div class="conc-entry">
@@ -3788,7 +5098,7 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   
   <table class="fn-table" style="margin-top:.5rem">
     <thead><tr><th>Contract</th><th>Role</th><th>Privileged Functions</th><th>Granted</th></tr></thead>
-    <tbody><tr><td>SfrxUSD</td><td><code>timelockAddress()</code></td><td><code>addMinter(address minter_address)</code>, <code>removeMinter(address minter_address)</code>, <code>setAllPricingParams(uint256 _newPricePerShareStored, uint256 _newPricePerShareIncPerSecond, uint256 _newLastSync)</code>, <code>setPricePerShareIncPerSecond(uint256 _newPricePerShareIncPerSecond)</code> <span class="muted">+3 more</span></td><td><span>—</span></td></tr><tr><td>SfrxUSD</td><td><code>minter()</code></td><td><code>minter_burn_from(address b_address, uint256 b_amount)</code>, <code>minter_mint(address m_address, uint256 m_amount)</code></td><td><span>—</span></td></tr></tbody>
+    <tbody><tr><td>SfrxUSD</td><td><code>minter()</code></td><td><code>minter_burn_from(address b_address, uint256 b_amount)</code>, <code>minter_mint(address m_address, uint256 m_amount)</code></td><td><span>—</span></td></tr><tr><td>SfrxUSD</td><td><code>timelockAddress()</code></td><td><code>addMinter(address minter_address)</code>, <code>removeMinter(address minter_address)</code>, <code>setAllPricingParams(uint256 _newPricePerShareStored, uint256 _newPricePerShareIncPerSecond, uint256 _newLastSync)</code>, <code>setPricePerShareIncPerSecond(uint256 _newPricePerShareIncPerSecond)</code> <span class="muted">+3 more</span></td><td><span>—</span></td></tr></tbody>
   </table>
 </div>
 </div>
@@ -3804,8 +5114,8 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
 <table class="members-table" style="margin-bottom:.75rem">
   <thead><tr><th>Source</th><th>Status</th></tr></thead>
   <tbody>
-    <tr><td>OFAC SDN</td><td>✅ OFAC SDN — 97 ETH addresses, cache: 2026-06-29</td></tr>
-    <tr><td>Chainalysis</td><td>✅ Chainalysis — multi-regime (OFAC, EU, UN + 15 regimes)</td></tr>
+    <tr><td>OFAC SDN</td><td>✅ OFAC SDN — 127 ETH addresses, cache: 2026-12-21</td></tr>
+    <tr><td>Chainalysis</td><td>— <em>Chainalysis not configured</em> (no API key; add <code>--chainalysis-key</code>)</td></tr>
     <tr><td><strong>Result</strong></td>
         <td>17 addresses screened · ✅ 0 flagged</td></tr>
   </tbody>
@@ -3821,9 +5131,13 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   
 
   <div id="sec-scan-integrity">
-<div class="integrity-banner integrity-ok">
-  ✅ <strong>Scan Integrity — Clean.</strong>
-  All block ranges covered, source and ABI resolved for all contracts.
+<div class="integrity-banner integrity-warn">
+  <div class="integrity-title">🟡 Scan Integrity — 2 warning(s)</div>
+  <p>No block ranges were missed. Warnings are informational — source or ABI degraded for some contracts.</p>
+  <table class="members-table" style="margin-top:.75rem">
+    <thead><tr><th>Level</th><th>Category</th><th>Contract</th><th>Detail</th></tr></thead>
+    <tbody><tr><td><span class="badge badge-high">🟡 WARN</span></td><td><strong>NO_ABI</strong></td><td><a class="addr-link" href="https://etherscan.io/address/0x8f1B9c1fd67136D525E14D96Efb3887a33f16250" target="_blank" rel="noopener">0x8f1B…6250 <span class="ext-icon">↗</span></a></td><td>ABI unavailable (API status=0)</td></tr><tr><td><span class="badge badge-high">🟡 WARN</span></td><td><strong>NO_SOURCE</strong></td><td><a class="addr-link" href="https://etherscan.io/address/0x8f1B9c1fd67136D525E14D96Efb3887a33f16250" target="_blank" rel="noopener">0x8f1B…6250 <span class="ext-icon">↗</span></a></td><td>Contract is verified but SourceCode field is empty</td></tr></tbody>
+  </table>
 </div></div>
 
 </div>
@@ -3841,14 +5155,29 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   var linkByHash = {};
   links.forEach(function(a){ linkByHash[a.getAttribute('href').slice(1)] = a; });
 
+  // Collapsible "context" contract groups (external deps / shared infra).
+  // Clicking the group header toggles it. Labels are <div>s (not anchors), so
+  // this never interferes with the scroll-spy, which only tracks <a href="#">.
+  Array.prototype.slice.call(
+    toc.querySelectorAll('.toc-group.ctx > .toc-group-label')
+  ).forEach(function(lbl){
+    lbl.addEventListener('click', function(){
+      lbl.parentNode.classList.toggle('collapsed');
+    });
+  });
+
   var active = null;
   var sidebarScrollTimer = null;
+  var clickSuppressUntil = 0;   // suppress sidebar auto-scroll right after a nav click
   function scrollSidebarToActive(){
     // Only scrolls the .toc element itself — never the main document.
     // Called on a debounced timer (80ms after scroll stops) so rapid
     // active-link changes across short cards don't queue multiple
     // overlapping smooth scrolls. A 40px buffer prevents fiddly
     // re-scrolls when the active link is near the viewport edge.
+    // Skipped right after a nav click — the clicked link is already in view,
+    // so scrolling the sidebar too would animate both places at once.
+    if (Date.now() < clickSuppressUntil) return;
     if (!active || !linkByHash[active]) return;
     var el = linkByHash[active];
     var r = el.getBoundingClientRect();
@@ -3872,6 +5201,14 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
     if (id && linkByHash[id]) {
       var el = linkByHash[id];
       el.classList.add('active');
+
+      // If the active card lives inside a collapsed context group, open that
+      // group so the highlighted link is visible and the sidebar auto-scroll
+      // can measure its real position (fixes the "active link is hidden" case).
+      if (el.closest) {
+        var ctxGrp = el.closest('.toc-group.ctx');
+        if (ctxGrp) ctxGrp.classList.remove('collapsed');
+      }
 
       // If the matched link is a sub-section anchor nested inside a contract
       // item (e.g. "#c-0x...-roles"), also mark the parent contract's top
@@ -3954,10 +5291,21 @@ body.has-toc .page{margin-left:240px;max-width:calc(1280px + 240px)}
   }, {passive: true});
   updateActive();
 
-  // Close mobile drawer after navigation.
+  // Nav-link click: jump straight to the target (instant, no smooth body-scroll)
+  // and DON'T auto-scroll the sidebar — the clicked link is already in view, so
+  // animating both places reads as busy. Instant placement is cleaner for a TOC.
   toc.addEventListener('click', function(ev){
-    var a = ev.target.closest('a');
+    var a = ev.target.closest('a[href^="#"]');
     if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var target = document.getElementById(id);
+    if (target) {
+      ev.preventDefault();
+      clickSuppressUntil = Date.now() + 500;   // skip sidebar auto-scroll briefly
+      target.scrollIntoView({behavior: 'instant', block: 'start'});
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+      setActive(id);
+    }
     if (window.innerWidth <= 1100) toc.classList.remove('open');
   });
 

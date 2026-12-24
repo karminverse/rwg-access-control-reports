@@ -13,7 +13,7 @@
 | ERC-4626 Vault | ✅ Underlying: `0x9F4330700a36B29952869fac9b33f45EEdd8A3d8` |
 | Control Surface | ⚠️ Hybrid — 1 off-chain dependency (redemption) |
 | Scan Integrity | ✅ No issues detected |
-| Report Date | 2026-09-14 05:01 UTC |
+| Report Date | 2026-12-21 18:37 UTC |
 
 ### Surface Summary
 
@@ -22,14 +22,17 @@
 | Contracts | 15 |
 | Role slots | 79 |
 | Privileged Fns | 140 |
-| EOA Holders | 1 ⚠️ |
-| Critical Roles | 1 ⚠️ |
+| EOA Holders | 0 |
+| Critical Roles | 0 |
 
 ## Changes Since Last Scan
 
-> Comparing **2026-09-14T00:34:40Z** (block 25972084) → **2026-09-14T05:00:19Z** (block 25973411).
+> Comparing **2026-12-14T19:44:39Z** (block 26630618) → **2026-12-21T18:35:55Z** (block 26680493).
 
-> ✅ No changes to roles, parameters, contracts, or findings.
+### Oracle surface
+- 🔮 **12. yBOLD allocation target, WETH strategy** changed: `24.00%` → `34.22%`
+- 🔮 **13. yBOLD allocation target, wstETH strategy** changed: `56.93%` → `33.41%`
+- 🔮 **14. yBOLD allocation target, rETH strategy** changed: `19.07%` → `32.37%`
 
 
 ## 📋 Protocol Context
@@ -90,9 +93,9 @@
 
 | # | Market | Name | Withdrawable BOLD | Share of yBOLD | Stability Pool | % of Stability Pool | Branch debt | Share of Liquity debt | Collateral to claim | Collateral in auction | Max debt | Auction floor (bps) | Loss limit (bps) | Keeper gas cap (gwei) | Branch shutdown |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | [`0xc5e7...5b75`](https://etherscan.io/address/0xc5e7D3F76a03006540f17668A0267C668FFb5b75) | Liquity V2 WETH Stability Pool | 3.7M | 58.8% | 7.7M | 47.4% | 11.3M | 32.9% | none | none | 10.00B | 9,500 | 0 | 200 | live |
-| 1 | [`0x3589...49a5`](https://etherscan.io/address/0x3589b93CaDb464b6E1974Cc9fc0c9be698Ee49a5) | Liquity V2 wstETH Stability Pool | 394,429 | 6.3% | 6.1M | 6.5% | 19.0M | 55.0% | none | none | 10.00B | 9,500 | 0 | 200 | live |
-| 2 | [`0x6ED5...9005`](https://etherscan.io/address/0x6ED566B76838A08d04cBd6323231B08a2eC69005) | Liquity V2 rETH Stability Pool | 2.2M | 34.9% | 4.7M | 46.6% | 4.2M | 12.1% | none | none | 10.00B | 9,500 | 0 | 200 | live |
+| 0 | [`0xc5e7...5b75`](https://etherscan.io/address/0xc5e7D3F76a03006540f17668A0267C668FFb5b75) | Liquity V2 WETH Stability Pool | 3.2M | 36.2% | 4.5M | 72.7% | 5.1M | 26.5% | none | none | 10.00B | 9,500 | 0 | 200 | live |
+| 1 | [`0x3589...49a5`](https://etherscan.io/address/0x3589b93CaDb464b6E1974Cc9fc0c9be698Ee49a5) | Liquity V2 wstETH Stability Pool | 3.5M | 38.9% | 5.1M | 68.5% | 10.2M | 53.3% | none | none | 10.00B | 9,500 | 0 | 200 | live |
+| 2 | [`0x6ED5...9005`](https://etherscan.io/address/0x6ED566B76838A08d04cBd6323231B08a2eC69005) | Liquity V2 rETH Stability Pool | 2.2M | 24.9% | 2.8M | 78.4% | 3.9M | 20.2% | none | none | 10.00B | 9,500 | 0 | 200 | live |
 
 <strong>Reading this table</strong>
 
@@ -129,11 +132,11 @@
 | 7. yBOLD share price (below 1.0 means a booked loss) | `1.000000` | no setter; moves only when a report books a loss or refills one | on report |
 | 8. Curve BOLD/USDC EMA time (a 10 minute half-life) | `14m 26s` | Curve factory admin, the Curve DAO Ownership Agent, through set_ma_exp_time | Curve DAO vote |
 | 9. Curve BOLD/USDC D oracle time | `17h 18m 44s` | Curve DAO Ownership Agent, set together with row 8 | Curve DAO vote |
-| 10. Curve EMA price of USDC in BOLD (BOLD in USD is the inverse; live, not tracked) | `1.001703` | market; rows 8 and 9 set how fast it follows the pool | live |
+| 10. Curve EMA price of USDC in BOLD (BOLD in USD is the inverse; live, not tracked) | `0.986480` | market; rows 8 and 9 set how fast it follows the pool | live |
 | 11. Yearn 6/9 Safe SnapShotExecutor pending proposals (0 = none) | `0` | its oracle proposes; the 6/9 Safe executes 3 days later | 3 days |
-| 12. yBOLD allocation target, WETH strategy | `56.46%` | DebtAllocator manager: the DebtOptimizerApplicator, run by Yearn's keeper bot EOA; the 3/8 Safe can remove it | immediate |
-| 13. yBOLD allocation target, wstETH strategy | `6.68%` | DebtAllocator manager: the DebtOptimizerApplicator, run by Yearn's keeper bot EOA; the 3/8 Safe can remove it | immediate |
-| 14. yBOLD allocation target, rETH strategy | `36.86%` | DebtAllocator manager: the DebtOptimizerApplicator, run by Yearn's keeper bot EOA; the 3/8 Safe can remove it | immediate |
+| 12. yBOLD allocation target, WETH strategy | `34.22%` | DebtAllocator manager: the DebtOptimizerApplicator, run by Yearn's keeper bot EOA; the 3/8 Safe can remove it | immediate |
+| 13. yBOLD allocation target, wstETH strategy | `33.41%` | DebtAllocator manager: the DebtOptimizerApplicator, run by Yearn's keeper bot EOA; the 3/8 Safe can remove it | immediate |
+| 14. yBOLD allocation target, rETH strategy | `32.37%` | DebtAllocator manager: the DebtOptimizerApplicator, run by Yearn's keeper bot EOA; the 3/8 Safe can remove it | immediate |
 
 </details>
 
@@ -160,9 +163,10 @@
     - *Impact:* A Stability Pool loss only reaches the share price once management lets a loss report through. Until then the price stays at its last value, so holders who exit first receive full value and the shortfall falls on those who remain. The check also holds reports for a short while after every ordinary liquidation, until the auction sells the collateral, so lifting it to book a real loss would book those temporary dips too.
 - **4. `setFeeRecipient(address) / removeVault(address)`** 🟡 on [**yBOLD Accountant (0x53acEBB9470Cfc9D231075154f5dcF1586A4c6fa)**](#c-0x53acebb9470cfc9d231075154f5dcf1586a4c6fa)
     - *Role gate:* feeManager(): Yearn 3/8 Safe, one transaction, no delay. The role itself moves in two steps, also with no delay.
-    - *Live current value (as of block 22,569,925):* `0x23346B04a7f55b8760E5860AA5A77383D63491cD`
-    - *Recorded changes:* 1 historical event(s); last setter `0x285E3b1E82f74A99D07D2aD25e159E75382bB43B`
-    - *Profile-declared value (verified at block 25,970,490):* `the fee recipient is ysyBOLD`
+    - *Live current value (as of block 26,448,914):* `0x23346B04a7f55b8760E5860AA5A77383D63491cD`
+    - *Recorded changes:* 3 historical event(s); last setter `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7`
+    - *⚠️ Stale profile-declared value (verified at block 25,970,490):* `the fee recipient is ysyBOLD`
+      *On-chain state advanced 478,424 blocks past the verification point; refresh per /debrief §9d.*
     - *Threshold:* Any non-zero recipient; removal of yBOLD, or a vault config that rejects yBOLD's reports, at any time.
     - *Impact:* All of yBOLD's gains are paid as fees to this contract's recipient, which today is ysyBOLD, and that is the only source of ysyBOLD's yield. Changing the recipient redirects future yield and the fees not yet collected, and makes ysyBOLD's own report fail until it is set back. Removing yBOLD, or a config that rejects its reports, stops yield and loss accounting. None of these touches the yBOLD that ysyBOLD already holds, and exits keep working.
 - **5. `set_accountant(address)`** 🔴 on [**yBOLD (0x9F4330700a36B29952869fac9b33f45EEdd8A3d8)**](#c-0x9f4330700a36b29952869fac9b33f45eedd8a3d8)
@@ -245,7 +249,6 @@
 
 ### 🟠 HIGH (27)
 
-- 🟠 [**Observed: EOA holds `executor()` on TimelockExecutor**](#c-0xf8f60bf9456a6e0141149db2dd6f02c60da5779b) — `0x1b5f15DCb82d25f91c65b53CEe151E8b9fBdD271` (EOA) — single key controls privileged functions. Assess custody and intent.
 
 <details>
 <summary>💰 **Observed: 7 role(s) with supply-altering capability** — Supply-altering surface — assess each holder's custody and governance. Expand for all roles (each links to its contract card).</summary>
@@ -269,7 +272,7 @@
 
 </details>
 
-- 🔗 [**Observed: supply authority chain on GnosisSafe**](#c-0x23346b04a7f55b8760e5860aa5a77383d63491cd) — Chain: LV2SPStakerStrategy → `management()` → GnosisSafe. Controlled by: `Safe Owners (3/8 required)`. Assess custody — compromise of this chain could affect root token supply.
+- 🔗 [**Observed: supply authority chain on GnosisSafe**](#c-0x23346b04a7f55b8760e5860aa5a77383d63491cd) — Chain: LV2SPStakerStrategy → `management()` → GnosisSafe. Controlled by: `Safe Owners (3/6 required)`. Assess custody — compromise of this chain could affect root token supply.
 - 🔗 [**Observed: supply authority chain on DebtAllocator**](#c-0x1e9eb053228b1156831759401de0e115356b8671) — Chain: Yearn V3 Vault → `REPORTING_MANAGER` → DebtAllocator. Controlled by: `governance()`. Assess custody — compromise of this chain could affect root token supply.
 
 <details>
@@ -285,17 +288,22 @@
 
 
 <details>
-<summary>🔄 **5 volatile parameter(s) observed across 2 contract(s) (≥5 historical changes each)** — Operational tempo signal — high-velocity setters indicate active governance maintenance, oracle keepers, or routinely-tuned risk parameters. Expand to review each parameter's change count and current value; assess against the protocol's stated intent.</summary>
+<summary>🔄 **6 volatile parameter(s) observed across 3 contract(s) (≥5 historical changes each)** — Operational tempo signal — high-velocity setters indicate active governance maintenance, oracle keepers, or routinely-tuned risk parameters. Expand to review each parameter's change count and current value; assess against the protocol's stated intent.</summary>
 
+- 🔄 [**Observed: volatile parameter `keepers` on yHaaSRelayer**](#c-0x604e586f17ce106b64185a7a0d2c1da5bace711e) — `setKeeper(address _address, bool _allowed)` changed 7 times. Current value: 5 keys · 1 true (0x1638...0ff7) — full per-key breakdown in the Permissioned Parameters table on yHaaSRelayer. Assess change pattern.
 - 🔄 [**Observed: volatile parameter `process_report` on Yearn V3 Vault**](#c-0x9f4330700a36b29952869fac9b33f45eedd8a3d8) — `process_report(address strategy)` changed 1189 times. Current value: ``. Assess change pattern.
 - 🔄 [**Observed: volatile parameter `minimumChange` on DebtAllocator**](#c-0x1e9eb053228b1156831759401de0e115356b8671) — `setMinimumChange(address _vault, uint256 _minimumChange)` changed 33 times. Current value: 33 markets · highest 50k (yvDAI-1 (Yearn V3 Vault)) · <1M ×32 — full per-key breakdown in the Permissioned Parameters table on DebtAllocator. Assess change pattern.
-- 🔄 [**Observed: volatile parameter `managers` on DebtAllocator**](#c-0x1e9eb053228b1156831759401de0e115356b8671) — `setManager(address _address, bool _allowed)` changed 5 times. Current value: 5 keys · 2 true (DebtAllocatorKeeper, DebtOptimizerApplicator) — full per-key breakdown in the Permissioned Parameters table on DebtAllocator. Assess change pattern.
+- 🔄 [**Observed: volatile parameter `managers` on DebtAllocator**](#c-0x1e9eb053228b1156831759401de0e115356b8671) — `setManager(address _address, bool _allowed)` changed 6 times. Current value: 5 keys · 1 true (DebtOptimizerApplicator) — full per-key breakdown in the Permissioned Parameters table on DebtAllocator. Assess change pattern.
 - 🔄 [**Observed: volatile parameter `maxAcceptableBaseFee` on DebtAllocator**](#c-0x1e9eb053228b1156831759401de0e115356b8671) — `setMaxAcceptableBaseFee(uint256 _maxAcceptableBaseFee)` changed 5 times. Current value: `2500000000`. Assess change pattern.
-- 🔄 [**Observed: volatile parameter `keepers` on DebtAllocator**](#c-0x1e9eb053228b1156831759401de0e115356b8671) — `setKeeper(address _address, bool _allowed)` changed 5 times. Current value: 6 keys · 4 true — full per-key breakdown in the Permissioned Parameters table on DebtAllocator. Assess change pattern.
+- 🔄 [**Observed: volatile parameter `keepers` on DebtAllocator**](#c-0x1e9eb053228b1156831759401de0e115356b8671) — `setKeeper(address _address, bool _allowed)` changed 6 times. Current value: 6 keys · 3 true (0x1638...0ff7, yHaaSRelayer, DebtOptimizerApplicator) — full per-key breakdown in the Permissioned Parameters table on DebtAllocator. Assess change pattern.
 
 </details>
 
 - 🌐 [**Observed: 1 off-chain control dependency (redemption)**](#sec-off-chain-deps) — Asset has 1 control surface(s) that extend beyond on-chain observability. See the 🌐 Off-Chain Dependencies section for each kind, the on-chain signal the analyst can monitor, the off-chain dependency it relies on, and the recovery path if the off-chain piece fails. Cross-reference against the protocol's stated trust model.
+
+### 🟡 MEDIUM (1)
+
+- 🟡 [**Stale profile narrative: critical lever `setFeeRecipient(address) / removeVault(address)` on yBOLD Accountant (0x53acEBB9470Cfc9D231075154f5dcF1586A4c6fa)**](#c-0x53acebb9470cfc9d231075154f5dcf1586a4c6fa) — Profile `current_value` text was last verified at block 25,970,490; on-chain state has advanced to block 26,448,914 (478,424 blocks later). The lever has 3 total recorded change(s) across bound ParamState(s). Refresh the `current_value` field in the profile and bump `reviewed_at_block` to the current scan tip during /debrief §9d.
 
 </details>
 
@@ -342,20 +350,18 @@
 
 | Address | Name / Type | Risk | Granted | Source | Details |
 |---|---|---|---|---|---|
-| `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+| `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 
-**Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+**Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 | Signer | Type | Owner Since | Notes |
 |---|---|---|---|
 | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-| `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-| `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-| `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+| `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 **Quorum history:**
   - 2021-04-14: 🔴 decreased 3 → 1
@@ -385,20 +391,18 @@
 
 | Address | Name / Type | Granted | Source | Details |
 |---|---|---|---|---|
-| `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | — | Storage only | 3/8 signers |
+| `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | — | Storage only | 3/6 signers |
 
-**Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+**Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 | Signer | Type | Owner Since | Notes |
 |---|---|---|---|
 | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-| `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-| `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-| `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+| `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 **Quorum history:**
   - 2021-04-14: 🔴 decreased 3 → 1
@@ -452,14 +456,14 @@
 | Gated by | `management()` |
 | Tags | — |
 | Last changed | 2025-05-26 |
-| Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+| Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 | Total changes | 1 |
 
 **Recent changes:**
 
 | # | Value | Set By | Date |
 |---|---|---|---|
-| 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-05-26 |
+| 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-05-26 |
 
 **`keeper`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)* 🔴 **SILENT** *(no event)*
 
@@ -512,14 +516,14 @@
 | Gated by | `management()` |
 | Tags | — |
 | Last changed | 2025-05-27 |
-| Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+| Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 | Total changes | 2 |
 
 **Recent changes:**
 
 | # | Value | Set By | Date |
 |---|---|---|---|
-| 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-05-27 |
+| 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-05-27 |
 | 2 | `0x285E3b1E82f74A99D07D2aD25e159E75382bB43B` | `0x285E...B43B` | 2025-05-26 |
 
 **`performanceFee`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)*
@@ -553,7 +557,7 @@
 | # | Value | Set By | Date |
 |---|---|---|---|
 | 1 | `0x5A74Cb32D36f2f517DB6f7b0A0591e09b22cDE69` | `0x5A74...DE69` (Accountant) | 2025-06-23 |
-| 2 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-05-26 |
+| 2 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-05-26 |
 
 **`profitLimitRatio`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)* 🔴 **SILENT** *(no event)*
 
@@ -575,21 +579,22 @@
 
 | Field | Value |
 |---|---|
-| Current Value | `259200` |
+| Current Value | `7776000` |
 | Setter | `setProfitMaxUnlockTime(uint256 _profitMaxUnlockTime)` |
 | Gated by | `management()` |
 | Tags | `SUPPLY` |
-| Last changed | 2026-02-23 |
-| Changed by | `0x1b5f...D271` (EOA) |
-| Total changes | 3 |
+| Last changed | 2026-12-05 |
+| Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
+| Total changes | 4 |
 
 **Recent changes:**
 
 | # | Value | Set By | Date |
 |---|---|---|---|
-| 1 | `259200` | `0x1b5f...D271` (EOA) | 2026-02-23 |
-| 2 | `86400` | `0x1b5f...D271` (EOA) | 2025-06-05 |
-| 3 | `_profitMaxUnlockTime=259200` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-06-02 |
+| 1 | `_profitMaxUnlockTime=7776000` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-12-05 |
+| 2 | `259200` | `0x1b5f...D271` | 2026-02-23 |
+| 3 | `86400` | `0x1b5f...D271` | 2025-06-05 |
+| 4 | `_profitMaxUnlockTime=259200` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-06-02 |
 
 ---
 <a id="c-0x53acebb9470cfc9d231075154f5dcf1586a4c6fa"></a>
@@ -616,20 +621,18 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -647,20 +650,18 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Events only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Events only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -713,21 +714,25 @@
 
 > **`feeRecipient`**
 
+> > ⚠️ **Over-counted history** — the 3 retained history rows resolve to only 2 distinct transaction(s), so some rows are duplicate records of the same call. Treat the change count as an upper bound.
+
 > | Field | Value |
 > |---|---|
 > | Current Value | `0x23346B04a7f55b8760E5860AA5A77383D63491cD` |
 > | Setter | `setFeeRecipient(address newFeeRecipient)` |
 > | Gated by | `feeManager()` |
 > | Tags | `CONFIG` |
-> | Last changed | 2025-05-26 |
-> | Changed by | `0x285E...B43B` |
-> | Total changes | 1 |
+> | Last changed | 2026-11-19 |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
+> | Total changes | 3 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `0x285E3b1E82f74A99D07D2aD25e159E75382bB43B` | `0x285E...B43B` | 2025-05-26 |
+> | 1 | `newFeeRecipient=0x23346B04a7f55b8760E5860AA5A77383D63491cD` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-11-19 |
+> | 2 | `newFeeRecipient=0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-11-19 |
+> | 3 | `0x285E3b1E82f74A99D07D2aD25e159E75382bB43B` | `0x285E...B43B` | 2025-05-26 |
 
 > **`futureFeeManager`**
 
@@ -738,14 +743,14 @@
 > | Gated by | `feeManager()` |
 > | Tags | — |
 > | Last changed | 2025-06-02 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 > | Total changes | 1 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-06-02 |
+> | 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-06-02 |
 
 > **`maxLoss`** ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
 
@@ -801,20 +806,18 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -842,20 +845,18 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -886,32 +887,38 @@
 > |---|---|---|---|
 > | 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x6Ba1...4D56` | 2024-10-19 |
 
-> **`keepers`** *(per-asset)*
+> **`keepers`** *(per-asset)* 🔄 **ACTIVE** (7 changes)
+
+> > ⚠️ **Over-counted history** — the 5 retained history rows resolve to only 4 distinct transaction(s), so some rows are duplicate records of the same call. Treat the change count as an upper bound.
+
+> > ⚠️ This parameter has been changed **7 times** — monitor for unexpected modifications.
 
 > | Asset | Current Value |
 > |---|---|
 > | EOA `0x0A4d...eD1B` | `False` |
-> | Gnosis Safe 3/8 `0x1638...0ff7` | `True` |
-> | EOA `0x2831...7961` | `True` |
-> | EOA `0x420A...e0Fa` | `True` |
+> | EOA `0x0eCc...18b0` | `False` |
+> | Gnosis Safe 3/6 `0x1638...0ff7` | `True` |
+> | EOA `0x2831...7961` | `False` |
+> | EOA `0x420A...e0Fa` | `False` |
 
 > | Field | Value |
 > |---|---|
 > | Setter | `setKeeper(address _address, bool _allowed)` |
-> | Gated by | `owner(), governance()` |
+> | Gated by | `governance(), owner()` |
 > | Tags | — |
-> | Last changed | 2026-01-31 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
-> | Total changes | 4 |
+> | Last changed | 2026-11-02 |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
+> | Total changes | 7 🔄 |
 
-> **Recent changes:**
+> **Recent changes (showing last 5 of 7):**
 
 > | # | Asset | Value | Set By | Date |
 > |---|---|---|---|---|
-> | 1 | EOA | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2026-01-31 |
-> | 2 | EOA | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-05-08 |
-> | 3 | Gnosis Safe 3/8 | `True` | `0x6Ba1...4D56` | 2024-03-21 |
-> | 4 | EOA | `True` | `0x6Ba1...4D56` | 2024-03-21 |
+> | 1 | EOA | `_allowed=False` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-11-02 |
+> | 2 | EOA | `_allowed=False` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-10-15 |
+> | 3 | EOA | `_allowed=False` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-10-15 |
+> | 4 | EOA | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-01-31 |
+> | 5 | EOA | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-05-08 |
 
 > **`owner`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)* 🔴 **SILENT** *(no event)*
 
@@ -923,7 +930,7 @@
 > |---|---|
 > | Current Value | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` |
 > | Setter | `setOwner(address _owner)` |
-> | Gated by | `owner(), governance()` |
+> | Gated by | `governance(), owner()` |
 > | Tags | — |
 > | Last changed | — |
 > | Changed by | — |
@@ -953,20 +960,18 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -984,20 +989,18 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Events only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Events only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -1055,14 +1058,14 @@
 > | Gated by | `feeManager()` |
 > | Tags | — |
 > | Last changed | 2024-10-29 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 > | Total changes | 2 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-29 |
+> | 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-10-29 |
 > | 2 | `0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52` | `0xFEB4...ff52` (Gnosis Safe 6/9) | 2024-03-08 |
 
 > **`MANAGEMENT_FEE_THRESHOLD`** 🔒 **IMMUTABLE**
@@ -1131,15 +1134,15 @@
 > | Gated by | `feeManager()` |
 > | Tags | `SUPPLY` |
 > | Last called | 2025-10-30 |
-> | Called by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+> | Called by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 > | Total calls | 2 |
 
 > **Recent changes:**
 
 > | # | Asset | Value | Set By | Date |
 > |---|---|---|---|---|
-> | 1 | ysyBOLD (LV2SPStakerStrategy) | `amount=13583824071157089229578 (13,583.824071e18)` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-10-30 |
-> | 2 | yvUSDS-1 (Yearn V3 Vault) | `amount=7681235092811358424066 (7,681.235093e18)` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-08-14 |
+> | 1 | ysyBOLD (LV2SPStakerStrategy) | `amount=13583824071157089229578 (13,583.824071e18)` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-10-30 |
+> | 2 | yvUSDS-1 (Yearn V3 Vault) | `amount=7681235092811358424066 (7,681.235093e18)` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-08-14 |
 
 ---
 <a id="c-0x9f4330700a36b29952869fac9b33f45eedd8a3d8"></a>
@@ -1162,21 +1165,19 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 > | `0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52` | [↳ Gnosis Safe 6/9](#c-0xfeb4acf3df3cdea7399794d0869ef76a6efaff52) | 🟢 LOW | — | Storage only | 6/9 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -1191,10 +1192,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1220,23 +1221,21 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 > | `0x1e9eB053228B1156831759401dE0E115356b8671` | [↳ DebtAllocator](#c-0x1e9eb053228b1156831759401de0e115356b8671) | 🟠 HIGH | — | Storage only |  |
 > | `0x604e586F17cE106B64185A7a0d2c1Da5bAce711E` | [↳ yHaaSRelayer](#c-0x604e586f17ce106b64185a7a0d2c1da5bace711e) | 🟠 HIGH | — | Storage only |  |
 > | `0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52` | [↳ Gnosis Safe 6/9](#c-0xfeb4acf3df3cdea7399794d0869ef76a6efaff52) | 🟢 LOW | — | Storage only | 6/9 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -1251,10 +1250,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1322,22 +1321,20 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 > | `0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52` | [↳ Gnosis Safe 6/9](#c-0xfeb4acf3df3cdea7399794d0869ef76a6efaff52) | 🟢 LOW | — | Storage only | 6/9 signers |
 > | `0xe5e2Baf96198c56380dDD5E992D7d1ADa0e989c0` | [↳ Gnosis Safe 4/7](#c-0xe5e2baf96198c56380ddd5e992d7d1ada0e989c0) | 🟢 LOW | — | Storage only | 4/7 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -1352,10 +1349,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1375,11 +1372,11 @@
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x895690eC66b20c03ACC49b43d381A2D1dD423d52` | EOA | 2025-05-09 | EOA |
-> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,075 txs) | 2025-05-09 | EOA |
+> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,446 txs) | 2025-05-09 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2024-11-04 | EOA |
 > | `0x2C2dc95F8C8060a7e3B354c1B9540881AEa1613C` | EOA | 2024-11-04 | EOA |
-> | `0xF53D1fB2EeD22Cf1E8f7E90Da7f1CAe88344065F` | EOA | 2024-11-04 | EOA |
-> | `0xB865AAf1f9f60630934739595f183C4900f65ed9` | EOA | 2024-11-04 | EOA |
+> | `0x5c1b2793961A3944f550693705E63D9846C93823` | EOA | 2026-10-23 | EOA |
+> | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-10-23 | EOA |
 > | `0x80c9aC867b2D36B7e8D74646E074c460a008C0cb` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | — | EOA |
 
 > **Quorum history:**
@@ -1426,23 +1423,21 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 > | `0x1e9eB053228B1156831759401dE0E115356b8671` | [↳ DebtAllocator](#c-0x1e9eb053228b1156831759401de0e115356b8671) | 🟠 HIGH | — | Storage only |  |
 > | `0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52` | [↳ Gnosis Safe 6/9](#c-0xfeb4acf3df3cdea7399794d0869ef76a6efaff52) | 🟢 LOW | — | Storage only | 6/9 signers |
 > | `0xe5e2Baf96198c56380dDD5E992D7d1ADa0e989c0` | [↳ Gnosis Safe 4/7](#c-0xe5e2baf96198c56380ddd5e992d7d1ada0e989c0) | 🟢 LOW | — | Storage only | 4/7 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -1457,10 +1452,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1480,11 +1475,11 @@
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x895690eC66b20c03ACC49b43d381A2D1dD423d52` | EOA | 2025-05-09 | EOA |
-> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,075 txs) | 2025-05-09 | EOA |
+> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,446 txs) | 2025-05-09 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2024-11-04 | EOA |
 > | `0x2C2dc95F8C8060a7e3B354c1B9540881AEa1613C` | EOA | 2024-11-04 | EOA |
-> | `0xF53D1fB2EeD22Cf1E8f7E90Da7f1CAe88344065F` | EOA | 2024-11-04 | EOA |
-> | `0xB865AAf1f9f60630934739595f183C4900f65ed9` | EOA | 2024-11-04 | EOA |
+> | `0x5c1b2793961A3944f550693705E63D9846C93823` | EOA | 2026-10-23 | EOA |
+> | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-10-23 | EOA |
 > | `0x80c9aC867b2D36B7e8D74646E074c460a008C0cb` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | — | EOA |
 
 > **Quorum history:**
@@ -1501,21 +1496,19 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 > | `0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52` | [↳ Gnosis Safe 6/9](#c-0xfeb4acf3df3cdea7399794d0869ef76a6efaff52) | 🟢 LOW | — | Storage only | 6/9 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -1530,10 +1523,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1559,21 +1552,19 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 > | `0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52` | [↳ Gnosis Safe 6/9](#c-0xfeb4acf3df3cdea7399794d0869ef76a6efaff52) | 🟢 LOW | — | Storage only | 6/9 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -1588,10 +1579,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1628,10 +1619,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1669,10 +1660,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1692,11 +1683,11 @@
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x895690eC66b20c03ACC49b43d381A2D1dD423d52` | EOA | 2025-05-09 | EOA |
-> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,075 txs) | 2025-05-09 | EOA |
+> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,446 txs) | 2025-05-09 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2024-11-04 | EOA |
 > | `0x2C2dc95F8C8060a7e3B354c1B9540881AEa1613C` | EOA | 2024-11-04 | EOA |
-> | `0xF53D1fB2EeD22Cf1E8f7E90Da7f1CAe88344065F` | EOA | 2024-11-04 | EOA |
-> | `0xB865AAf1f9f60630934739595f183C4900f65ed9` | EOA | 2024-11-04 | EOA |
+> | `0x5c1b2793961A3944f550693705E63D9846C93823` | EOA | 2026-10-23 | EOA |
+> | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-10-23 | EOA |
 > | `0x80c9aC867b2D36B7e8D74646E074c460a008C0cb` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | — | EOA |
 
 > **Quorum history:**
@@ -1721,10 +1712,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1750,21 +1741,19 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 > | `0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52` | [↳ Gnosis Safe 6/9](#c-0xfeb4acf3df3cdea7399794d0869ef76a6efaff52) | 🟢 LOW | — | Storage only | 6/9 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -1779,10 +1768,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1807,22 +1796,20 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 > | `0x88Ba032be87d5EF1fbE87336B7090767F367BF73` | [↳ TimelockController (7d)](#c-0x88ba032be87d5ef1fbe87336b7090767f367bf73) | 🟢 LOW | — | Storage only | 7d delay (⚠ changed 2x) |
 > | `0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52` | [↳ Gnosis Safe 6/9](#c-0xfeb4acf3df3cdea7399794d0869ef76a6efaff52) | 🟢 LOW | — | Storage only | 6/9 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -1840,10 +1827,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1876,10 +1863,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -1978,14 +1965,14 @@
 > | Gated by | `DEPOSIT_LIMIT_MANAGER` |
 > | Tags | — |
 > | Last changed | 2025-08-24 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 > | Total changes | 1 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `deposit_limit_module=0x746C238E34a6dBFE1d35d50471467Bd7Bf898f62 · override=True` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-08-24 |
+> | 1 | `deposit_limit_module=0x746C238E34a6dBFE1d35d50471467Bd7Bf898f62 · override=True` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-08-24 |
 
 > **`minimum_total_idle`** ❄️ **DORMANT**
 
@@ -2096,15 +2083,16 @@
 > | Setter | `process_report(address strategy)` |
 > | Gated by | `REPORTING_MANAGER` |
 > | Tags | `SUPPLY` |
-> | Last called | 2025-10-11 |
-> | Called by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+> | Last called | 2026-12-05 |
+> | Called by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 > | Total calls | 1189 🔄 |
 
-> **Recent changes (showing last 1 of 1189):**
+> **Recent changes (showing last 2 of 1189):**
 
 > | # | Asset | Value | Set By | Date |
 > |---|---|---|---|---|
-> | 1 | Liquity V2 wstETH Stability Pool | `(Safe-mediated)` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-10-11 |
+> | 1 | ysBOLD (LiquityV2SPStrategy) | `(Safe-mediated)` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-12-05 |
+> | 2 | Liquity V2 wstETH Stability Pool | `(Safe-mediated)` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-10-11 |
 
 ---
 <a id="c-0xb3bd6b2e61753c311efbcf0111f75d29706d9a41"></a>
@@ -2114,7 +2102,7 @@
 
 > > ⚡ **Inherited authority** [CONFIG] — via `role_manager()` on **Yearn V3 Vault**
 
-> 🔒 **Immutable References:** `chad()` → Gnosis Safe 6/9, `getSecurity()` → Gnosis Safe 4/7, `getAccountant()` → Accountant, `getDaddy()` → Gnosis Safe 6/9, `getDebtAllocator()` → DebtAllocator, `getKeeper()` → yHaaSRelayer, `getStrategyManager()` → TimelockController (7d), `getRegistry()` → Registry, `getBrain()` → Gnosis Safe 3/8
+> 🔒 **Immutable References:** `getKeeper()` → yHaaSRelayer, `getDebtAllocator()` → DebtAllocator, `getDaddy()` → Gnosis Safe 6/9, `getStrategyManager()` → TimelockController (7d), `getRegistry()` → Registry, `chad()` → Gnosis Safe 6/9, `getSecurity()` → Gnosis Safe 4/7, `getBrain()` → Gnosis Safe 3/6, `getAccountant()` → Accountant
 
 ### > 🟢 `governance()`
 
@@ -2169,21 +2157,19 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | 2026-03-12 | Events only · hasRole ✓ | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | 2026-03-12 | Events only · hasRole ✓ | 3/6 signers |
 > | `0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52` | [↳ Gnosis Safe 6/9](#c-0xfeb4acf3df3cdea7399794d0869ef76a6efaff52) | 🟢 LOW | 2026-01-15 | Events only · hasRole ✓ | 6/9 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -2198,10 +2184,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -2237,10 +2223,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -2275,10 +2261,10 @@
 > |---|---|---|---|
 > | `0xf5D3dbda5F41A0E26D71B948e29522398e71cFaE` | EOA | 2022-06-21 | EOA |
 > | `0xeA6c0837fef621E77329f85820F503cA09f2B3a9` | EOA | 2025-05-03 | EOA |
-> | `0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6` | EOA | 2020-08-27 | EOA |
+> | `0x383965940c950008a4B67BfaA477Fdf6AC91a7F7` | EOA | 2026-11-16 | EOA |
 > | `0x2B888954421b424C5D3D9Ce9bB67c9bD47537d12` | EOA | 2022-06-24 | EOA |
 > | `0xFe45baf0F18c207152A807c1b05926583CFE2e4b` | EOA | 2024-10-21 | EOA |
-> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,796 txs) | 2024-10-20 | EOA |
+> | `0x962228a90eaC69238c7D1F216d80037e61eA9255` | EOA ⚠️ Hot wallet (1,853 txs) | 2024-10-20 | EOA |
 > | `0x70aF5a3368606c6557D2B3ce2EEC8796B914EAa3` | EOA | 2026-01-20 | EOA |
 > | `0x5Db9926c93085a92F14A85daBF6FF27b07362Cae` | EOA | 2025-05-03 | EOA |
 > | `0x700F1a984C962b447CcDb95c4c2D8074C65098a3` | EOA | 2024-12-17 | EOA |
@@ -2333,20 +2319,18 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -2375,46 +2359,48 @@
 > | Gated by | `governance()` |
 > | Tags | — |
 > | Last changed | 2024-10-17 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 > | Total changes | 1 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `_baseFeeProvider=0xe0514dD71cfdC30147e76f65C30bdF60bfD437C3` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-17 |
+> | 1 | `_baseFeeProvider=0xe0514dD71cfdC30147e76f65C30bdF60bfD437C3` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-10-17 |
 
 > **`isPaused`** *(per-asset)*
 
 > | Asset | Current Value |
 > |---|---|
 > | sUSDaf (Yearn V3 Vault) `0x89E9...5317` | `True` |
+> | yvSKY-1 (Yearn V3 Vault) `0xaF71...54D4` | `True` |
 
 > | Field | Value |
 > |---|---|
 > | Setter | `setPaused(address _vault, bool _status)` |
 > | Gated by | `governance()` |
 > | Tags | `PAUSE` |
-> | Last changed | 2026-05-01 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
-> | Total changes | 1 |
+> | Last changed | 2026-10-29 |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
+> | Total changes | 2 |
 
 > **Recent changes:**
 
 > | # | Asset | Value | Set By | Date |
 > |---|---|---|---|---|
-> | 1 | sUSDaf (Yearn V3 Vault) | `_status=True` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2026-05-01 |
+> | 1 | yvSKY-1 (Yearn V3 Vault) | `_status=True` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-10-29 |
+> | 2 | sUSDaf (Yearn V3 Vault) | `_status=True` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-05-01 |
 
-> **`keepers`** *(per-asset)* 🔄 **ACTIVE** (5 changes)
+> **`keepers`** *(per-asset)* 🔄 **ACTIVE** (6 changes)
 
-> > ⚠️ **Over-counted history** — the 5 retained history rows resolve to only 3 distinct transaction(s), so some rows are duplicate records of the same call. Treat the change count as an upper bound.
+> > ⚠️ **Over-counted history** — the 5 retained history rows resolve to only 4 distinct transaction(s), so some rows are duplicate records of the same call. Treat the change count as an upper bound.
 
-> > ⚠️ This parameter has been changed **5 times** — monitor for unexpected modifications.
+> > ⚠️ This parameter has been changed **6 times** — monitor for unexpected modifications.
 
 > | Asset | Current Value |
 > |---|---|
-> | Gnosis Safe 3/8 `0x1638...0ff7` | `True` |
-> | DebtAllocatorKeeper `0x4D87...1236` | `True` |
+> | Gnosis Safe 3/6 `0x1638...0ff7` | `True` |
+> | DebtAllocatorKeeper `0x4D87...1236` | `False` |
 > | yHaaSRelayer `0x604e...711E` | `True` |
 > | DebtOptimizerApplicator `0x6b1F...1f9B` | `True` |
 > | DebtOptimizerApplicator `0x9ef1...7dd1` | `False` |
@@ -2425,30 +2411,30 @@
 > | Setter | `setKeeper(address _address, bool _allowed)` |
 > | Gated by | `governance()` |
 > | Tags | — |
-> | Last changed | 2024-10-21 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
-> | Total changes | 5 🔄 |
+> | Last changed | 2026-10-15 |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
+> | Total changes | 6 🔄 |
 
-> **Recent changes:**
+> **Recent changes (showing last 5 of 6):**
 
 > | # | Asset | Value | Set By | Date |
 > |---|---|---|---|---|
-> | 1 | DebtOptimizerApplicator | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-21 |
-> | 2 | DebtOptimizerApplicator | `_allowed=False` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-21 |
-> | 3 | DebtOptimizerApplicator | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-18 |
-> | 4 | Gnosis Safe 3/8 | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-17 |
-> | 5 | yHaaSRelayer | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-17 |
+> | 1 | DebtAllocatorKeeper | `_allowed=False` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-10-15 |
+> | 2 | DebtOptimizerApplicator | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-10-21 |
+> | 3 | DebtOptimizerApplicator | `_allowed=False` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-10-21 |
+> | 4 | DebtOptimizerApplicator | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-10-18 |
+> | 5 | Gnosis Safe 3/6 | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-10-17 |
 
-> **`managers`** *(per-asset)* 🔄 **ACTIVE** (5 changes)
+> **`managers`** *(per-asset)* 🔄 **ACTIVE** (6 changes)
 
 > > ⚠️ **Over-counted history** — the 5 retained history rows resolve to only 3 distinct transaction(s), so some rows are duplicate records of the same call. Treat the change count as an upper bound.
 
-> > ⚠️ This parameter has been changed **5 times** — monitor for unexpected modifications.
+> > ⚠️ This parameter has been changed **6 times** — monitor for unexpected modifications.
 
 > | Asset | Current Value |
 > |---|---|
-> | Gnosis Safe 3/8 `0x1638...0ff7` | `False` |
-> | DebtAllocatorKeeper `0x4D87...1236` | `True` |
+> | Gnosis Safe 3/6 `0x1638...0ff7` | `False` |
+> | DebtAllocatorKeeper `0x4D87...1236` | `False` |
 > | DebtOptimizerApplicator `0x6b1F...1f9B` | `True` |
 > | DebtOptimizerApplicator `0x9ef1...7dd1` | `False` |
 > | DebtOptimizerApplicator `0xabcd...A34E` | `False` |
@@ -2458,19 +2444,19 @@
 > | Setter | `setManager(address _address, bool _allowed)` |
 > | Gated by | `governance()` |
 > | Tags | — |
-> | Last changed | 2024-10-21 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
-> | Total changes | 5 🔄 |
+> | Last changed | 2026-10-15 |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
+> | Total changes | 6 🔄 |
 
-> **Recent changes:**
+> **Recent changes (showing last 5 of 6):**
 
 > | # | Asset | Value | Set By | Date |
 > |---|---|---|---|---|
-> | 1 | DebtOptimizerApplicator | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-21 |
-> | 2 | DebtOptimizerApplicator | `_allowed=False` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-21 |
-> | 3 | DebtOptimizerApplicator | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-18 |
-> | 4 | Gnosis Safe 3/8 | `_allowed=False` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-18 |
-> | 5 | Gnosis Safe 3/8 | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-17 |
+> | 1 | DebtAllocatorKeeper | `_allowed=False` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-10-15 |
+> | 2 | DebtOptimizerApplicator | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-10-21 |
+> | 3 | DebtOptimizerApplicator | `_allowed=False` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-10-21 |
+> | 4 | DebtOptimizerApplicator | `_allowed=True` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-10-18 |
+> | 5 | Gnosis Safe 3/6 | `_allowed=False` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-10-18 |
 
 > **`maxAcceptableBaseFee`** 🔄 **ACTIVE** (5 changes)
 
@@ -2491,10 +2477,10 @@
 > | # | Value | Set By | Date |
 > |---|---|---|---|
 > | 1 | `2500000000` | `0xd000...EC03` (EOA) | 2025-06-12 |
-> | 2 | `_maxAcceptableBaseFee=3000000000` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-05-15 |
-> | 3 | `20000000000` | `0x1b5f...D271` (EOA) | 2024-11-14 |
-> | 4 | `_maxAcceptableBaseFee=10000000000` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-11-04 |
-> | 5 | `_maxAcceptableBaseFee=15000000000` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2024-10-17 |
+> | 2 | `_maxAcceptableBaseFee=3000000000` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-05-15 |
+> | 3 | `20000000000` | `0x1b5f...D271` | 2024-11-14 |
+> | 4 | `_maxAcceptableBaseFee=10000000000` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-11-04 |
+> | 5 | `_maxAcceptableBaseFee=15000000000` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2024-10-17 |
 
 > **`maxDebtUpdateLoss`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)*
 
@@ -2556,18 +2542,18 @@
 > | Gated by | `governance()` |
 > | Tags | — |
 > | Last changed | 2026-03-30 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 > | Total changes | 33 🔄 |
 
 > **Recent changes (showing last 5 of 33):**
 
 > | # | Asset | Value | Set By | Date |
 > |---|---|---|---|---|
-> | 1 | yETH-Recovery (Yearn V3 Vault) | `_minimumChange=1000000000000000000 (1.000000e18)` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2026-03-30 |
-> | 2 | yvUSD (Yearn V3 Vault) | `_minimumChange=10000000000` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2026-01-27 |
-> | 3 | yvSKY-1 (Yearn V3 Vault) | `_minimumChange=10000000000000000000000 (10,000.000000e18)` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2025-10-24 |
+> | 1 | yETH-Recovery (Yearn V3 Vault) | `_minimumChange=1000000000000000000 (1.000000e18)` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-03-30 |
+> | 2 | yvUSD (Yearn V3 Vault) | `_minimumChange=10000000000` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-01-27 |
+> | 3 | yvSKY-1 (Yearn V3 Vault) | `_minimumChange=10000000000000000000000 (10,000.000000e18)` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2025-10-24 |
 > | 4 | sUSDaf (Yearn V3 Vault) | `10000000000000000000000 (10,000.000000e18)` | `0xd000...EC03` (EOA) | 2025-07-23 |
-> | 5 | kpdWETH (Yearn V3 Vault) | `2000000000000000000 (2.000000e18)` | `0x1b5f...D271` (EOA) | 2025-07-01 |
+> | 5 | kpdWETH (Yearn V3 Vault) | `2000000000000000000 (2.000000e18)` | `0x1b5f...D271` | 2025-07-01 |
 
 > **`minimumWait`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)* 🔴 **SILENT** *(no event)*
 
@@ -2595,7 +2581,7 @@
 
 > > ⚡ **Inherited authority** [CONFIG] — via `Strategy: Liquity V2 WETH Stability Pool` on **Yearn V3 Vault**
 
-> 🔒 **Immutable References:** `COLL_PRICE_ORACLE()` → WETHPriceFeed, `COLL()` → WETH (WETH9), `AUCTION()` → Auction, `SP()` → StabilityPool
+> 🔒 **Immutable References:** `COLL()` → WETH (WETH9), `AUCTION()` → Auction, `COLL_PRICE_ORACLE()` → WETHPriceFeed, `SP()` → StabilityPool
 
 ### > 🟢 `management()`
 
@@ -2624,20 +2610,18 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -2660,11 +2644,11 @@
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x895690eC66b20c03ACC49b43d381A2D1dD423d52` | EOA | 2025-05-09 | EOA |
-> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,075 txs) | 2025-05-09 | EOA |
+> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,446 txs) | 2025-05-09 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2024-11-04 | EOA |
 > | `0x2C2dc95F8C8060a7e3B354c1B9540881AEa1613C` | EOA | 2024-11-04 | EOA |
-> | `0xF53D1fB2EeD22Cf1E8f7E90Da7f1CAe88344065F` | EOA | 2024-11-04 | EOA |
-> | `0xB865AAf1f9f60630934739595f183C4900f65ed9` | EOA | 2024-11-04 | EOA |
+> | `0x5c1b2793961A3944f550693705E63D9846C93823` | EOA | 2026-10-23 | EOA |
+> | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-10-23 | EOA |
 > | `0x80c9aC867b2D36B7e8D74646E074c460a008C0cb` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | — | EOA |
 
 > **Quorum history:**
@@ -2790,7 +2774,7 @@
 > | # | Value | Set By | Date |
 > |---|---|---|---|
 > | 1 | `0xe5e2Baf96198c56380dDD5E992D7d1ADa0e989c0` | `0xe5e2...89c0` (Gnosis Safe 4/7) | 2026-09-03 |
-> | 2 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2026-02-19 |
+> | 2 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-02-19 |
 
 > **`keeper`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)* 🔴 **SILENT** *(no event)*
 
@@ -2834,11 +2818,9 @@
 > | Mutability | 🔒 immutable (constant) |
 > | Tags | `IMMUTABLE` |
 
-> **`maxAuctionAmount`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)* 🔴 **SILENT** *(no event)*
+> **`maxAuctionAmount`**
 
-> > 🔴 **Silent setter** — no change event emitted. History reconstructed from calldata (txlist, Safe, Timelock, Governor); pre-governance eras may be missing.
-
-> > This parameter has never been changed since deployment.
+> > ⚠️ **Over-counted history** — the 2 retained history rows resolve to only 1 distinct transaction(s), so some rows are duplicate records of the same call. Treat the change count as an upper bound.
 
 > | Field | Value |
 > |---|---|
@@ -2846,9 +2828,16 @@
 > | Setter | `setMaxAuctionAmount(uint256 _maxAuctionAmount)` |
 > | Gated by | `management()` |
 > | Tags | — |
-> | Last changed | — |
-> | Changed by | — |
-> | Total changes | 0 ❄️ |
+> | Last changed | 2026-12-05 |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
+> | Total changes | 2 |
+
+> **Recent changes:**
+
+> | # | Value | Set By | Date |
+> |---|---|---|---|
+> | 1 | `_maxAuctionAmount=115792089237316195423570985008687907853269984665640564039457584007913129639935 (115,792,089,237,316,203,707,617,735,395,386,539,918,674,240,093,853,421,928,448.000000e18)` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-12-05 |
+> | 2 | `_maxAuctionAmount=1000000000000000000 (1.000000e18)` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-12-05 |
 
 > **`maxGasPriceToTend`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)* 🔴 **SILENT** *(no event)*
 
@@ -2902,14 +2891,14 @@
 > | Gated by | `management()` |
 > | Tags | — |
 > | Last changed | 2026-02-19 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 > | Total changes | 2 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2026-02-19 |
+> | 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-02-19 |
 > | 2 | `0x285E3b1E82f74A99D07D2aD25e159E75382bB43B` | `0x285E...B43B` | 2026-02-19 |
 
 > **`performanceFee`**
@@ -2992,7 +2981,7 @@
 
 > > ⚡ **Inherited authority** [CONFIG] — via `Strategy: Liquity V2 wstETH Stability Pool` on **Yearn V3 Vault**
 
-> 🔒 **Immutable References:** `COLL_PRICE_ORACLE()` → WSTETHPriceFeed, `COLL()` → wstETH (WstETH), `AUCTION()` → Auction, `SP()` → StabilityPool
+> 🔒 **Immutable References:** `COLL()` → wstETH (WstETH), `AUCTION()` → Auction, `COLL_PRICE_ORACLE()` → WSTETHPriceFeed, `SP()` → StabilityPool
 
 ### > 🟢 `management()`
 
@@ -3021,20 +3010,18 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -3057,11 +3044,11 @@
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x895690eC66b20c03ACC49b43d381A2D1dD423d52` | EOA | 2025-05-09 | EOA |
-> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,075 txs) | 2025-05-09 | EOA |
+> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,446 txs) | 2025-05-09 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2024-11-04 | EOA |
 > | `0x2C2dc95F8C8060a7e3B354c1B9540881AEa1613C` | EOA | 2024-11-04 | EOA |
-> | `0xF53D1fB2EeD22Cf1E8f7E90Da7f1CAe88344065F` | EOA | 2024-11-04 | EOA |
-> | `0xB865AAf1f9f60630934739595f183C4900f65ed9` | EOA | 2024-11-04 | EOA |
+> | `0x5c1b2793961A3944f550693705E63D9846C93823` | EOA | 2026-10-23 | EOA |
+> | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-10-23 | EOA |
 > | `0x80c9aC867b2D36B7e8D74646E074c460a008C0cb` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | — | EOA |
 
 > **Quorum history:**
@@ -3187,7 +3174,7 @@
 > | # | Value | Set By | Date |
 > |---|---|---|---|
 > | 1 | `0xe5e2Baf96198c56380dDD5E992D7d1ADa0e989c0` | `0xe5e2...89c0` (Gnosis Safe 4/7) | 2026-09-03 |
-> | 2 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2026-02-19 |
+> | 2 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-02-19 |
 
 > **`keeper`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)* 🔴 **SILENT** *(no event)*
 
@@ -3299,14 +3286,14 @@
 > | Gated by | `management()` |
 > | Tags | — |
 > | Last changed | 2026-02-19 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 > | Total changes | 2 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2026-02-19 |
+> | 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-02-19 |
 > | 2 | `0x285E3b1E82f74A99D07D2aD25e159E75382bB43B` | `0x285E...B43B` | 2026-02-19 |
 
 > **`performanceFee`**
@@ -3389,7 +3376,7 @@
 
 > > ⚡ **Inherited authority** [CONFIG] — via `Strategy: Liquity V2 rETH Stability Pool` on **Yearn V3 Vault**
 
-> 🔒 **Immutable References:** `COLL_PRICE_ORACLE()` → RETHPriceFeed, `COLL()` → rETH (RocketTokenRETH), `AUCTION()` → Auction, `SP()` → StabilityPool
+> 🔒 **Immutable References:** `COLL()` → rETH (RocketTokenRETH), `AUCTION()` → Auction, `COLL_PRICE_ORACLE()` → RETHPriceFeed, `SP()` → StabilityPool
 
 ### > 🟢 `management()`
 
@@ -3418,20 +3405,18 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -3454,11 +3439,11 @@
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x895690eC66b20c03ACC49b43d381A2D1dD423d52` | EOA | 2025-05-09 | EOA |
-> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,075 txs) | 2025-05-09 | EOA |
+> | `0xd0002c648CCa8DeE2f2b8D70D542Ccde8ad6EC03` | EOA ⚠️ Hot wallet (4,446 txs) | 2025-05-09 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2024-11-04 | EOA |
 > | `0x2C2dc95F8C8060a7e3B354c1B9540881AEa1613C` | EOA | 2024-11-04 | EOA |
-> | `0xF53D1fB2EeD22Cf1E8f7E90Da7f1CAe88344065F` | EOA | 2024-11-04 | EOA |
-> | `0xB865AAf1f9f60630934739595f183C4900f65ed9` | EOA | 2024-11-04 | EOA |
+> | `0x5c1b2793961A3944f550693705E63D9846C93823` | EOA | 2026-10-23 | EOA |
+> | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-10-23 | EOA |
 > | `0x80c9aC867b2D36B7e8D74646E074c460a008C0cb` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | — | EOA |
 
 > **Quorum history:**
@@ -3584,7 +3569,7 @@
 > | # | Value | Set By | Date |
 > |---|---|---|---|
 > | 1 | `0xe5e2Baf96198c56380dDD5E992D7d1ADa0e989c0` | `0xe5e2...89c0` (Gnosis Safe 4/7) | 2026-09-03 |
-> | 2 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2026-02-19 |
+> | 2 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-02-19 |
 
 > **`keeper`** 🔧 **INIT-ONLY** *(set in code/init; setter unused)* 🔴 **SILENT** *(no event)*
 
@@ -3696,14 +3681,14 @@
 > | Gated by | `management()` |
 > | Tags | — |
 > | Last changed | 2026-02-19 |
-> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/8) |
+> | Changed by | `0x1638...0ff7` (Gnosis Safe 3/6) |
 > | Total changes | 2 |
 
 > **Recent changes:**
 
 > | # | Value | Set By | Date |
 > |---|---|---|---|
-> | 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/8) | 2026-02-19 |
+> | 1 | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | `0x1638...0ff7` (Gnosis Safe 3/6) | 2026-02-19 |
 > | 2 | `0x285E3b1E82f74A99D07D2aD25e159E75382bB43B` | `0x285E...B43B` | 2026-02-19 |
 
 > **`performanceFee`**
@@ -3780,7 +3765,7 @@
 <a id="c-0xf8f60bf9456a6e0141149db2dd6f02c60da5779b"></a>
 ## > TimelockExecutor `0xF8f60BF9456A6e0141149Db2DD6f02C60da5779B`
 
-> *3 roles · 3 members · 5 functions*
+> *3 roles · 2 members · 5 functions*
 
 > > ⚡ **Inherited authority** [CONFIG] — via `EXECUTOR_ROLE` on **TimelockController**
 
@@ -3796,31 +3781,28 @@
 
 > **Delay history for `TimelockController (7d)` (0x88Ba...BF73):** 1d → 7d → 7d
 
-### > 🔴 `executor()` · 🏛️ governance
+### > 🟢 `executor()` · 🏛️ governance
 
 > **Privileged write functions:**
 > - `execute(address target, uint256 value, bytes calldata payload, bytes32 predecessor, bytes32 salt)`
 > - `executeBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt)`
 
-> **Members (2):**
+> **Members (1):**
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage+Events | 3/8 signers |
-> | `0x1b5f15DCb82d25f91c65b53CEe151E8b9fBdD271` | EOA | 🔴 CRITICAL | — | Storage+Events | ⚠️ Single private key |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage+Events | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -3840,20 +3822,18 @@
 
 > | Address | Name / Type | Risk | Granted | Source | Details |
 > |---|---|---|---|---|---|
-> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/8](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/8 signers |
+> | `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` | [↳ Gnosis Safe 3/6](#c-0x16388463d60ffe0661cf7f1f31a7d658ac790ff7) | 🟢 LOW | — | Storage only | 3/6 signers |
 
-> **Signers of `Gnosis Safe 3/8` (0x1638...0ff7):**
+> **Signers of `Gnosis Safe 3/6` (0x1638...0ff7):**
 
 > | Signer | Type | Owner Since | Notes |
 > |---|---|---|---|
 > | `0x5E5D6f849Fa86c058f148E9D3f643C8F4c43f20b` | EOA | 2026-05-21 | EOA |
 > | `0x5250077c42627cBd112988f32D482acC9ff40bDB` | EOA | 2026-05-21 | EOA |
 > | `0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51` | EOA | 2026-05-21 | EOA |
-> | `0xFcc3796370e1538F8cC60bec19A8be5457f2C74F` | EOA | 2026-05-21 | EOA |
-> | `0xFafFb75e14faFf9f11315E44a2E54A22872c7a34` | EOA | 2026-05-21 | EOA |
 > | `0x80a3887BA60F76acAb48EE4aEAd0a71A0774A8B2` | EOA | 2025-11-25 | EOA |
 > | `0xB13C8f58a233607569D2F8411B912148aeC4aEe2` | EOA | 2025-01-20 | EOA |
-> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA | 2025-11-25 | EOA |
+> | `0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504` | EOA (EIP-7702 → `0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B`) | 2025-11-25 | EOA |
 
 > **Quorum history:**
 >   - 2021-04-14: 🔴 decreased 3 → 1
@@ -3867,16 +3847,16 @@
 
 The following addresses hold permissions across multiple contracts or roles in this dependency stack. Concentration of authority increases systemic risk — a single compromised key or colluding multisig can affect multiple systems.
 
-### 🟢 `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` — Gnosis Safe 3/8
+### 🟢 `0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7` — Gnosis Safe 3/6
 Controls **22 role(s)** across **11 contract(s)**
 
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
 | LV2SPStakerStrategy `0x2334...91cD` | `management()` | `setPendingManagement(address _management)`, `setKeeper(address _keeper)`, `setEmergencyAdmin(address _emergencyAdmin)`, `setPerformanceFee(uint16 _performanceFee)` +6 more | — |
-| Accountant `0x53ac...c6fa` | `futureFeeManager()` | `acceptFeeManager()` | — |
 | Accountant `0x53ac...c6fa` | `feeManager()` | `updateDefaultConfig(uint16 defaultMaxGain, uint16 defaultMaxLoss)`, `setCustomConfig(address vault, uint16 customMaxGain, uint16 customMaxLoss)`, `removeCustomConfig(address vault)`, `turnOffHealthCheck(address vault, address strategy)` +4 more | — |
-| yHaaSRelayer `0x604e...711E` | `owner()` | `harvestStrategy(address _strategyAddress)`, `tendStrategy(address _strategyAddress)`, `processReport(address _vaultAddress, address _strategyAddress)`, `forwardCall(address debtAllocatorAddress, bytes memory data)` +2 more | — |
+| Accountant `0x53ac...c6fa` | `futureFeeManager()` | `acceptFeeManager()` | — |
 | yHaaSRelayer `0x604e...711E` | `governance()` | `harvestStrategy(address _strategyAddress)`, `tendStrategy(address _strategyAddress)`, `processReport(address _vaultAddress, address _strategyAddress)`, `forwardCall(address debtAllocatorAddress, bytes memory data)` +3 more | — |
+| yHaaSRelayer `0x604e...711E` | `owner()` | `harvestStrategy(address _strategyAddress)`, `tendStrategy(address _strategyAddress)`, `processReport(address _vaultAddress, address _strategyAddress)`, `forwardCall(address debtAllocatorAddress, bytes memory data)` +2 more | — |
 | Accountant `0x5A74...DE69` | `futureFeeManager()` | `acceptFeeManager()` | — |
 | Accountant `0x5A74...DE69` | `feeManager()` | `updateDefaultConfig(uint16 defaultManagement, uint16 defaultPerformance, uint16 defaultRefund, uint16 defaultMaxFee, uint16 defaultMaxGain, uint16 defaultMaxLoss)`, `setCustomConfig(address vault, uint16 customManagement, uint16 customPerformance, uint16 customRefund, uint16 customMaxFee, uint16 customMaxGain, uint16 customMaxLoss)`, `removeCustomConfig(address vault)`, `turnOffHealthCheck(address vault, address strategy)` +5 more | — |
 | Yearn V3 Vault `0x9F43...A3d8` | `REVOKE_STRATEGY_MANAGER` | `revoke_strategy(address strategy)` | — |
@@ -3892,8 +3872,8 @@ Controls **22 role(s)** across **11 contract(s)**
 | LiquityV2SPStrategy `0xc5e7...5b75` | `management()` | `setPendingManagement(address _management)`, `setKeeper(address _keeper)`, `setEmergencyAdmin(address _emergencyAdmin)`, `setPerformanceFee(uint16 _performanceFee)` +14 more | — |
 | LiquityV2SPStrategy `0x3589...49a5` | `management()` | `setPendingManagement(address _management)`, `setKeeper(address _keeper)`, `setEmergencyAdmin(address _emergencyAdmin)`, `setPerformanceFee(uint16 _performanceFee)` +14 more | — |
 | LiquityV2SPStrategy `0x6ED5...9005` | `management()` | `setPendingManagement(address _management)`, `setKeeper(address _keeper)`, `setEmergencyAdmin(address _emergencyAdmin)`, `setPerformanceFee(uint16 _performanceFee)` +14 more | — |
-| TimelockExecutor `0xF8f6...779B` | `governance()` | `addExecutor(address executor)`, `removeExecutor(address executor)`, `transferGovernance(address _newGovernance)` | — |
 | TimelockExecutor `0xF8f6...779B` | `executor()` | `execute(address target, uint256 value, bytes calldata payload, bytes32 predecessor, bytes32 salt)`, `executeBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt)` | — |
+| TimelockExecutor `0xF8f6...779B` | `governance()` | `addExecutor(address executor)`, `removeExecutor(address executor)`, `transferGovernance(address _newGovernance)` | — |
 
 ### 🟢 `0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52` — Gnosis Safe 6/9
 Controls **15 role(s)** across **2 contract(s)**
@@ -3912,9 +3892,9 @@ Controls **15 role(s)** across **2 contract(s)**
 | Yearn V3 Vault `0x9F43...A3d8` | `PROFIT_UNLOCK_MANAGER` | `setProfitMaxUnlockTime(uint256 new_profit_max_unlock_time)` | — |
 | Yearn V3 Vault `0x9F43...A3d8` | `DEBT_PURCHASER` | `buy_debt(address strategy, uint256 amount)` | — |
 | Yearn V3 Vault `0x9F43...A3d8` | `EMERGENCY_MANAGER` | `shutdown_vault()` | — |
-| TimelockController `0x88Ba...BF73` | `EXECUTOR_ROLE` | `execute(address target, uint256 value, bytes calldata payload, bytes32 predecessor, bytes32 salt)`, `executeBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt)` | 2026-01-15 |
-| TimelockController `0x88Ba...BF73` | `PROPOSER_ROLE` | `schedule(address target, uint256 value, bytes calldata data, bytes32 predecessor, bytes32 salt, uint256 delay)`, `scheduleBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt, uint256 delay)` | 2026-01-15 |
 | TimelockController `0x88Ba...BF73` | `CANCELLER_ROLE` | `cancel(bytes32 id)` | 2026-01-15 |
+| TimelockController `0x88Ba...BF73` | `PROPOSER_ROLE` | `schedule(address target, uint256 value, bytes calldata data, bytes32 predecessor, bytes32 salt, uint256 delay)`, `scheduleBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt, uint256 delay)` | 2026-01-15 |
+| TimelockController `0x88Ba...BF73` | `EXECUTOR_ROLE` | `execute(address target, uint256 value, bytes calldata payload, bytes32 predecessor, bytes32 salt)`, `executeBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt)` | 2026-01-15 |
 
 ### 🟢 `0x88Ba032be87d5EF1fbE87336B7090767F367BF73` — TimelockController (7d)
 Controls **6 role(s)** across **2 contract(s)**
@@ -3951,17 +3931,14 @@ Controls **2 role(s)** across **1 contract(s)**
 
 | Source | Status |
 |---|---|
-| OFAC SDN | ✅ OFAC SDN screened (124 ETH addresses, cache: 2026-09-13) |
-| Chainalysis | ✅ Chainalysis screened |
-| **Result** | 55 addresses screened · ✅ 0 flagged |
+| OFAC SDN | ✅ OFAC SDN screened (127 ETH addresses, cache: 2026-12-21) |
+| Chainalysis | — Chainalysis not configured (no API key) |
+| **Result** | 51 addresses screened · ✅ 0 flagged |
 
 ---
 ## EOA Exposure Summary
 
-The following roles are held by EOAs:
-
-- **TimelockExecutor** → `executor()` held by EOA `0x1b5f15DCb82d25f91c65b53CEe151E8b9fBdD271`
-  Functions: `execute(address target, uint256 value, bytes calldata payload, bytes32 predecessor, bytes32 salt)`, `executeBatch(address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt)`
+✅ No direct EOA role holders detected.
 
 ---
 ## ✅ Scan Integrity

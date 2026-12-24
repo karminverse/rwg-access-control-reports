@@ -1,12 +1,13 @@
-/* RWG Reports directory. The weekly checkup cover palette (header #0b1220, body #151e33, red rule #c0392b,
-   light accent #cfe0ff). System fonts only, no external resource. */
+/* RWG Reports directory. An Inverse-tinted navy (2026-12-24: page and panels toward inverse.finance), the red rule #c0392b
+   (shared with the checkup cover and FiRM's own palette) and the light accent #cfe0ff. System fonts only, no external
+   resource. */
 :root{
-  --page:#0b1220;      /* cover header */
-  --panel:#151e33;     /* cover body */
-  --panel-2:#1b2640;   /* cover table header */
-  --panel-3:#111a2d;
-  --line:#26324d;
-  --line-2:#33416a;
+  --page:#060a24;      /* Inverse deep navy (inverse.finance uses #040826) */
+  --panel:#141b3f;     /* panels toward Inverse indigo #18205d */
+  --panel-2:#1b2452;
+  --panel-3:#0f1636;
+  --line:#262f5c;
+  --line-2:#343f78;
   --rule:#c0392b;      /* cover red rule: decoration only, never text */
   --accent:#cfe0ff;    /* cover light accent */
   --text:#eef3ff;
@@ -192,6 +193,9 @@ details.older .timeline{margin-top:8px}
 .card:focus,.acard:focus{outline:2px solid var(--accent);outline-offset:3px}
 .card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .scanned{font-size:.78rem;color:var(--muted)}
+.when{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.earlier{font-size:.76rem;color:var(--soft);text-decoration:underline;text-decoration-color:var(--line-2)}
+.earlier:hover{color:var(--accent);text-decoration-color:var(--accent)}
 
 /* ---------- Assessments ---------- */
 .agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
