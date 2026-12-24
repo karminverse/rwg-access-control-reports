@@ -115,6 +115,14 @@ No Vercel dashboard steps, ever, and nothing to regenerate. Drop the files in an
   Every week shows one name, "Weekly Access Control Checkup", with its date.
 - **Cover image.** To show a week's cover on the Latest card, drop it as `reports/weekly/<date>.png`. With no
   such file the card simply has no image (and no gap).
+- **Key developments.** Drop the week's Discord message as `reports/weekly/<date>.message.md`: the Latest card then
+  lists its "Key developments" lines (the same lines as the cover). With no such file the card lists the report's
+  Net paragraph instead.
+- **Asset logos.** An access control card shows its asset's logo when `reports/logos/<basename>.png` exists (the
+  basename of the report, e.g. `Resupply_reUSD.png`); with no file, just the name. The logos are 128 px PNGs re-drawn
+  from CoinGecko's image of each token, looked up by contract address. Yearn ysyBOLD uses the icon FiRM shows for its
+  market, and the Stake DAO Reward Vault uses Stake DAO's token logo. `reports/logos/INV.png` (Inverse Finance's INV
+  token logo, the same way) is the page header's mark; no card uses it.
 
 **Risk Assessments & Pre-screenings** need nothing here: the visitor's browser reads the file list of
 InverseFinance/Risk-Assessments from GitHub's API (each visitor has their own rate limit; never from the
@@ -126,6 +134,10 @@ be reached the page shows `reports/assessments_fallback.json` (the list as saved
 and says so; the "Browse the repository on GitHub" link is always there. To refresh the fallback, replace its
 `paths` with the repository's current `.md` paths. A new folder name that should read differently is one line
 in `FOLDERS` in `app.js`.
+Each document shows "Uploaded YYYY-MM-DD": the day (UTC) of the first commit that touched its path. The dates come
+from the saved list's `uploaded` (all 15 documents), then from the visitor's browser cache; only a document
+neither knows is looked up in GitHub's commits API by the visitor's browser and then cached. When adding paths
+to the saved list, add their dates to `uploaded` too.
 
 **Cross-links.** An access control report card and an assessment card link to each other when their names are
 the same in the name table (exact match, so Resupply reUSD and re.xyz reUSD never cross).
@@ -148,7 +160,7 @@ the same in the name table (exact match, so Resupply reUSD and re.xyz reUSD neve
 ├── vercel.json             # Bundles reports/** into the function; rewrites; security headers
 └── reports/
     ├── manifest.json       # Optional per-report PROSE overlay (name, subtitle, protocol, summary, status, order)
-    ├── assessments_fallback.json  # Saved GitHub file list, used only when GitHub cannot be reached
+    ├── assessments_fallback.json  # Saved GitHub file list (used when GitHub cannot be reached) + upload dates
     ├── collateral/         # Access control reports  →  drop <Asset>.html + <Asset>.md
     └── weekly/             # Weekly checkups          →  drop YYYY-MM-DD.md (and optionally YYYY-MM-DD.png)
 ```

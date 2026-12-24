@@ -4,7 +4,10 @@
      from the report files themselves; the newest week carries its Net text and verdicts (digest).
    - GitHub's API, called by the visitor's browser (each visitor has their own rate limit): the file list of
      InverseFinance/Risk-Assessments. Cached in sessionStorage for an hour. If GitHub cannot be reached the
-     page uses reports/assessments_fallback.json, a saved copy of the same list. */
+     page uses reports/assessments_fallback.json, a saved copy of the same list.
+     Each document's upload date (the day of the first commit that touched its path) comes from the saved list's
+     "uploaded" dates, then from this browser's localStorage, and only for a document neither of them knows, from
+     GitHub's commits API (the result is kept in localStorage: an upload date never changes). */
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -18,6 +21,9 @@
   const FALLBACK_URL = "reports/assessments_fallback.json";
   const CACHE_KEY = "rwg-ra-tree-v1";
   const CACHE_MS = 60 * 60 * 1000;
+  const COMMITS_API = "https://api.github.com/repos/" + REPO + "/commits?per_page=100&path=";
+  const UPLOADED_KEY = "rwg-ra-uploaded-v1";
+  const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
   function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : (many || one + "s")); }
@@ -65,8 +71,9 @@
     if (ch != null) meta.push("<span><b>" + ch + "</b> changed</span>");
     if (nc != null) meta.push("<span><b>" + nc + "</b> unchanged</span>");
 
-    const net = sentences(dg.net);
-    const dev = net.length ? '<h4>Key points</h4><ul class="dev">' + net.map((d) => "<li>" + esc(d) + "</li>").join("") + "</ul>" : "";
+    const fromMsg = Array.isArray(dg.key) && dg.key.length > 0;
+    const net = fromMsg ? dg.key : sentences(dg.net);
+    const dev = net.length ? "<h4>" + (fromMsg ? "Key developments" : "Key points") + '</h4><ul class="dev">' + net.map((d) => "<li>" + esc(d) + "</li>").join("") + "</ul>" : "";
     const hl = Array.isArray(dg.highlights) ? dg.highlights : [];
     const ver = hl.length
       ? '<h4>Changed this week</h4><ul class="verdicts">' + hl.map((v) => {
@@ -76,7 +83,7 @@
     const unch = nc != null ? '<p class="unchanged">' + plural(nc, "other asset") + " with no change. The report gives the reason for each verdict.</p>" : "";
     const cover = item.cover
       ? '<figure class="cover"><a href="' + esc(item.cover) + '"><img src="' + esc(item.cover) + '" width="1600" height="900" alt="Cover of the ' + esc(item.date) + ' checkup. Its key points and changed assets are listed in text on this page."></a>'
-        + "<figcaption>The week's cover, as posted with the report. Select it to open it full size.</figcaption></figure>"
+        + "<figcaption>The week's cover. Select it to open it full size.</figcaption></figure>"
       : "";
 
     $("latest").innerHTML =
@@ -180,8 +187,9 @@
     else related = '<p class="xref none">No linked risk document yet</p>';
 
     const it = c.item;
+    const logo = it.logo ? '<img class="logo" src="' + esc(it.logo) + '" alt="" width="36" height="36" decoding="async">' : "";
     return '<article class="card" id="' + c.id + '" tabindex="-1">'
-      + '<div class="card-top"><div><h3>' + esc(c.name) + "</h3>" + (c.sub ? '<div class="subtitle">' + esc(c.sub) + "</div>" : "") + "</div>" + status + "</div>"
+      + '<div class="card-top"><div class="card-title">' + logo + "<div><h3>" + esc(c.name) + "</h3>" + (c.sub ? '<div class="subtitle">' + esc(c.sub) + "</div>" : "") + "</div></div>" + status + "</div>"
       + '<p class="summary">' + esc(m.summary || "") + "</p>"
       + '<div class="badges">' + badges.join("") + "</div>" + stats + related
       + '<div class="card-foot"><div class="actions">'
@@ -277,7 +285,8 @@
       const k = KINDS[d.kind];
       const kindWord = new RegExp(d.kind.replace("-", "[- ]?"), "i").test(d.label) ? "" : d.kind + " · ";
       return '<li><a href="' + esc(d.url) + '" rel="noopener" title="' + esc(d.file) + '">'
-        + '<span class="kind ' + k.cls + '"><span>' + esc(d.label).replace(/(\S*-\S*)/g, '<span class="nw">$1</span>') + "</span></span>"
+        + '<span class="doc-l"><span class="kind ' + k.cls + '"><span>' + esc(d.label).replace(/(\S*-\S*)/g, '<span class="nw">$1</span>') + "</span></span>"
+        + '<span class="up" data-path="' + esc(d.path) + '">' + upHtml(uploaded[d.path]) + "</span></span>"
         + '<span class="go">' + esc(kindWord) + 'GitHub<span aria-hidden="true"> &#8599;</span></span>'
         + '<span class="sr-only"> (file ' + esc(d.file) + ", opens on GitHub)</span></a></li>";
     }).join("");
@@ -301,13 +310,69 @@
       try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), paths })); } catch (_) { /* full or blocked */ }
       return { paths, live: true };
     } catch (e) {
+      const j = await fallbackP;
+      return j ? { paths: Array.isArray(j.paths) ? j.paths : [], live: false, asOf: j.as_of || "" } : { paths: [], live: false, failed: true };
+    }
+  }
+
+  /* ----- Upload dates ----- */
+  // path -> "YYYY-MM-DD". Starts from this browser's cache; the saved list's dates are laid over it when it arrives.
+  let uploaded = readUploadedCache();
+
+  function upHtml(d) { return d ? 'Uploaded <time datetime="' + esc(d) + '">' + esc(d) + "</time>" : ""; }
+  function cleanDates(o) {
+    const out = {};
+    if (o && typeof o === "object" && !Array.isArray(o)) {
+      Object.keys(o).forEach((k) => { if (typeof o[k] === "string" && ISO_DAY.test(o[k])) out[k] = o[k]; });
+    }
+    return out;
+  }
+  function readUploadedCache() {
+    try { return cleanDates(JSON.parse(localStorage.getItem(UPLOADED_KEY) || "null")); } catch (_) { return {}; }
+  }
+  function saveUploaded(path, date) {
+    try {
+      const o = readUploadedCache(); o[path] = date;
+      localStorage.setItem(UPLOADED_KEY, JSON.stringify(o));
+    } catch (_) { /* no storage: looked up again next visit */ }
+  }
+  // Writes the known dates into the rows on the page (renderCards may have redrawn them).
+  function fillDates() {
+    document.querySelectorAll("#ra .up[data-path]").forEach((el) => {
+      const d = uploaded[el.getAttribute("data-path")];
+      if (d && !el.firstChild) el.innerHTML = upHtml(d);
+    });
+  }
+  // The oldest commit that touched the path: the last item of the last page (GitHub lists newest first).
+  async function lookupUploaded(path) {
+    const r = await fetch(COMMITS_API + encodeURIComponent(path));
+    if (!r.ok) { const e = new Error("GitHub " + r.status); e.status = r.status; throw e; }
+    let list = await r.json();
+    if (Array.isArray(list) && list.length === 100) {
+      const m = /<(https:\/\/api\.github\.com\/[^>]+)>;\s*rel="last"/.exec(r.headers.get("Link") || "");
+      if (m) {
+        const r2 = await fetch(m[1]);
+        if (!r2.ok) { const e = new Error("GitHub " + r2.status); e.status = r2.status; throw e; }
+        list = await r2.json();
+      }
+    }
+    const last = Array.isArray(list) && list.length ? list[list.length - 1] : null;
+    const d = String((last && last.commit && last.commit.committer && last.commit.committer.date) || "").slice(0, 10);
+    return ISO_DAY.test(d) ? d : "";
+  }
+  // Called once the rows are on the page. Asks GitHub only for shown paths with no date yet, one at a time,
+  // and stops at a rate limit.
+  async function loadDates(paths) {
+    const saved = await fallbackP;
+    uploaded = Object.assign({}, uploaded, cleanDates(saved && saved.uploaded));
+    fillDates();
+    for (const p of paths) {
+      if (uploaded[p]) continue;
       try {
-        const r = await fetch(FALLBACK_URL, { cache: "no-store" });
-        if (!r.ok) throw new Error("fallback " + r.status);
-        const j = await r.json();
-        return { paths: Array.isArray(j.paths) ? j.paths : [], live: false, asOf: j.as_of || "" };
-      } catch (_) {
-        return { paths: [], live: false, failed: true };
+        const d = await lookupUploaded(p);
+        if (d) { uploaded[p] = d; saveUploaded(p, d); fillDates(); }
+      } catch (e) {
+        if (e.status === 403 || e.status === 429) break;
       }
     }
   }
@@ -407,6 +472,9 @@
   trackNav();
 
   const reportsP = fetch("/api/reports", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  // The saved list: its paths when GitHub cannot be reached, its upload dates always. null if it cannot be read.
+  const fallbackP = fetch(FALLBACK_URL, { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error("fallback " + r.status); return r.json(); }).catch(() => null);
   const raP = loadAssessmentPaths();
 
   // Settles only after the reports are drawn (or the error is shown), so the assessments step below always
@@ -427,7 +495,7 @@
     $("ra-note").innerHTML = res.failed
       ? 'The list could not be loaded. <a href="' + REPO_URL + '" rel="noopener">Browse the repository on GitHub</a>.'
       : res.live ? "Listed live from the repository on GitHub."
-        : "GitHub could not be reached, so this is the list saved on " + esc(res.asOf) + '. <a href="' + REPO_URL + '" rel="noopener">The repository</a> may hold newer documents.';
-    return reportsDone.then(renderCards);
+        : "GitHub could not be reached, so this is the list saved on " + '<span class="nw">' + esc(res.asOf) + "</span>" + '. <a href="' + REPO_URL + '" rel="noopener">The repository</a> may hold newer documents.';
+    return reportsDone.then(renderCards).then(() => loadDates(groups.reduce((a, g) => a.concat(g.docs.map((d) => d.path)), [])));
   });
 })();

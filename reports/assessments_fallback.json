@@ -1,5 +1,5 @@
 {
-  "_note": "Fallback list for the Risk Assessments & Pre-screenings section, used only when the visitor's browser cannot read the repository through GitHub's API. Built from the repository tree (main) as read on 2026-12-23. The page derives each card from these paths exactly as it does from the live answer.",
+  "_note": "Saved copy of the Risk Assessments & Pre-screenings list. The paths (repository tree, main, read on 2026-12-23) are used only when the visitor's browser cannot read the repository through GitHub's API; the page derives each card from them exactly as it does from the live answer. \"uploaded\" gives each document's upload date: the committer date (UTC day) of the first commit that touched its path, read from GitHub's commits API on 2026-12-24 (UTC). The page always uses these dates and asks GitHub only for a document not listed here.",
   "repo": "InverseFinance/Risk-Assessments",
   "branch": "main",
   "as_of": "2026-12-23",
@@ -19,5 +19,22 @@
     "sUSDe-Risk-Refresh-Assessment/sUSDe-Risk-Refresh-Assessment.md",
     "yvyBOLD/FiRM_Prescreening_yvyBOLD_Yearn.md",
     "yvyBOLD/FiRM_Risk_Assessment_yvyBOLD_Yearn.md"
-  ]
+  ],
+  "uploaded": {
+    "Monolith_sSwanUSD/FiRM_Risk_Assessment_sSwanUSD_Monolith.md": "2026-10-29",
+    "Monolith_sinvUSD/FiRM_Risk_Assessment_sinvUSD_Monolith.md": "2026-10-01",
+    "Monolith_sinvUSD/sinvUSD_Reassessment_Mitigation_Log_and_Conclusion.md": "2026-10-01",
+    "Pendle_PT-USDe/PT-USDe_Relisting_Risk_Assessment_Addendum.md": "2026-11-25",
+    "Resupply_reUSD/FiRM_Assessment_reUSD__Resupply.md": "2026-08-10",
+    "Resupply_reUSD/FiRM_Prescreening_reUSD_Resupply.md": "2026-07-30",
+    "Resupply_reUSD/feed_stress_summary.md": "2026-08-06",
+    "crvUSD-Risk-Refresh-Assessment/crvUSD-Risk-Refresh-Assessment.md": "2026-06-24",
+    "crvUSD-Risk-Refresh-Assessment/scrvUSD-sDOLA_Parameter_Refresh_Assessment.md": "2026-11-06",
+    "frxUSD_sfrxUSD_pre_screening.md": "2026-04-30",
+    "reUSD_protocol/reUSD_FiRM_collateral_prescreening/reUSD_FiRM_collateral_prescreening.md": "2026-07-14",
+    "reUSD_protocol/reUSD_protocol_change_2026-05-19.md": "2026-05-19",
+    "sUSDe-Risk-Refresh-Assessment/sUSDe-Risk-Refresh-Assessment.md": "2026-04-27",
+    "yvyBOLD/FiRM_Prescreening_yvyBOLD_Yearn.md": "2026-09-22",
+    "yvyBOLD/FiRM_Risk_Assessment_yvyBOLD_Yearn.md": "2026-10-05"
+  }
 }

@@ -17,7 +17,7 @@
   --warn:#f2c46d;
   --ok:#9fd8a8;
   --radius:12px;
-  --mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+  --mono:ui-monospace,"SF Mono",Menlo,"Cascadia Mono",Consolas,"Roboto Mono",monospace;
   --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -41,7 +41,7 @@ a:hover{text-decoration-thickness:2px}
 .nav::after{content:"";display:block;height:2px;background:var(--rule)}
 .nav-inner{display:flex;align-items:center;gap:28px;min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;flex-shrink:0}
-.brand img{width:28px;height:28px}
+.brand img{width:32px;height:32px;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 .brand b{display:block;font-size:.95rem;line-height:1.15}
 .brand small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.04em;line-height:1.2}
 .mainnav{margin-left:auto;min-width:0}
@@ -144,7 +144,8 @@ h3.sub{font-size:1.05rem;margin:30px 0 12px;color:var(--soft);font-weight:600}
 .bar{display:block;height:6px;border-radius:3px;background:var(--line);margin:9px 0 6px;overflow:hidden}
 .bar i{display:block;height:100%;background:#8fb0e8;border-radius:3px}
 .wk-foot{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:.78rem;color:var(--muted);white-space:nowrap}
-.wk-md{position:relative;z-index:1;color:var(--muted);font-size:.76rem;text-decoration:underline;text-decoration-color:var(--line-2)}
+.wk-md{position:relative;z-index:1;color:var(--muted);font-size:.76rem;text-decoration:underline;text-decoration-color:var(--line-2);
+  display:inline-block;padding:6px 8px;margin:-6px -8px}
 .wk-md:hover{color:var(--accent)}
 details.older{margin-top:4px}
 details.older>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;color:var(--accent);
@@ -163,6 +164,8 @@ details.older .timeline{margin-top:8px}
   display:flex;flex-direction:column;gap:10px;transition:border-color .12s}
 .card:hover,.card:focus-within{border-color:var(--line-2)}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card-title{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.card-title .logo{flex:0 0 36px;width:36px;height:36px;border-radius:8px;object-fit:contain;margin-top:1px}
 .card h3{font-size:1.12rem;line-height:1.25}
 .card .subtitle{font-size:.84rem;color:var(--muted);margin-top:2px}
 .status{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);
@@ -201,6 +204,9 @@ details.older .timeline{margin-top:8px}
 .docs a:hover{border-color:var(--accent)}
 .docs a .go{color:var(--muted);font-size:.78rem;font-weight:400;white-space:nowrap}
 .docs a .kind{min-width:0}
+.doc-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.doc-l .up{padding-left:16px;color:var(--muted);font-size:.76rem;font-weight:400}
+.doc-l .up:empty{display:none}
 .nw{white-space:nowrap}
 .kind{display:inline-flex;align-items:center;gap:7px}
 .kind::before{content:"";flex-shrink:0;width:9px;height:9px;border-radius:2px;background:var(--k,#8fb0e8)}
@@ -296,4 +302,19 @@ button.btn{cursor:pointer;font-family:inherit}
 @media (forced-colors:active){
   .flag{border:1px solid CanvasText}
   .bar i{background:CanvasText}
+}
+
+/* audit 2026-12-24 (P1, P3): header and footer padding below 900 px; the one-row nav on 360-380 px phones */
+.footer{padding:30px 28px 40px}
+@media (max-width:900px){.nav-inner{padding:8px 28px 0}.mainnav{margin:6px -28px 0}.mainnav ul{padding:0 22px 6px}}
+@media (max-width:640px){.nav-inner{padding:8px 16px 0}.mainnav{margin:6px -16px 0}.mainnav ul{padding:0 10px 6px}.footer{padding:24px 16px 32px}}
+@media (max-width:380px){h1{font-size:1.5rem}.mainnav ul{padding:0 8px 6px}.mainnav a{padding:.45rem .42rem;font-size:.84rem}}
+
+/* 2026-12-24: wide screens use the space beside the intro: the four counts as a 2 x 2 block on the right */
+@media (min-width:1200px){
+  .intro{display:grid;grid-template-columns:minmax(0,700px) minmax(0,1fr);align-items:center;gap:40px;padding:40px 0 36px}
+  .counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;justify-self:end;width:100%;max-width:440px}
+  .counts li{padding:1rem 1.15rem;min-width:0}
+  .counts b{font-size:1.7rem}
+  .counts li>span{font-size:.82rem}
 }

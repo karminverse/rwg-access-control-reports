@@ -320,11 +320,15 @@ module.exports = async (req, res) => {
       const report = realMd ? await parseReportHead(path.join(collateralDir, realMd)) : null;
       const meta = manifest.collateral[base]
         || (realMd ? await metaFromReport(path.join(collateralDir, realMd), report) : null);
+      // The asset's logo, only if reports/logos/<basename>.png exists (same rule as the weekly covers).
+      const logoFile = `${base}.png`;
+      const logo = (await exists(path.join(REPORTS_DIR, "logos", logoFile))) ? `/reports/logos/${encodeURIComponent(logoFile)}` : null;
       return {
         basename: base,
         filename,
         href: `/reports/collateral/${encodeURIComponent(filename)}`,
         md: realMd ? `/reports/collateral/${encodeURIComponent(realMd)}` : null,
+        logo,
         report,
         meta
       };
@@ -338,7 +342,8 @@ module.exports = async (req, res) => {
     });
 
     // ---- Weekly access-control reports (dated MD) ----
-    const weeklyMd = await listFiles(weeklyDir, /\.md$/i);
+    // A week's Discord message (<date>.message.md) sits beside its report; it is not a report.
+    const weeklyMd = (await listFiles(weeklyDir, /\.md$/i)).filter((n) => !/\.message\.md$/i.test(n));
     const weekly = [];
     for (const filename of weeklyMd) {
       const base = basenameOf(filename);
@@ -360,6 +365,21 @@ module.exports = async (req, res) => {
     if (weekly.length) {
       const w = weekly[0];
       w.digest = await digestWeekly(path.join(weeklyDir, w.filename));
+      // The week's "Key developments" (the same lines as its cover and Discord message), when
+      // reports/weekly/<date>.message.md exists; the card falls back to the Net paragraph.
+      const msg = path.join(weeklyDir, `${w.basename}.message.md`);
+      if (await exists(msg)) {
+        const mlines = (await readHead(msg, 65536)).split(/\r?\n/);
+        const at = mlines.findIndex((l) => /^\s*(\*\*)?Key developments/i.test(l));
+        const key = [];
+        let i0 = at + 1;
+        while (at >= 0 && i0 < mlines.length && mlines[i0].trim() === "") i0++;   // a blank line after the heading
+        for (let i = i0; at >= 0 && i < mlines.length && mlines[i].trim() !== ""; i++) {
+          const m = mlines[i].match(/^\s*[-*]\s+(.*\S)/);
+          if (m) key.push(plainText(m[1]));
+        }
+        if (key.length) w.digest.key = key;
+      }
       const png = `${w.basename}.png`;
       w.cover = (await exists(path.join(weeklyDir, png))) ? `/reports/weekly/${encodeURIComponent(png)}` : null;
     }
