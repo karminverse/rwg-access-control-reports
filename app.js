@@ -7,7 +7,12 @@
      page uses reports/assessments_fallback.json, a saved copy of the same list.
      Each document's upload date (the day of the first commit that touched its path) comes from the saved list's
      "uploaded" dates, then from this browser's localStorage, and only for a document neither of them knows, from
-     GitHub's commits API (the result is kept in localStorage: an upload date never changes). */
+     GitHub's commits API (the result is kept in localStorage: an upload date never changes).
+   The chart under the hero (timeline.js, the "Scope over time" chart: the second half of the page's opening) is drawn
+   from the same data, with no fetch of its own: the weekly checkups and access control reports from /api/reports, the
+   documents and their upload dates from the list above. The hero holds the totals; the chart shows time and growth.
+   Watched counts: for the weeks 2026-10-19 to 2026-12-21 the page adds Liquity BOLD (VIA and counts() below, the one
+   place this is done); from 2026-12-28 the reports count it themselves. /api/reports keeps each report's own count. */
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -42,6 +47,21 @@
   /* ======================= Weekly ======================= */
   function stat(s, k) { const v = s && s.stats ? s.stats[k] : undefined; return Number.isFinite(v) ? v : null; }
 
+  // Liquity BOLD was watched through Yearn ysyBOLD (the vault holds BOLD) from the first weekly checkup that included
+  // Yearn ysyBOLD (2026-10-19) until it joined the weekly scan itself (2026-12-24). The reports of the weeks
+  // 2026-10-19 to 2026-12-21 do not count it, so the page adds 1 to those weeks; from 2026-12-28 the reports count
+  // BOLD themselves. Those weeks give BOLD no verdict of its own, so they show no unchanged count. A display rule
+  // only, applied here and nowhere else: /api/reports and the report files keep the report's own observed count.
+  const VIA = { from: "2026-10-19", to: "2026-12-21" };
+  // { watched, changed, unchanged (null when it cannot be said) } for one weekly item.
+  function counts(item) {
+    const s = item.summary || {};
+    const obs = stat(s, "observed"), ch = stat(s, "changed"), nc = stat(s, "no-change");
+    const d = String(item.date || "");
+    const plus = obs != null && d >= VIA.from && d <= VIA.to;
+    return { watched: obs == null ? null : obs + (plus ? 1 : 0), changed: ch, unchanged: plus ? null : nc };
+  }
+
   // A verdict names the asset as the report writes it ("USDe", "sUSDe (StakedUSDeV2)", "Resupply reUSD");
   // show the card's name-table form when exactly one card answers to it.
   function nameResolver(cards) {
@@ -64,10 +84,10 @@
 
   function renderLatest(item, resolve) {
     const s = item.summary || {}, dg = item.digest || {};
-    const obs = stat(s, "observed"), ch = stat(s, "changed"), nc = stat(s, "no-change");
+    const k = counts(item), obs = k.watched, ch = k.changed, nc = k.unchanged;
     const meta = [];
     if (s.baseline) meta.push("<span>Review window <b>" + esc(s.baseline) + "</b> to <b>" + esc(item.date) + "</b></span>");
-    if (obs != null) meta.push("<span><b>" + obs + "</b> assets observed</span>");
+    if (obs != null) meta.push("<span><b>" + obs + "</b> assets watched</span>");
     if (ch != null) meta.push("<span><b>" + ch + "</b> changed</span>");
     if (nc != null) meta.push("<span><b>" + nc + "</b> unchanged</span>");
 
@@ -80,7 +100,7 @@
         const k = v.verdict === "WATCH" ? "watch" : v.verdict === "NOTE" ? "note" : "neutral";
         return '<li><span class="v v-' + k + '">' + esc(v.verdict) + "</span>" + esc(resolve(v.asset)) + "</li>";
       }).join("") + "</ul>" : "";
-    const unch = nc != null ? '<p class="unchanged">' + plural(nc, "other asset") + " with no change. The report gives the reason for each verdict.</p>" : "";
+    const unch = '<p class="unchanged">' + (nc != null ? plural(nc, "other asset") + " with no change. " : "") + "The report gives the reason for each verdict.</p>";
     const cover = item.cover
       ? '<figure class="cover"><a href="' + esc(item.cover) + '"><img src="' + esc(item.cover) + '" width="1600" height="900" alt="Cover of the ' + esc(item.date) + ' checkup. Its key points and changed assets are listed in text on this page."></a>'
         + "<figcaption>The week's cover. Select it to open it full size.</figcaption></figure>"
@@ -98,8 +118,7 @@
   }
 
   function weekTile(item, latest) {
-    const s = item.summary || {};
-    const obs = stat(s, "observed"), ch = stat(s, "changed");
+    const k = counts(item), obs = k.watched, ch = k.changed;
     const pct = (obs && ch != null) ? Math.round(100 * ch / obs) : 0;
     const label = (latest ? "Latest: " : "") + WEEKLY_NAME + " " + item.date + (obs != null && ch != null ? ": " + ch + " of " + obs + " assets changed" : "");
     return '<li class="wk' + (latest ? " latest" : "") + '">'
@@ -182,15 +201,15 @@
 
     let related = "";
     if (c.related === null) related = "";
-    else if (c.related.length) related = '<p class="xref">Risk documents: ' + c.related.map((g) =>
+    else if (c.related.length) related = '<p class="xref">Risk assessments: ' + c.related.map((g) =>
       '<a href="#' + g.id + '" data-xref="' + g.id + '">' + esc(g.title) + " (" + g.docs.length + ")</a>").join(", ") + "</p>";
-    else related = '<p class="xref none">No linked risk document yet</p>';
+    else related = '<p class="xref none">No linked risk assessment yet</p>';
 
     const it = c.item;
     const logo = it.logo ? '<img class="logo" src="' + esc(it.logo) + '" alt="" width="36" height="36" decoding="async">' : "";
     // An asset in the weekly checkup shows its latest weekly scan; the earlier report, kept unchanged in
     // reports/collateral/assessed/, stays one click away. It is labelled "Earlier report" on every card: the page
-    // cannot tell which scan a risk document relied on.
+    // cannot tell which scan a risk assessment relied on.
     const a = it.assessed;
     const scanned = r.reportDate ? '<span class="scanned">Scanned <time datetime="' + esc(r.reportDate) + '">' + esc(r.reportDate) + "</time></span>" : "";
     let earlier = "";
@@ -378,15 +397,51 @@
     const saved = await fallbackP;
     uploaded = Object.assign({}, uploaded, cleanDates(saved && saved.uploaded));
     fillDates();
+    drawChart();
+    let added = false;
     for (const p of paths) {
       if (uploaded[p]) continue;
       try {
         const d = await lookupUploaded(p);
-        if (d) { uploaded[p] = d; saveUploaded(p, d); fillDates(); }
+        if (d) { uploaded[p] = d; saveUploaded(p, d); fillDates(); added = true; }
       } catch (e) {
         if (e.status === 403 || e.status === 429) break;
       }
     }
+    if (added) drawChart();
+  }
+
+  /* ======================= Scope over time (timeline.js) ======================= */
+  // The one milestone the data cannot compute: the day the landing page went live, the first commit of the
+  // site's public repository (rwg-access-control-reports). The other milestones are computed by timeline.js.
+  const LAUNCH = { date: "2026-06-29", label: "Landing page launched", detail: "The report site went live with its first access control reports" };
+  let apiData = null, chart = null, chartKey = "", savedList = null;
+
+  // Drawn as soon as /api/reports and the saved list (same site) are in, so nothing waits for GitHub: until
+  // GitHub's list arrives the documents come from the saved list. Drawn again, without animation, only if the
+  // live list or a date found later changes what the chart shows.
+  function drawChart() {
+    const el = $("scope-timeline");
+    if (!el) return;
+    if (typeof window.renderScopeTimeline !== "function") { el.innerHTML = '<p class="note">The timeline could not be drawn.</p>'; return; }
+    if (reportsFailed || !apiData) { el.innerHTML = '<p class="note">The timeline could not be drawn: the report directory did not load.</p>'; return; }
+    const docGroups = groups || groupDocs(savedList && Array.isArray(savedList.paths) ? savedList.paths : []);
+    const docs = docGroups.reduce((a, g) => a.concat(g.docs), []);
+    const data = window.buildScopeTimelineData({
+      weekly: (Array.isArray(apiData.weekly) ? apiData.weekly : []).map((w) => {
+        const k = counts(w);
+        return { date: w.date, observed: k.watched, changed: k.changed, unchanged: k.unchanged };
+      }),
+      collateral: Array.isArray(apiData.collateral) ? apiData.collateral : [],
+      documents: docs.map((d) => ({ date: uploaded[d.path], name: d.title, label: d.label })),
+      launch: LAUNCH
+    });
+    const key = JSON.stringify(data);
+    if (chart && key === chartKey) return;
+    const redraw = !!chart;
+    chartKey = key;
+    if (chart) chart.destroy();
+    chart = window.renderScopeTimeline(el, data, { animate: !redraw });
   }
 
   /* ======================= Find an asset ======================= */
@@ -415,9 +470,9 @@
     const emptyMsg = (what) => "No " + what + " matches \u201c" + esc(q) + '\u201d. <button type="button" class="btn sm" data-clear>Clear the search</button>';
     const ae = $("acr-empty"), re = $("ra-empty");
     ae.hidden = !(q && cards.length && !shownC); if (!ae.hidden) ae.innerHTML = emptyMsg("access control report");
-    re.hidden = !(q && groups && groups.length && !shownG); if (!re.hidden) re.innerHTML = emptyMsg("risk document");
+    re.hidden = !(q && groups && groups.length && !shownG); if (!re.hidden) re.innerHTML = emptyMsg("risk assessment or pre-screening");
     $("q-count").textContent = q
-      ? "Showing " + shownC + " of " + plural(cards.length, "access control report") + (groups ? " and " + shownG + " of " + plural(groups.length, "risk document card") : "") + "."
+      ? "Showing " + shownC + " of " + plural(cards.length, "access control report") + (groups ? " and " + shownG + " of " + plural(groups.length, "assessment & pre-screening card") : "") + "."
       : "Filters the Access Control Reports and the Risk Assessments & Pre-screenings.";
   }
   function clearSearch() { query = ""; $("q").value = ""; applyFilter(); }
@@ -492,6 +547,7 @@
   // Settles only after the reports are drawn (or the error is shown), so the assessments step below always
   // knows whether the reports failed.
   const reportsDone = reportsP.then((d) => {
+    apiData = d;
     cards = (Array.isArray(d.collateral) ? d.collateral : []).map(cardModel);
     renderWeekly(Array.isArray(d.weekly) ? d.weekly : [], nameResolver(cards));
     renderCards();
@@ -500,6 +556,13 @@
     const msg = '<p class="error">Could not load the report directory. This page needs the <code>/api/reports</code> function: view it on the Vercel deployment, or run <code>vercel dev</code> locally.</p>';
     $("latest").innerHTML = msg; $("timeline").innerHTML = "";
     $("acr").innerHTML = '<p class="error">Could not load the access control reports. Try the page again in a moment.</p>';
+  });
+
+  // The chart needs nothing from GitHub to start: the reports and the saved list (its paths and upload dates).
+  Promise.all([reportsDone, fallbackP]).then(([, saved]) => {
+    savedList = saved;
+    uploaded = Object.assign({}, uploaded, cleanDates(saved && saved.uploaded));
+    drawChart();
   });
 
   raP.then((res) => {

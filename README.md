@@ -1,11 +1,15 @@
 # RWG — Access Control Reports
 
-The public directory of the **Inverse Finance Risk Working Group** (RWG). One page, four sections:
+The public directory of the **Inverse Finance Risk Working Group** (RWG). One page: an opening and four sections:
 
+- **The opening**: the hero (who the RWG is, what the page holds, the four totals), then directly under it, with no
+  heading of its own, one chart of how that coverage came about: the weekly checkups (assets watched, how many
+  changed), the risk assessments & pre-screenings (upload dates) and the access control reports (the scan date of
+  each asset's earlier report, or of its only report) on one month axis, with four milestones.
 - **Weekly Access Control Checkups**: the newest checkup first, its card filled from the report itself
   (review window, counts, the "Net:" lead, the changed assets and their verdicts), then every week by month.
 - **Access Control Reports**: one Trustfall report per asset; each card read from the report's own header.
-- **Risk Assessments & Pre-screenings**: the RWG's documents in the public
+- **Risk Assessments & Pre-screenings** (counted as "assessments & pre-screenings"): the RWG's documents in the public
   [InverseFinance/Risk-Assessments](https://github.com/InverseFinance/Risk-Assessments) repository, listed live.
 - **About**.
 
@@ -43,7 +47,7 @@ needs. No env vars, no build command, no framework.
    - **Environment Variables:** none
 
 That is the entire setup. On every deploy Vercel automatically:
-- serves all static files (`index.html`, `app.js`, `site.css`, `viewer.html`, the vendored `marked.min.js` /
+- serves all static files (`index.html`, `app.js`, `site.css`, `timeline.js`, `timeline.css`, `viewer.html`, the vendored `marked.min.js` /
   `purify.min.js`, and everything under `reports/`),
 - applies the `vercel.json` rewrites (clean report addresses, below) and security headers, and
 - turns `api/reports.js` into a serverless function at `/api/reports`, bundling `reports/**` (via
@@ -56,7 +60,7 @@ Authentication**, confirm it is **off for Production** (it is off by default) so
 **Custom domain (optional):** Project → Settings → Domains → add your domain.
 
 **Updating an existing deployment.** Copy the whole folder over the one in the repository Vercel builds from
-(not just one file: `index.html` now needs `app.js` and `site.css`, and the function, `vercel.json` and the
+(not just one file: `index.html` now needs `app.js`, `site.css`, `timeline.js` and `timeline.css`, and the function, `vercel.json` and the
 manifest changed with it), then push. After the deploy, open `/`, one `/weekly/<date>` and one
 `/collateral/<name>` address once to check them. If the assessments section says GitHub could not be reached,
 the saved list is showing: check the browser console for a CSP message about `connect-src`.
@@ -79,7 +83,7 @@ any structural change.
 | Viewer libraries wired (marked + DOMPurify sanitize; plain text if DOMPurify is missing) | ✅ Yes |
 | Function output (`/api/reports` run over `reports/`: every card has name, protocol, summary, subtitle, status; no bare reUSD; ysyBOLD not upgradable; weekly titles clean; newest week's Net and verdicts present) | ✅ Tested |
 | Network allowance (CSP `connect-src 'self' https://api.github.com`, nothing more) | ✅ Yes |
-| Links on the page (every href a file here, an id on the page, or github.com/InverseFinance/Risk-Assessments) | ✅ 130 of 130 |
+| Links on the page (every href a file here, an id on the page, or github.com/InverseFinance/Risk-Assessments) | ✅ 142 of 142 (the 2026-12-24 build, with the chart) |
 | `index.html` / `viewer.html` tag balance | ✅ Balanced |
 | `.gitignore` present + correct | ✅ Yes |
 
@@ -95,10 +99,19 @@ No Vercel dashboard steps, ever, and nothing to regenerate. Drop the files in an
    - *(optional)* that week's cover → `reports/weekly/<YYYY-MM-DD>.png` (same date as the checkup)
 2. `git add . && git commit -m "add <asset or week>" && git push`
 
-**Weekly refresh.** The reports in `reports/collateral/` for the assets in the weekly checkup are replaced with
+**Weekly refresh.** The reports in `reports/collateral/` for the assets scanned each week are replaced with
 each checkup by the newest scan. The earlier report (the version shown before the refresh) stays
 unchanged, same name, in `reports/collateral/assessed/`; its card links it ("Earlier report: <date>") and it never
 becomes a card itself.
+
+**Liquity BOLD is scanned each week** since 2026-12-24 (its first weekly scan; its 2026-09-10 report is now its
+earlier report). Before that, from the first weekly checkup that included Yearn ysyBOLD (2026-10-19), BOLD was
+watched through Yearn ysyBOLD (the vault holds BOLD), and the reports of the weeks 2026-10-19 to 2026-12-21 do not
+count it. For those weeks only the page adds 1 to the report's observed count (13 watched) and shows no unchanged
+count (those reports give BOLD no verdict of its own); from 2026-12-28 the reports count BOLD themselves. The page
+shows plain counts, with no BOLD wording. This is a display rule in `app.js` (`VIA` and `counts()`, the one place
+it is applied); `/api/reports` and the report files keep each report's own observed count. The only assets not
+scanned each week are f(x) Protocol fxUSD and f(x) Protocol fxSAVE: their cards show their only report.
 
 **The card fills itself.** The function reads every report on each request:
 
@@ -146,7 +159,19 @@ neither knows is looked up in GitHub's commits API by the visitor's browser and 
 to the saved list, add their dates to `uploaded` too.
 
 **Cross-links.** An access control report card and an assessment card link to each other when their names are
-the same in the name table (exact match, so Resupply reUSD and re.xyz reUSD never cross).
+the same in the name table (exact match, so Resupply reUSD and re.xyz reUSD never cross). The report card's link
+reads "Risk assessments: <name> (n)", or "No linked risk assessment yet".
+
+**The chart under the hero.** It complements the hero instead of repeating it: the hero holds the totals, the chart
+only time and growth, under one headline computed from the data ("Since April 2026: coverage grew from 9 to 13
+watched assets", with Liquity BOLD counted as above), with a colour mark beside each row title
+instead of a legend and one key entry ("changed") for the solid part of the weekly columns. `timeline.js` draws it from the data
+the page already loads, with no fetch of its own and nothing hand-written: the weekly checkups and the access control reports from `/api/reports`, the documents and
+their upload dates from the assessments list. It is drawn once the saved upload dates are known, and again only if
+GitHub adds a date. The milestones are computed (the first upload, the first weekly checkup, the first week with
+the most assets watched), except the landing page's launch, one constant in `app.js` (`LAUNCH`: the day of the
+first commit of this site's public repository). A new week, report or document appears on the chart by itself.
+"Show the data" under the chart lists every value as tables.
 
 ---
 
@@ -154,9 +179,11 @@ the same in the name table (exact match, so Resupply reUSD and re.xyz reUSD neve
 
 ```
 .
-├── index.html              # The directory page (4 sections; no build step)
+├── index.html              # The directory page (the opening with its chart, then 4 sections; no build step)
 ├── app.js                  # Renders the page from /api/reports and the GitHub file list
 ├── site.css                # The page's styles (system fonts, no external resource)
+├── timeline.js             # The chart under the hero (inline SVG, no library)
+├── timeline.css            # The chart's styles (uses site.css's colours)
 ├── viewer.html             # Markdown renderer for /weekly/<date> and /collateral/<name>
 ├── favicon.svg             # Site icon
 ├── api/reports.js          # Serverless function: indexes reports/, parses each report, merges the manifest

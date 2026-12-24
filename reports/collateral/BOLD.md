@@ -13,7 +13,7 @@
 | ERC-4626 Vault | — |
 | Control Surface | ⚠️ Hybrid — 3 off-chain dependencies (oracle) |
 | Scan Integrity | ✅ No issues detected |
-| Report Date | 2026-09-10 17:48 UTC |
+| Report Date | 2026-12-24 03:42 UTC |
 
 ### Surface Summary
 
@@ -27,9 +27,7 @@
 
 ## Changes Since Last Scan
 
-> Comparing **2026-09-10T17:37:41Z** (block 25948517) → **2026-09-10T17:46:09Z** (block 25948560).
-
-> ✅ No changes to roles, parameters, contracts, or findings.
+> 🆕 First scan with diff support — no baseline yet. Current scan timestamp `2026-12-24T03:34:41Z` (block 26697486) will be the baseline for the next run.
 
 
 ## 📋 Protocol Context
@@ -61,6 +59,15 @@
 
 - **Scope and provenance:** this report covers BOLD and the Liquity contracts that issue and back it. The asset actually proposed for FiRM is ysyBOLD, a Yearn vault that deposits into these Stability Pools; the Yearn stack has its own access control surface and is a separate study, not covered here. Twenty contracts across the three branches plus the shared token and registry, all verified on Etherscan and all compiled from the public liquity/bold repository at the single tagged deployment commit. Sixteen of the seventeen core contracts reproduce byte-for-byte from that commit, and the three branches are one codebase parameterised rather than three separate deployments, with the wstETH and rETH TroveManagers sharing identical runtime bytecode. Current system debt and borrower counts are read live each scan and shown per branch in the Collateral Branches section.
 
+
+**Referenced material**
+
+- **[DOCS]** [CANONICAL source for deployed addresses and the audit roster](https://docs.liquity.org/v2-documentation/technical-docs-and-audits)
+- **[AUDIT]** [Coinspect, Bold Core, Dec 2024 (engagement from Oct 2024)](https://www.coinspect.com/blog/liquity-v2-bold-smart-contract-audit/)
+- **[AUDIT]** [Coinspect, Liquity V2 Governance, Jan 2025](https://www.coinspect.com/blog/liquity-v2-governance-smart-contract-audit/)
+- **[AUDIT]** [Dedaub Core Protocol Audit II, Nov 2024, after Dedaub I and C…](https://dedaub.com/audits/liquity/liquity-v2-second-audit-nov-11-2024/)
+- **[AUDIT]** [Dedaub Cantina Fixes Review, 2025-05-13](https://dedaub.com/audits/liquity/liquity-v2-cantina-fixes-review-may-13-2025/)
+- **[AUDIT]** [Liquity's own summary of the audit programme: 14 engagements…](https://www.liquity.org/blog/auditing-liquity-v2)
 
 </details>
 
@@ -110,9 +117,9 @@
 
 | # | Market | Name | Collateral | Debt (BOLD) | Protocol price | Stability Pool | CR | SCR | % of debt | Pool cover | Troves | shutdownTime |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | [`0x7bcb...Cf5A`](https://etherscan.io/address/0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A) | WETH | 10,435 | 11.3M | 2,439 | 6.9M | 225.0% | 110% | 32.9% | 60.8% ⚠️ | 111 | live |
-| 1 | [`0xA289...8B22`](https://etherscan.io/address/0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22) | wstETH | 16,818 | 18.9M | 3,033 | 7.0M | 269.7% | 120% | 55.0% | 37.0% 🔴 | 85 | live |
-| 2 | [`0xb2B2...e19e`](https://etherscan.io/address/0xb2B2ABEb5C357a234363FF5D180912D319e3e19e) | rETH S shielded | 5,789 | 4.2M | 2,851 | 4.7M | 397.7% | 120% | 12.1% | 112.3% | 20 | live |
+| 0 | [`0x7bcb...Cf5A`](https://etherscan.io/address/0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A) | WETH S shielded | 6,347 | 5.1M | 1,521 | 5.2M | 189.3% | 110% | 26.5% | 101.1% | 87 | live |
+| 1 | [`0xA289...8B22`](https://etherscan.io/address/0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22) | wstETH | 13,735 | 10.3M | 1,909 | 4.7M | 254.9% | 120% | 53.4% | 45.6% 🔴 | 74 | live |
+| 2 | [`0xb2B2...e19e`](https://etherscan.io/address/0xb2B2ABEb5C357a234363FF5D180912D319e3e19e) | rETH | 5,560 | 3.9M | 1,731 | 2.7M | 248.3% | 120% | 20.1% | 70.6% ⚠️ | 17 | live |
 
 <strong>Reading this table</strong>
 
@@ -134,8 +141,7 @@
 <details>
 <summary><strong>🔮 BOLD Oracle Wiring + Immutability Tripwires</strong> <span class="section-sub">live price-source wiring, branch health, and the frozen-authority tripwires</span></summary>
 
-> *Live-read each scan; a repointed feed or retuned delay is flagged in Changes-Since. This section is the LIVE STATE. Liquity itself has no function that can move any of it, which is exactly why it is worth diffing: every row below should be constant forever, so ANY change is a signal rather than routine operation. The first two groups are the tripwires (a non-zero BoldToken.owner would mean this is not the contract we profiled, and a changed CollateralRegistry would mean the same). The priceSource and shutdownTime rows are the branch health indicators: priceSource 0 means the branch is on its primary Chainlink feed, and shutdownTime 0 means the branch is live. The Chainlink rows are the one genuinely mutable hop in the whole chain, and they are mutable by Chainlink, not by Liquity or by any Liquity holder.
-*
+> *Live-read each scan; a repointed feed or retuned delay is flagged in Changes-Since. This section is the LIVE STATE. Liquity itself has no function that can move any of it, which is exactly why it is worth diffing: every row below should be constant forever, so ANY change is a signal rather than routine operation. The first two groups are the tripwires (a non-zero BoldToken.owner would mean this is not the contract we profiled, and a changed CollateralRegistry would mean the same). The priceSource and shutdownTime rows are the branch health indicators: priceSource 0 means the branch is on its primary Chainlink feed, and shutdownTime 0 means the branch is live. The Chainlink rows are the one genuinely mutable hop in the whole chain, and they are mutable by Chainlink, not by Liquity or by any Liquity holder.*
 
 | Piece | Resolves to | Authority | Delay | Note |
 |---|---|---|---|---|
@@ -181,19 +187,19 @@
 1. [Analyst Focus Areas](#analyst-focus-areas)
 2. Contracts
    - [BOLD ★](#c-0x6440f144b7e50d6a8439336510312d2f54beb01d)
-   - [TroveManager (0x7bcb...Cf5A)](#c-0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a)
-   - [TroveManager (0xA289...8B22)](#c-0xa2895d6a3bf110561dfe4b71ca539d84e1928b22)
-   - [TroveManager (0xb2B2...e19e)](#c-0xb2b2abeb5c357a234363ff5d180912d319e3e19e)
    - [CollateralRegistry](#c-0xf949982b91c8c61e952b3ba942cbbfaef5386684)
    - [ActivePool (0x531a...19a0)](#c-0x531a8f99c70d6a56a7cee02d6b4281650d7919a0)
    - [ActivePool (0x9074...532F)](#c-0x9074d72cc82dad1e13e454755aa8f144c479532f)
    - [ActivePool (0xeB5A...6AfE)](#c-0xeb5a8c825582965f1d84606e078620a84ab16afe)
-   - [StabilityPool (0x5721...f9BF)](#c-0x5721cbbd64fc7ae3ef44a0a3f9a790a9264cf9bf)
-   - [StabilityPool (0x9502...e56B)](#c-0x9502b7c397e9aa22fe9db7ef7daf21cd2aebe56b)
-   - [StabilityPool (0xd442...8695)](#c-0xd442e41019b7f5c4dd78f50dc03726c446148695)
    - [BorrowerOperations (0x372A...BC65)](#c-0x372abd1810eaf23cb9d941bbe7596dfb2c46bc65)
    - [BorrowerOperations (0xa741...5DA3)](#c-0xa741a32f9dcfe6adba088fd0f97e90742d7d5da3)
    - [BorrowerOperations (0xe811...7329)](#c-0xe8119fc02953b27a1b48d2573855738485a17329)
+   - [StabilityPool (0x5721...f9BF)](#c-0x5721cbbd64fc7ae3ef44a0a3f9a790a9264cf9bf)
+   - [StabilityPool (0x9502...e56B)](#c-0x9502b7c397e9aa22fe9db7ef7daf21cd2aebe56b)
+   - [StabilityPool (0xd442...8695)](#c-0xd442e41019b7f5c4dd78f50dc03726c446148695)
+   - [TroveManager (0x7bcb...Cf5A)](#c-0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a)
+   - [TroveManager (0xA289...8B22)](#c-0xa2895d6a3bf110561dfe4b71ca539d84e1928b22)
+   - [TroveManager (0xb2B2...e19e)](#c-0xb2b2abeb5c357a234363ff5d180912d319e3e19e)
    - [WETHPriceFeed](#c-0xcc5f8102eb670c89a4a3c567c13851260303c24f)
    - [WSTETHPriceFeed](#c-0xe7aa2ba9e086a379d3beb224098bc634a46e314e)
    - [RETHPriceFeed](#c-0x34f1e9c7dcc279ec70d3c4488eb2d80fba8b7b2b)
@@ -308,6 +314,8 @@
 <details>
 <summary>🔄 **11 volatile parameter(s) observed across 2 contract(s) (≥5 historical changes each)** — Operational tempo signal — high-velocity setters indicate active governance maintenance, oracle keepers, or routinely-tuned risk parameters. Expand to review each parameter's change count and current value; assess against the protocol's stated intent.</summary>
 
+- 🔄 [**Observed: volatile parameter `offset` on StabilityPool**](#c-0x5721cbbd64fc7ae3ef44a0a3f9a790a9264cf9bf) — `offset(uint256 _debtToOffset, uint256 _collToAdd)` changed 47 times. Current value: ``. Assess change pattern.
+- 🔄 [**Observed: volatile parameter `offset` on StabilityPool**](#c-0x9502b7c397e9aa22fe9db7ef7daf21cd2aebe56b) — `offset(uint256 _debtToOffset, uint256 _collToAdd)` changed 12 times. Current value: ``. Assess change pattern.
 - 🔄 [**Observed: volatile parameter `onOpenTrove` on TroveManager**](#c-0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a) — `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` changed 360 times. Current value: ``. Assess change pattern.
 - 🔄 [**Observed: volatile parameter `onOpenTroveAndJoinBatch` on TroveManager**](#c-0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a) — `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` changed 155 times. Current value: ``. Assess change pattern.
 - 🔄 [**Observed: volatile parameter `onCloseTrove` on TroveManager**](#c-0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a) — `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` changed 350 times. Current value: ``. Assess change pattern.
@@ -317,8 +325,6 @@
 - 🔄 [**Observed: volatile parameter `onOpenTrove` on TroveManager**](#c-0xb2b2abeb5c357a234363ff5d180912d319e3e19e) — `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` changed 74 times. Current value: ``. Assess change pattern.
 - 🔄 [**Observed: volatile parameter `onOpenTroveAndJoinBatch` on TroveManager**](#c-0xb2b2abeb5c357a234363ff5d180912d319e3e19e) — `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` changed 29 times. Current value: ``. Assess change pattern.
 - 🔄 [**Observed: volatile parameter `onCloseTrove` on TroveManager**](#c-0xb2b2abeb5c357a234363ff5d180912d319e3e19e) — `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` changed 79 times. Current value: ``. Assess change pattern.
-- 🔄 [**Observed: volatile parameter `offset` on StabilityPool**](#c-0x5721cbbd64fc7ae3ef44a0a3f9a790a9264cf9bf) — `offset(uint256 _debtToOffset, uint256 _collToAdd)` changed 47 times. Current value: ``. Assess change pattern.
-- 🔄 [**Observed: volatile parameter `offset` on StabilityPool**](#c-0x9502b7c397e9aa22fe9db7ef7daf21cd2aebe56b) — `offset(uint256 _debtToOffset, uint256 _collToAdd)` changed 12 times. Current value: ``. Assess change pattern.
 
 </details>
 
@@ -659,285 +665,6 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 | Total calls | 3727 🔄 |
 
 ---
-<a id="c-0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a"></a>
-## > TroveManager `0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A`
-
-> *16 roles · 11 members · 14 functions*
-
-> 🔒 **Immutable References:** `defaultPoolAddress()` → DefaultPool, `stabilityPool()` → StabilityPool, `collateralRegistryAddress()` → CollateralRegistry, `troveNFTAddress()` → LV2_WETH (TroveNFT), `activePool()` → ActivePool, `sortedTroves()` → SortedTroves, `troveNFT()` → LV2_WETH (TroveNFT), `priceFeedAddress()` → WETHPriceFeed, `gasPoolAddress()` → GasPool, `collSurplusPoolAddress()` → CollSurplusPool, `activePoolAddress()` → ActivePool, `stabilityPoolAddress()` → StabilityPool, `borrowerOperationsAddress()` → BorrowerOperations, `sortedTrovesAddress()` → SortedTroves
-
-### > 🟠 `borrowerOperations()`
-
-> **Privileged write functions:**  
-> **Capabilities:** ⏸️ **PAUSE** 💰 **SUPPLY**
-> - `shutdown()` `[PAUSE]`
-> - `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` `[SUPPLY]`
-> - `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` `[SUPPLY]`
-> - `setTroveStatusToActive(uint256 _troveId)`
-> - `onAdjustTroveInterestRate(uint256 _troveId, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, TroveChange calldata _troveChange)`
-> - `onAdjustTrove(uint256 _troveId, uint256 _newColl, uint256 _newDebt, TroveChange calldata _troveChange)`
-> - `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` `[SUPPLY]`
-> - `onAdjustTroveInsideBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)`
-> - `onApplyTroveInterest(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, TroveChange calldata _troveChange)`
-> - `onRegisterBatchManager(address _account, uint256 _annualInterestRate, uint256 _annualManagementFee)`
-> - `onLowerBatchManagerAnnualFee(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualManagementFee)`
-> - `onSetBatchManagerAnnualInterestRate(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, uint256 _upfrontFee)`
-> - `onSetInterestBatchManager(OnSetInterestBatchManagerParams calldata _params)`
-> - `onRemoveFromBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, uint256 _newAnnualInterestRate)`
-
-> **Members (1):**
-
-> | Address | Name / Type | Risk | Granted | Source | Details |
-> |---|---|---|---|---|---|
-> | `0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65` | [↳ BorrowerOperations](#c-0x372abd1810eaf23cb9d941bbe7596dfb2c46bc65) | 🟠 HIGH | — | Storage only |  |
-
-> #### 🔧 Permissioned Parameters
-
-> **`shutdown`** ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
-
-> > 🔴 **Silent setter** — no change event emitted. History reconstructed from calldata (txlist, Safe, Timelock, Governor); pre-governance eras may be missing.
-
-> > This parameter has never been changed since deployment.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `shutdown()` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `PAUSE` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 0 ❄️ |
-
-> #### 💰 Supply Actions
-
-> _Mint / redeem / burn call tracking — last 5 calls per function, total counts preserved._
-
-> **`onCloseTrove`** *(per-asset)* 🔄 **ACTIVE** (350 changes)
-
-> > ⚠️ This parameter has been changed **350 times** — monitor for unexpected modifications.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `SUPPLY` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 350 🔄 |
-
-> **`onOpenTrove`** *(per-asset)* 🔄 **ACTIVE** (360 changes)
-
-> > ⚠️ This parameter has been changed **360 times** — monitor for unexpected modifications.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `SUPPLY` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 360 🔄 |
-
-> **`onOpenTroveAndJoinBatch`** *(per-asset)* 🔄 **ACTIVE** (155 changes)
-
-> > ⚠️ This parameter has been changed **155 times** — monitor for unexpected modifications.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `SUPPLY` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 155 🔄 |
-
----
-<a id="c-0xa2895d6a3bf110561dfe4b71ca539d84e1928b22"></a>
-## > TroveManager `0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22`
-
-> *16 roles · 11 members · 14 functions*
-
-> 🔒 **Immutable References:** `defaultPoolAddress()` → DefaultPool, `stabilityPool()` → StabilityPool, `collateralRegistryAddress()` → CollateralRegistry, `troveNFTAddress()` → LV2_wstETH (TroveNFT), `activePool()` → ActivePool, `sortedTroves()` → SortedTroves, `troveNFT()` → LV2_wstETH (TroveNFT), `priceFeedAddress()` → WSTETHPriceFeed, `gasPoolAddress()` → GasPool, `collSurplusPoolAddress()` → CollSurplusPool, `activePoolAddress()` → ActivePool, `stabilityPoolAddress()` → StabilityPool, `borrowerOperationsAddress()` → BorrowerOperations, `sortedTrovesAddress()` → SortedTroves
-
-### > 🟠 `borrowerOperations()`
-
-> **Privileged write functions:**  
-> **Capabilities:** ⏸️ **PAUSE** 💰 **SUPPLY**
-> - `shutdown()` `[PAUSE]`
-> - `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` `[SUPPLY]`
-> - `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` `[SUPPLY]`
-> - `setTroveStatusToActive(uint256 _troveId)`
-> - `onAdjustTroveInterestRate(uint256 _troveId, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, TroveChange calldata _troveChange)`
-> - `onAdjustTrove(uint256 _troveId, uint256 _newColl, uint256 _newDebt, TroveChange calldata _troveChange)`
-> - `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` `[SUPPLY]`
-> - `onAdjustTroveInsideBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)`
-> - `onApplyTroveInterest(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, TroveChange calldata _troveChange)`
-> - `onRegisterBatchManager(address _account, uint256 _annualInterestRate, uint256 _annualManagementFee)`
-> - `onLowerBatchManagerAnnualFee(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualManagementFee)`
-> - `onSetBatchManagerAnnualInterestRate(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, uint256 _upfrontFee)`
-> - `onSetInterestBatchManager(OnSetInterestBatchManagerParams calldata _params)`
-> - `onRemoveFromBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, uint256 _newAnnualInterestRate)`
-
-> **Members (1):**
-
-> | Address | Name / Type | Risk | Granted | Source | Details |
-> |---|---|---|---|---|---|
-> | `0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3` | [↳ BorrowerOperations](#c-0xa741a32f9dcfe6adba088fd0f97e90742d7d5da3) | 🟠 HIGH | — | Storage only |  |
-
-> #### 🔧 Permissioned Parameters
-
-> **`shutdown`** ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
-
-> > 🔴 **Silent setter** — no change event emitted. History reconstructed from calldata (txlist, Safe, Timelock, Governor); pre-governance eras may be missing.
-
-> > This parameter has never been changed since deployment.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `shutdown()` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `PAUSE` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 0 ❄️ |
-
-> #### 💰 Supply Actions
-
-> _Mint / redeem / burn call tracking — last 5 calls per function, total counts preserved._
-
-> **`onCloseTrove`** *(per-asset)* 🔄 **ACTIVE** (233 changes)
-
-> > ⚠️ This parameter has been changed **233 times** — monitor for unexpected modifications.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `SUPPLY` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 233 🔄 |
-
-> **`onOpenTrove`** *(per-asset)* 🔄 **ACTIVE** (218 changes)
-
-> > ⚠️ This parameter has been changed **218 times** — monitor for unexpected modifications.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `SUPPLY` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 218 🔄 |
-
-> **`onOpenTroveAndJoinBatch`** *(per-asset)* 🔄 **ACTIVE** (115 changes)
-
-> > ⚠️ This parameter has been changed **115 times** — monitor for unexpected modifications.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `SUPPLY` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 115 🔄 |
-
----
-<a id="c-0xb2b2abeb5c357a234363ff5d180912d319e3e19e"></a>
-## > TroveManager `0xb2B2ABEb5C357a234363FF5D180912D319e3e19e`
-
-> *16 roles · 11 members · 14 functions*
-
-> 🔒 **Immutable References:** `defaultPoolAddress()` → DefaultPool, `stabilityPool()` → StabilityPool, `collateralRegistryAddress()` → CollateralRegistry, `troveNFTAddress()` → LV2_rETH (TroveNFT), `activePool()` → ActivePool, `sortedTroves()` → SortedTroves, `troveNFT()` → LV2_rETH (TroveNFT), `priceFeedAddress()` → RETHPriceFeed, `gasPoolAddress()` → GasPool, `collSurplusPoolAddress()` → CollSurplusPool, `activePoolAddress()` → ActivePool, `stabilityPoolAddress()` → StabilityPool, `borrowerOperationsAddress()` → BorrowerOperations, `sortedTrovesAddress()` → SortedTroves
-
-### > 🟠 `borrowerOperations()`
-
-> **Privileged write functions:**  
-> **Capabilities:** ⏸️ **PAUSE** 💰 **SUPPLY**
-> - `shutdown()` `[PAUSE]`
-> - `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` `[SUPPLY]`
-> - `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` `[SUPPLY]`
-> - `setTroveStatusToActive(uint256 _troveId)`
-> - `onAdjustTroveInterestRate(uint256 _troveId, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, TroveChange calldata _troveChange)`
-> - `onAdjustTrove(uint256 _troveId, uint256 _newColl, uint256 _newDebt, TroveChange calldata _troveChange)`
-> - `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` `[SUPPLY]`
-> - `onAdjustTroveInsideBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)`
-> - `onApplyTroveInterest(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, TroveChange calldata _troveChange)`
-> - `onRegisterBatchManager(address _account, uint256 _annualInterestRate, uint256 _annualManagementFee)`
-> - `onLowerBatchManagerAnnualFee(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualManagementFee)`
-> - `onSetBatchManagerAnnualInterestRate(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, uint256 _upfrontFee)`
-> - `onSetInterestBatchManager(OnSetInterestBatchManagerParams calldata _params)`
-> - `onRemoveFromBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, uint256 _newAnnualInterestRate)`
-
-> **Members (1):**
-
-> | Address | Name / Type | Risk | Granted | Source | Details |
-> |---|---|---|---|---|---|
-> | `0xe8119fC02953B27a1b48D2573855738485A17329` | [↳ BorrowerOperations](#c-0xe8119fc02953b27a1b48d2573855738485a17329) | 🟠 HIGH | — | Storage only |  |
-
-> #### 🔧 Permissioned Parameters
-
-> **`shutdown`** ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
-
-> > 🔴 **Silent setter** — no change event emitted. History reconstructed from calldata (txlist, Safe, Timelock, Governor); pre-governance eras may be missing.
-
-> > This parameter has never been changed since deployment.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `shutdown()` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `PAUSE` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 0 ❄️ |
-
-> #### 💰 Supply Actions
-
-> _Mint / redeem / burn call tracking — last 5 calls per function, total counts preserved._
-
-> **`onCloseTrove`** *(per-asset)* 🔄 **ACTIVE** (79 changes)
-
-> > ⚠️ This parameter has been changed **79 times** — monitor for unexpected modifications.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `SUPPLY` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 79 🔄 |
-
-> **`onOpenTrove`** *(per-asset)* 🔄 **ACTIVE** (74 changes)
-
-> > ⚠️ This parameter has been changed **74 times** — monitor for unexpected modifications.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `SUPPLY` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 74 🔄 |
-
-> **`onOpenTroveAndJoinBatch`** *(per-asset)* 🔄 **ACTIVE** (29 changes)
-
-> > ⚠️ This parameter has been changed **29 times** — monitor for unexpected modifications.
-
-> | Field | Value |
-> |---|---|
-> | Setter | `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` |
-> | Gated by | `borrowerOperations()` |
-> | Tags | `SUPPLY` |
-> | Last called | — |
-> | Called by | — |
-> | Total calls | 29 🔄 |
-
----
 <a id="c-0xf949982b91c8c61e952b3ba942cbbfaef5386684"></a>
 ## > CollateralRegistry `0xf949982B91C8c61e952B3bA942cbbfaef5386684`
 
@@ -951,7 +678,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > *9 roles · 7 members · 8 functions*
 
-> 🔒 **Immutable References:** `collTokenAddress()` → wstETH (WstETH), `collToken()` → wstETH (WstETH), `interestRouter()` → Governance, `stabilityPoolAddress()` → StabilityPool
+> 🔒 **Immutable References:** `collToken()` → wstETH (WstETH), `interestRouter()` → Governance, `collTokenAddress()` → wstETH (WstETH), `stabilityPoolAddress()` → StabilityPool
 
 ### > 🟠 `borrowerOperationsAddress()`
 
@@ -1076,7 +803,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > *9 roles · 7 members · 8 functions*
 
-> 🔒 **Immutable References:** `collTokenAddress()` → rETH (RocketTokenRETH), `collToken()` → rETH (RocketTokenRETH), `interestRouter()` → Governance, `stabilityPoolAddress()` → StabilityPool
+> 🔒 **Immutable References:** `collToken()` → rETH (RocketTokenRETH), `interestRouter()` → Governance, `collTokenAddress()` → rETH (RocketTokenRETH), `stabilityPoolAddress()` → StabilityPool
 
 ### > 🟠 `borrowerOperationsAddress()`
 
@@ -1201,7 +928,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > *9 roles · 7 members · 8 functions*
 
-> 🔒 **Immutable References:** `collTokenAddress()` → WETH (WETH9), `collToken()` → WETH (WETH9), `interestRouter()` → Governance, `stabilityPoolAddress()` → StabilityPool
+> 🔒 **Immutable References:** `collToken()` → WETH (WETH9), `interestRouter()` → Governance, `collTokenAddress()` → WETH (WETH9), `stabilityPoolAddress()` → StabilityPool
 
 ### > 🟠 `borrowerOperationsAddress()`
 
@@ -1321,12 +1048,36 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | Total calls | 10000 🔄 |
 
 ---
+<a id="c-0x372abd1810eaf23cb9d941bbe7596dfb2c46bc65"></a>
+## > BorrowerOperations `0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65`
+
+> *10 roles · 9 members · 0 functions*
+
+> 🔒 **Immutable References:** `activePool()` → ActivePool, `troveNFTAddress()` → LV2_WETH (TroveNFT), `gasPoolAddress()` → GasPool, `sortedTrovesAddress()` → SortedTroves, `defaultPoolAddress()` → DefaultPool, `troveManagerAddress()` → TroveManager, `activePoolAddress()` → ActivePool, `priceFeedAddress()` → WETHPriceFeed, `collSurplusPoolAddress()` → CollSurplusPool
+
+---
+<a id="c-0xa741a32f9dcfe6adba088fd0f97e90742d7d5da3"></a>
+## > BorrowerOperations `0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3`
+
+> *10 roles · 9 members · 0 functions*
+
+> 🔒 **Immutable References:** `activePool()` → ActivePool, `troveNFTAddress()` → LV2_wstETH (TroveNFT), `gasPoolAddress()` → GasPool, `sortedTrovesAddress()` → SortedTroves, `defaultPoolAddress()` → DefaultPool, `troveManagerAddress()` → TroveManager, `activePoolAddress()` → ActivePool, `priceFeedAddress()` → WSTETHPriceFeed, `collSurplusPoolAddress()` → CollSurplusPool
+
+---
+<a id="c-0xe8119fc02953b27a1b48d2573855738485a17329"></a>
+## > BorrowerOperations `0xe8119fC02953B27a1b48D2573855738485A17329`
+
+> *10 roles · 9 members · 0 functions*
+
+> 🔒 **Immutable References:** `activePool()` → ActivePool, `troveNFTAddress()` → LV2_rETH (TroveNFT), `gasPoolAddress()` → GasPool, `sortedTrovesAddress()` → SortedTroves, `defaultPoolAddress()` → DefaultPool, `troveManagerAddress()` → TroveManager, `activePoolAddress()` → ActivePool, `priceFeedAddress()` → RETHPriceFeed, `collSurplusPoolAddress()` → CollSurplusPool
+
+---
 <a id="c-0x5721cbbd64fc7ae3ef44a0a3f9a790a9264cf9bf"></a>
 ## > StabilityPool `0x5721cbbd64fc7Ae3Ef44A0A3F9a790A9264Cf9BF`
 
 > *9 roles · 6 members · 2 functions*
 
-> 🔒 **Immutable References:** `defaultPoolAddress()` → DefaultPool, `collToken()` → WETH (WETH9), `troveManagerAddress()` → TroveManager, `priceFeedAddress()` → WETHPriceFeed, `activePoolAddress()` → ActivePool
+> 🔒 **Immutable References:** `collToken()` → WETH (WETH9), `defaultPoolAddress()` → DefaultPool, `troveManagerAddress()` → TroveManager, `activePoolAddress()` → ActivePool, `priceFeedAddress()` → WETHPriceFeed
 
 ### > 🟠 `troveManager()`
 
@@ -1386,7 +1137,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > *9 roles · 6 members · 2 functions*
 
-> 🔒 **Immutable References:** `defaultPoolAddress()` → DefaultPool, `collToken()` → wstETH (WstETH), `troveManagerAddress()` → TroveManager, `priceFeedAddress()` → WSTETHPriceFeed, `activePoolAddress()` → ActivePool
+> 🔒 **Immutable References:** `collToken()` → wstETH (WstETH), `defaultPoolAddress()` → DefaultPool, `troveManagerAddress()` → TroveManager, `activePoolAddress()` → ActivePool, `priceFeedAddress()` → WSTETHPriceFeed
 
 ### > 🟠 `troveManager()`
 
@@ -1446,7 +1197,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > *9 roles · 6 members · 2 functions*
 
-> 🔒 **Immutable References:** `defaultPoolAddress()` → DefaultPool, `collToken()` → rETH (RocketTokenRETH), `troveManagerAddress()` → TroveManager, `priceFeedAddress()` → RETHPriceFeed, `activePoolAddress()` → ActivePool
+> 🔒 **Immutable References:** `collToken()` → rETH (RocketTokenRETH), `defaultPoolAddress()` → DefaultPool, `troveManagerAddress()` → TroveManager, `activePoolAddress()` → ActivePool, `priceFeedAddress()` → RETHPriceFeed
 
 ### > 🟠 `troveManager()`
 
@@ -1499,28 +1250,283 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 > | Total calls | 4 |
 
 ---
-<a id="c-0x372abd1810eaf23cb9d941bbe7596dfb2c46bc65"></a>
-## > BorrowerOperations `0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65`
+<a id="c-0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a"></a>
+## > TroveManager `0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A`
 
-> *10 roles · 9 members · 0 functions*
+> *16 roles · 11 members · 14 functions*
 
-> 🔒 **Immutable References:** `defaultPoolAddress()` → DefaultPool, `troveManagerAddress()` → TroveManager, `troveNFTAddress()` → LV2_WETH (TroveNFT), `activePool()` → ActivePool, `priceFeedAddress()` → WETHPriceFeed, `collSurplusPoolAddress()` → CollSurplusPool, `gasPoolAddress()` → GasPool, `activePoolAddress()` → ActivePool, `sortedTrovesAddress()` → SortedTroves
+> 🔒 **Immutable References:** `activePool()` → ActivePool, `troveNFT()` → LV2_WETH (TroveNFT), `sortedTroves()` → SortedTroves, `troveNFTAddress()` → LV2_WETH (TroveNFT), `gasPoolAddress()` → GasPool, `sortedTrovesAddress()` → SortedTroves, `collateralRegistryAddress()` → CollateralRegistry, `defaultPoolAddress()` → DefaultPool, `stabilityPool()` → StabilityPool, `stabilityPoolAddress()` → StabilityPool, `activePoolAddress()` → ActivePool, `priceFeedAddress()` → WETHPriceFeed, `collSurplusPoolAddress()` → CollSurplusPool, `borrowerOperationsAddress()` → BorrowerOperations
+
+### > 🟠 `borrowerOperations()`
+
+> **Privileged write functions:**  
+> **Capabilities:** ⏸️ **PAUSE** 💰 **SUPPLY**
+> - `shutdown()` `[PAUSE]`
+> - `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` `[SUPPLY]`
+> - `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` `[SUPPLY]`
+> - `setTroveStatusToActive(uint256 _troveId)`
+> - `onAdjustTroveInterestRate(uint256 _troveId, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, TroveChange calldata _troveChange)`
+> - `onAdjustTrove(uint256 _troveId, uint256 _newColl, uint256 _newDebt, TroveChange calldata _troveChange)`
+> - `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` `[SUPPLY]`
+> - `onAdjustTroveInsideBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)`
+> - `onApplyTroveInterest(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, TroveChange calldata _troveChange)`
+> - `onRegisterBatchManager(address _account, uint256 _annualInterestRate, uint256 _annualManagementFee)`
+> - `onLowerBatchManagerAnnualFee(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualManagementFee)`
+> - `onSetBatchManagerAnnualInterestRate(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, uint256 _upfrontFee)`
+> - `onSetInterestBatchManager(OnSetInterestBatchManagerParams calldata _params)`
+> - `onRemoveFromBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, uint256 _newAnnualInterestRate)`
+
+> **Members (1):**
+
+> | Address | Name / Type | Risk | Granted | Source | Details |
+> |---|---|---|---|---|---|
+> | `0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65` | [↳ BorrowerOperations](#c-0x372abd1810eaf23cb9d941bbe7596dfb2c46bc65) | 🟠 HIGH | — | Storage only |  |
+
+> #### 🔧 Permissioned Parameters
+
+> **`shutdown`** ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
+
+> > 🔴 **Silent setter** — no change event emitted. History reconstructed from calldata (txlist, Safe, Timelock, Governor); pre-governance eras may be missing.
+
+> > This parameter has never been changed since deployment.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `shutdown()` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `PAUSE` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 0 ❄️ |
+
+> #### 💰 Supply Actions
+
+> _Mint / redeem / burn call tracking — last 5 calls per function, total counts preserved._
+
+> **`onCloseTrove`** *(per-asset)* 🔄 **ACTIVE** (350 changes)
+
+> > ⚠️ This parameter has been changed **350 times** — monitor for unexpected modifications.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `SUPPLY` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 350 🔄 |
+
+> **`onOpenTrove`** *(per-asset)* 🔄 **ACTIVE** (360 changes)
+
+> > ⚠️ This parameter has been changed **360 times** — monitor for unexpected modifications.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `SUPPLY` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 360 🔄 |
+
+> **`onOpenTroveAndJoinBatch`** *(per-asset)* 🔄 **ACTIVE** (155 changes)
+
+> > ⚠️ This parameter has been changed **155 times** — monitor for unexpected modifications.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `SUPPLY` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 155 🔄 |
 
 ---
-<a id="c-0xa741a32f9dcfe6adba088fd0f97e90742d7d5da3"></a>
-## > BorrowerOperations `0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3`
+<a id="c-0xa2895d6a3bf110561dfe4b71ca539d84e1928b22"></a>
+## > TroveManager `0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22`
 
-> *10 roles · 9 members · 0 functions*
+> *16 roles · 11 members · 14 functions*
 
-> 🔒 **Immutable References:** `defaultPoolAddress()` → DefaultPool, `troveManagerAddress()` → TroveManager, `troveNFTAddress()` → LV2_wstETH (TroveNFT), `activePool()` → ActivePool, `priceFeedAddress()` → WSTETHPriceFeed, `collSurplusPoolAddress()` → CollSurplusPool, `gasPoolAddress()` → GasPool, `activePoolAddress()` → ActivePool, `sortedTrovesAddress()` → SortedTroves
+> 🔒 **Immutable References:** `activePool()` → ActivePool, `troveNFT()` → LV2_wstETH (TroveNFT), `sortedTroves()` → SortedTroves, `troveNFTAddress()` → LV2_wstETH (TroveNFT), `gasPoolAddress()` → GasPool, `sortedTrovesAddress()` → SortedTroves, `collateralRegistryAddress()` → CollateralRegistry, `defaultPoolAddress()` → DefaultPool, `stabilityPool()` → StabilityPool, `stabilityPoolAddress()` → StabilityPool, `activePoolAddress()` → ActivePool, `priceFeedAddress()` → WSTETHPriceFeed, `collSurplusPoolAddress()` → CollSurplusPool, `borrowerOperationsAddress()` → BorrowerOperations
+
+### > 🟠 `borrowerOperations()`
+
+> **Privileged write functions:**  
+> **Capabilities:** ⏸️ **PAUSE** 💰 **SUPPLY**
+> - `shutdown()` `[PAUSE]`
+> - `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` `[SUPPLY]`
+> - `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` `[SUPPLY]`
+> - `setTroveStatusToActive(uint256 _troveId)`
+> - `onAdjustTroveInterestRate(uint256 _troveId, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, TroveChange calldata _troveChange)`
+> - `onAdjustTrove(uint256 _troveId, uint256 _newColl, uint256 _newDebt, TroveChange calldata _troveChange)`
+> - `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` `[SUPPLY]`
+> - `onAdjustTroveInsideBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)`
+> - `onApplyTroveInterest(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, TroveChange calldata _troveChange)`
+> - `onRegisterBatchManager(address _account, uint256 _annualInterestRate, uint256 _annualManagementFee)`
+> - `onLowerBatchManagerAnnualFee(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualManagementFee)`
+> - `onSetBatchManagerAnnualInterestRate(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, uint256 _upfrontFee)`
+> - `onSetInterestBatchManager(OnSetInterestBatchManagerParams calldata _params)`
+> - `onRemoveFromBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, uint256 _newAnnualInterestRate)`
+
+> **Members (1):**
+
+> | Address | Name / Type | Risk | Granted | Source | Details |
+> |---|---|---|---|---|---|
+> | `0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3` | [↳ BorrowerOperations](#c-0xa741a32f9dcfe6adba088fd0f97e90742d7d5da3) | 🟠 HIGH | — | Storage only |  |
+
+> #### 🔧 Permissioned Parameters
+
+> **`shutdown`** ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
+
+> > 🔴 **Silent setter** — no change event emitted. History reconstructed from calldata (txlist, Safe, Timelock, Governor); pre-governance eras may be missing.
+
+> > This parameter has never been changed since deployment.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `shutdown()` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `PAUSE` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 0 ❄️ |
+
+> #### 💰 Supply Actions
+
+> _Mint / redeem / burn call tracking — last 5 calls per function, total counts preserved._
+
+> **`onCloseTrove`** *(per-asset)* 🔄 **ACTIVE** (233 changes)
+
+> > ⚠️ This parameter has been changed **233 times** — monitor for unexpected modifications.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `SUPPLY` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 233 🔄 |
+
+> **`onOpenTrove`** *(per-asset)* 🔄 **ACTIVE** (218 changes)
+
+> > ⚠️ This parameter has been changed **218 times** — monitor for unexpected modifications.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `SUPPLY` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 218 🔄 |
+
+> **`onOpenTroveAndJoinBatch`** *(per-asset)* 🔄 **ACTIVE** (115 changes)
+
+> > ⚠️ This parameter has been changed **115 times** — monitor for unexpected modifications.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `SUPPLY` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 115 🔄 |
 
 ---
-<a id="c-0xe8119fc02953b27a1b48d2573855738485a17329"></a>
-## > BorrowerOperations `0xe8119fC02953B27a1b48D2573855738485A17329`
+<a id="c-0xb2b2abeb5c357a234363ff5d180912d319e3e19e"></a>
+## > TroveManager `0xb2B2ABEb5C357a234363FF5D180912D319e3e19e`
 
-> *10 roles · 9 members · 0 functions*
+> *16 roles · 11 members · 14 functions*
 
-> 🔒 **Immutable References:** `defaultPoolAddress()` → DefaultPool, `troveManagerAddress()` → TroveManager, `troveNFTAddress()` → LV2_rETH (TroveNFT), `activePool()` → ActivePool, `priceFeedAddress()` → RETHPriceFeed, `collSurplusPoolAddress()` → CollSurplusPool, `gasPoolAddress()` → GasPool, `activePoolAddress()` → ActivePool, `sortedTrovesAddress()` → SortedTroves
+> 🔒 **Immutable References:** `activePool()` → ActivePool, `troveNFT()` → LV2_rETH (TroveNFT), `sortedTroves()` → SortedTroves, `troveNFTAddress()` → LV2_rETH (TroveNFT), `gasPoolAddress()` → GasPool, `sortedTrovesAddress()` → SortedTroves, `collateralRegistryAddress()` → CollateralRegistry, `defaultPoolAddress()` → DefaultPool, `stabilityPool()` → StabilityPool, `stabilityPoolAddress()` → StabilityPool, `activePoolAddress()` → ActivePool, `priceFeedAddress()` → RETHPriceFeed, `collSurplusPoolAddress()` → CollSurplusPool, `borrowerOperationsAddress()` → BorrowerOperations
+
+### > 🟠 `borrowerOperations()`
+
+> **Privileged write functions:**  
+> **Capabilities:** ⏸️ **PAUSE** 💰 **SUPPLY**
+> - `shutdown()` `[PAUSE]`
+> - `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` `[SUPPLY]`
+> - `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` `[SUPPLY]`
+> - `setTroveStatusToActive(uint256 _troveId)`
+> - `onAdjustTroveInterestRate(uint256 _troveId, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, TroveChange calldata _troveChange)`
+> - `onAdjustTrove(uint256 _troveId, uint256 _newColl, uint256 _newDebt, TroveChange calldata _troveChange)`
+> - `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` `[SUPPLY]`
+> - `onAdjustTroveInsideBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)`
+> - `onApplyTroveInterest(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, TroveChange calldata _troveChange)`
+> - `onRegisterBatchManager(address _account, uint256 _annualInterestRate, uint256 _annualManagementFee)`
+> - `onLowerBatchManagerAnnualFee(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualManagementFee)`
+> - `onSetBatchManagerAnnualInterestRate(address _batchAddress, uint256 _newColl, uint256 _newDebt, uint256 _newAnnualInterestRate, uint256 _upfrontFee)`
+> - `onSetInterestBatchManager(OnSetInterestBatchManagerParams calldata _params)`
+> - `onRemoveFromBatch(uint256 _troveId, uint256 _newTroveColl, uint256 _newTroveDebt, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt, uint256 _newAnnualInterestRate)`
+
+> **Members (1):**
+
+> | Address | Name / Type | Risk | Granted | Source | Details |
+> |---|---|---|---|---|---|
+> | `0xe8119fC02953B27a1b48D2573855738485A17329` | [↳ BorrowerOperations](#c-0xe8119fc02953b27a1b48d2573855738485a17329) | 🟠 HIGH | — | Storage only |  |
+
+> #### 🔧 Permissioned Parameters
+
+> **`shutdown`** ❄️ **DORMANT** 🔴 **SILENT** *(no event)*
+
+> > 🔴 **Silent setter** — no change event emitted. History reconstructed from calldata (txlist, Safe, Timelock, Governor); pre-governance eras may be missing.
+
+> > This parameter has never been changed since deployment.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `shutdown()` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `PAUSE` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 0 ❄️ |
+
+> #### 💰 Supply Actions
+
+> _Mint / redeem / burn call tracking — last 5 calls per function, total counts preserved._
+
+> **`onCloseTrove`** *(per-asset)* 🔄 **ACTIVE** (79 changes)
+
+> > ⚠️ This parameter has been changed **79 times** — monitor for unexpected modifications.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `onCloseTrove(uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _newBatchColl, uint256 _newBatchDebt)` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `SUPPLY` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 79 🔄 |
+
+> **`onOpenTrove`** *(per-asset)* 🔄 **ACTIVE** (74 changes)
+
+> > ⚠️ This parameter has been changed **74 times** — monitor for unexpected modifications.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `SUPPLY` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 74 🔄 |
+
+> **`onOpenTroveAndJoinBatch`** *(per-asset)* 🔄 **ACTIVE** (29 changes)
+
+> > ⚠️ This parameter has been changed **29 times** — monitor for unexpected modifications.
+
+> | Field | Value |
+> |---|---|
+> | Setter | `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)` |
+> | Gated by | `borrowerOperations()` |
+> | Tags | `SUPPLY` |
+> | Last called | — |
+> | Called by | — |
+> | Total calls | 29 🔄 |
 
 ---
 <a id="c-0xcc5f8102eb670c89a4a3c567c13851260303c24f"></a>
@@ -1582,7 +1588,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > *4 roles · 3 members · 4 functions*
 
-> 🔒 **Immutable References:** `collTokenAddress()` → wstETH (WstETH), `collToken()` → wstETH (WstETH)
+> 🔒 **Immutable References:** `collToken()` → wstETH (WstETH), `collTokenAddress()` → wstETH (WstETH)
 
 ### > 🟠 `activePoolAddress()`
 
@@ -1614,7 +1620,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > *4 roles · 3 members · 4 functions*
 
-> 🔒 **Immutable References:** `collTokenAddress()` → rETH (RocketTokenRETH), `collToken()` → rETH (RocketTokenRETH)
+> 🔒 **Immutable References:** `collToken()` → rETH (RocketTokenRETH), `collTokenAddress()` → rETH (RocketTokenRETH)
 
 ### > 🟠 `activePoolAddress()`
 
@@ -1646,7 +1652,7 @@ _Mint / redeem / burn call tracking — last 5 calls per function, total counts 
 
 > *4 roles · 3 members · 4 functions*
 
-> 🔒 **Immutable References:** `collTokenAddress()` → WETH (WETH9), `collToken()` → WETH (WETH9)
+> 🔒 **Immutable References:** `collToken()` → WETH (WETH9), `collTokenAddress()` → WETH (WETH9)
 
 ### > 🟠 `activePoolAddress()`
 
@@ -1713,8 +1719,8 @@ Controls **3 role(s)** across **3 contract(s)**
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
 | BoldToken `0x6440...B01D` | `borrowerOperations-WETH` | `borrowerOperationsAddresses (internal mapping, no getter)` | — |
-| TroveManager `0x7bcb...Cf5A` | `borrowerOperations()` | `shutdown()`, `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)`, `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)`, `setTroveStatusToActive(uint256 _troveId)` +10 more | — |
 | ActivePool `0xeB5A...6AfE` | `borrowerOperationsAddress()` | `sendColl(address _account, uint256 _amount)`, `receiveColl(uint256 _amount)`, `accountForReceivedColl(uint256 _amount)`, `mintAggInterestAndAccountForTroveChange(TroveChange calldata _troveChange, address _batchAddress)` +1 more | — |
+| TroveManager `0x7bcb...Cf5A` | `borrowerOperations()` | `shutdown()`, `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)`, `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)`, `setTroveStatusToActive(uint256 _troveId)` +10 more | — |
 
 ### 🟠 `0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3` — BorrowerOperations
 Controls **3 role(s)** across **3 contract(s)**
@@ -1722,8 +1728,8 @@ Controls **3 role(s)** across **3 contract(s)**
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
 | BoldToken `0x6440...B01D` | `borrowerOperations-wstETH` | `borrowerOperationsAddresses (internal mapping, no getter)` | — |
-| TroveManager `0xA289...8B22` | `borrowerOperations()` | `shutdown()`, `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)`, `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)`, `setTroveStatusToActive(uint256 _troveId)` +10 more | — |
 | ActivePool `0x531a...19a0` | `borrowerOperationsAddress()` | `sendColl(address _account, uint256 _amount)`, `receiveColl(uint256 _amount)`, `accountForReceivedColl(uint256 _amount)`, `mintAggInterestAndAccountForTroveChange(TroveChange calldata _troveChange, address _batchAddress)` +1 more | — |
+| TroveManager `0xA289...8B22` | `borrowerOperations()` | `shutdown()`, `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)`, `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)`, `setTroveStatusToActive(uint256 _troveId)` +10 more | — |
 
 ### 🟠 `0xe8119fC02953B27a1b48D2573855738485A17329` — BorrowerOperations
 Controls **3 role(s)** across **3 contract(s)**
@@ -1731,8 +1737,8 @@ Controls **3 role(s)** across **3 contract(s)**
 | Contract | Role | Privileged Functions | Granted |
 |---|---|---|---|
 | BoldToken `0x6440...B01D` | `borrowerOperations-rETH` | `borrowerOperationsAddresses (internal mapping, no getter)` | — |
-| TroveManager `0xb2B2...e19e` | `borrowerOperations()` | `shutdown()`, `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)`, `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)`, `setTroveStatusToActive(uint256 _troveId)` +10 more | — |
 | ActivePool `0x9074...532F` | `borrowerOperationsAddress()` | `sendColl(address _account, uint256 _amount)`, `receiveColl(uint256 _amount)`, `accountForReceivedColl(uint256 _amount)`, `mintAggInterestAndAccountForTroveChange(TroveChange calldata _troveChange, address _batchAddress)` +1 more | — |
+| TroveManager `0xb2B2...e19e` | `borrowerOperations()` | `shutdown()`, `onOpenTrove(address _owner, uint256 _troveId, TroveChange memory _troveChange, uint256 _annualInterestRate)`, `onOpenTroveAndJoinBatch(address _owner, uint256 _troveId, TroveChange memory _troveChange, address _batchAddress, uint256 _batchColl, uint256 _batchDebt)`, `setTroveStatusToActive(uint256 _troveId)` +10 more | — |
 
 ### 🟠 `0xeB5A8C825582965f1d84606E078620a84ab16AfE` — ActivePool
 Controls **3 role(s)** across **3 contract(s)**
@@ -1791,8 +1797,8 @@ Controls **2 role(s)** across **2 contract(s)**
 
 | Source | Status |
 |---|---|
-| OFAC SDN | ✅ OFAC SDN screened (124 ETH addresses, cache: 2026-09-09) |
-| Chainalysis | ✅ Chainalysis screened |
+| OFAC SDN | ✅ OFAC SDN screened (127 ETH addresses, cache: 2026-12-24) |
+| Chainalysis | — Chainalysis not configured (no API key) |
 | **Result** | 37 addresses screened · ✅ 0 flagged |
 
 ---

@@ -64,6 +64,8 @@ h1{font-size:2rem;line-height:1.15;margin:.3rem 0 .4rem;letter-spacing:-.01em}
 .lede-list li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--rule)}
 .lede-list b{color:var(--text);font-weight:600}
 .counts{display:grid;grid-template-columns:repeat(4,auto);gap:10px;list-style:none}
+/* The chart under the hero is the opening's second half: the same page surface, no rule or heading between them. */
+.intro-chart{padding:26px 0 6px}
 .counts li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.55rem .9rem;min-width:118px}
 .counts b{display:block;font-size:1.35rem;line-height:1.1;font-family:var(--mono);white-space:nowrap}
 .counts b a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-2)}
@@ -212,6 +214,7 @@ details.older .timeline{margin-top:8px}
 .doc-l .up{padding-left:16px;color:var(--muted);font-size:.76rem;font-weight:400}
 .doc-l .up:empty{display:none}
 .nw{white-space:nowrap}
+@media (min-width:600px){.nw-wide{white-space:nowrap}}   /* a hero tile breaks before "pre-screenings", not inside it */
 .kind{display:inline-flex;align-items:center;gap:7px}
 .kind::before{content:"";flex-shrink:0;width:9px;height:9px;border-radius:2px;background:var(--k,#8fb0e8)}
 .k-pre{--k:#8fb0e8}.k-ass{--k:#9fd8a8}.k-ref{--k:#c4b5fd}.k-add{--k:#f0a3c4}.k-memo{--k:#f2c46d}.k-log{--k:#a7b2c9}
@@ -316,9 +319,10 @@ button.btn{cursor:pointer;font-family:inherit}
 
 /* 2026-12-24: wide screens use the space beside the intro: the four counts as a 2 x 2 block on the right */
 @media (min-width:1200px){
-  .intro{display:grid;grid-template-columns:minmax(0,700px) minmax(0,1fr);align-items:center;gap:40px;padding:40px 0 36px}
-  .counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;justify-self:end;width:100%;max-width:440px}
+  .intro{display:grid;grid-template-columns:minmax(0,700px) minmax(0,1fr);align-items:center;gap:40px;padding:40px 0 8px}
+  .intro-chart{padding-top:30px}
+  .counts{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;justify-self:end;width:100%;max-width:440px}
   .counts li{padding:1rem 1.15rem;min-width:0}
   .counts b{font-size:1.7rem}
-  .counts li>span{font-size:.82rem}
+  .counts li>span{font-size:.82rem;display:block;line-height:1.3}
 }

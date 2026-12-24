@@ -7,6 +7,7 @@
   <meta name="description" content="Inverse Finance Risk Working Group: weekly access control checkups, an access control report per asset, and the RWG's FiRM collateral risk assessments and pre-screenings." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="timeline.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,7 +30,9 @@
   </header>
 
   <main id="main" class="wrap">
-    <section class="intro" id="top" aria-labelledby="h-top">
+    <!-- ============ THE OPENING: who the RWG is and what the page holds, then how that coverage came about ============ -->
+    <section class="opening" id="top" aria-labelledby="h-top">
+    <div class="intro">
       <div class="intro-text">
         <p class="eyebrow">Inverse Finance · Risk Working Group</p>
         <h1 id="h-top">Risk Working Group Reports</h1>
@@ -39,7 +42,7 @@
           <li><b>Weekly Access Control Checkups</b>: published every Monday; what changed in each asset's access
             controls during the week.</li>
           <li><b>Access Control Reports</b>: one per asset; every role and who holds it, as of the scan date on
-            its card. The assets in the weekly checkup show their latest weekly scan; an earlier report stays
+            its card. The assets scanned each week show their latest weekly scan; an earlier report stays
             one click away.</li>
           <li><b>Risk Assessments &amp; Pre-screenings</b>: the RWG's own reviews of assets proposed as FiRM collateral, listed or not,
             kept in a public GitHub repository, each with its upload date.</li>
@@ -49,8 +52,11 @@
         <li><b id="n-latest">–</b><span>latest checkup</span></li>
         <li><b id="n-weekly">–</b><span>weekly checkups</span></li>
         <li><b id="n-acr">–</b><span>access control reports</span></li>
-        <li><b id="n-ra">–</b><span>risk documents</span></li>
+        <li><b id="n-ra">–</b><span>assessments &amp; <span class="nw-wide">pre-screenings</span></span></li>
       </ul>
+    </div>
+    <!-- The chart (timeline.js, drawn from the data the page loads): the second half of the opening, no heading of its own -->
+    <div class="intro-chart" id="scope"><div id="scope-timeline"><p class="note">Loading the timeline…</p></div></div>
     </section>
 
     <!-- ============ WEEKLY ACCESS CONTROL CHECKUPS ============ -->
@@ -84,7 +90,7 @@
         <span class="pill" id="pill-acr"></span>
         <p>One Trustfall report per asset: every role, who holds it and what stands behind it (a multisig, a
           timelock or a single key), down to the parameters that can move risk in one transaction. For the assets
-          in the weekly checkup, the report is refreshed with each checkup.</p>
+          scanned each week, the report is refreshed with each checkup.</p>
       </div>
       <ul class="legend" aria-label="How to read a card">
         <li><b>Upgradable</b>: the code can be replaced through a proxy.</li>
@@ -135,8 +141,8 @@
         </div>
         <dl>
           <div><dt>Weekly Access Control Checkups</dt><dd>What changed this week, across every asset. Every Monday.</dd></div>
-          <div><dt>Access Control Reports</dt><dd>The full map of one asset's roles and levers, as of the scan date on its card. The assets in the weekly
-            checkup show their latest weekly scan; an earlier report is one click away.</dd></div>
+          <div><dt>Access Control Reports</dt><dd>The full map of one asset's roles and levers, as of the scan date on its card. The assets scanned
+            each week show their latest weekly scan; an earlier report is one click away.</dd></div>
           <div><dt>Risk Assessments &amp; Pre-screenings</dt><dd>The RWG's judgement on an asset used, or proposed, as FiRM collateral.</dd></div>
         </dl>
       </div>
@@ -149,6 +155,7 @@
       advice. Findings reflect on-chain state at the time of scanning, may be incomplete, and come without warranty.</p>
   </footer>
 
+  <script src="timeline.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
