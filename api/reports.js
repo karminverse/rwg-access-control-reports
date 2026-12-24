@@ -3,6 +3,7 @@ const path = require("node:path");
 
 const ROOT = process.cwd();
 const REPORTS_DIR = path.join(ROOT, "reports");
+const WEEKLY_NAME = "Weekly Access Control Checkup";
 
 async function listFiles(dir, pattern) {
   try {
@@ -121,7 +122,12 @@ async function parseReportHead(mdPath) {
   // proxy / upgradability
   const pxRaw = meta["Proxy Status"] || "";
   let proxy = null;
-  if (/yes/i.test(pxRaw)) {
+  if (/immutable/i.test(pxRaw)) {
+    // "YES ... (immutable: logic address is a bytecode constant)": a proxy whose logic cannot be
+    // replaced, so it is not upgradable (Yearn ysyBOLD). fixedLogic lets the page say so.
+    const impl = (pxRaw.match(/0x[0-9a-fA-F]{40}/) || [null])[0];
+    proxy = { upgradable: false, fixedLogic: /yes/i.test(pxRaw), kind: null, impl: impl || null };
+  } else if (/yes/i.test(pxRaw)) {
     let kind = (pxRaw.match(/\b(UUPS|Transparent\w*|Beacon)\b/i) || [null])[0];
     if (kind && /^transparent/i.test(kind)) kind = "Transparent"; // tidy the long form
     const impl = (pxRaw.match(/0x[0-9a-fA-F]{40}/) || [null])[0];
@@ -159,22 +165,116 @@ async function parseReportHead(mdPath) {
   };
 }
 
+// The shared name table's protocols ("<protocol> <short>"), with the other spellings a report
+// may use. A protocol read from a report is shown in the table's form when it is one of these.
+const PROTOCOLS = [
+  ["Inverse", ["Inverse Finance"]], ["Monolith", []], ["Curve", ["Curve Finance"]],
+  ["Yield Basis", ["YieldBasis"]], ["Resupply", ["Resupply Finance"]], ["re.xyz", ["Re Protocol"]],
+  ["Convex", ["Convex Finance"]], ["Yearn", ["Yearn Finance"]], ["Liquity", []], ["Ethena", []],
+  ["Pendle", []], ["Frax", ["Frax Finance"]], ["Stake DAO", ["StakeDAO"]], ["f(x) Protocol", []]
+];
+function tableProtocol(raw) {
+  const s = String(raw || "").trim().toLowerCase();
+  for (const [name, other] of PROTOCOLS) {
+    for (const n of [name, ...other]) {
+      const k = n.toLowerCase();
+      if (s === k || s.startsWith(k + " ") || s.startsWith(k + "(")) return name;
+    }
+  }
+  return null;
+}
+
+// A report with no manifest entry still gets a full card. Trustfall writes the
+// profile's protocol and archetype into every report ("From protocol profile:
+// <protocol> / <name> (<archetype>)") and marks the Analyst Focus Areas heading
+// "Profile reviewed" or "Not yet reviewed"; this reads those back. A manifest
+// entry, when there is one, is used exactly as written instead.
+async function metaFromReport(mdPath, report) {
+  const text = await readHead(mdPath, 131072);
+  const meta = { source: "report" };
+  const prof = text.match(/^>\s*\*From protocol profile:\s*(.+?)\s\/\s\S+\s\((.*)\)\*\s*$/m);
+  if (prof && prof[1] !== "?") meta.protocol = tableProtocol(prof[1]) || prof[1].trim();
+  if (prof && prof[2] && prof[2] !== "Unknown") {
+    const s = prof[2].trim();
+    meta.summary = s.charAt(0).toUpperCase() + s.slice(1) + (/[.!?]$/.test(s) ? "" : ".");
+  }
+  meta.status = /^##\s+Analyst Focus Areas.*Profile reviewed/m.test(text) ? "reviewed" : "in-review";
+  if (report && report.token) meta.subtitle = report.token;
+  // Display name in the name table's form, "<protocol> <short>", so a colliding short such as
+  // reUSD never shows on its own; a protocol the table does not know is used as the report writes it.
+  const proto = prof && prof[1] !== "?" ? (tableProtocol(prof[1]) || prof[1].trim().split(" (")[0]) : null;
+  if (proto && report && report.symbol) meta.asset = proto + " " + report.symbol;
+  return meta;
+}
+
+// Strip the Markdown a weekly checkup uses inline: bold, italics, code and links (the text stays).
+function plainText(md) {
+  return String(md)
+    .replace(/\[([^\]]*)\]\(<[^>]*>\)/g, "$1")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/\*\*|__/g, "")
+    .replace(/(^|\s)\*(\S[^*]*\S|\S)\*(?=\s|[.,;:]|$)/g, "$1$2")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// The newest checkup's card is read from the report itself: the "Net:" paragraph (the lead
+// near the top) and the Risk Highlights list, one "- **<asset>** (...) **<VERDICT>**" item per
+// changed asset. Nothing is hand-written for the page.
+async function digestWeekly(filePath) {
+  const text = await readHead(filePath, 262144);
+  const lines = text.split(/\r?\n/);
+  const digest = { net: "", highlights: [] };
+
+  const netAt = lines.findIndex((l) => /^\s*(\*\*)?Net:/.test(l));
+  if (netAt >= 0) {
+    const para = [];
+    for (let i = netAt; i < lines.length && lines[i].trim() !== ""; i++) para.push(lines[i].trim());
+    digest.net = plainText(para.join(" ")).replace(/^Net:\s*/, "");
+  }
+
+  let start = lines.findIndex((l) => /^##\s+Risk Highlights/i.test(l));
+  if (start < 0) start = netAt;
+  if (start >= 0) {
+    let end = lines.findIndex((l, i) => i > start && /^##\s/.test(l));
+    if (end < 0) end = lines.length;
+    let item = null;
+    const flush = () => {
+      if (!item) return;
+      const v = item.text.match(/\*\*(WATCH|NOTE|LENDER-NEUTRAL)\*\*/);
+      if (v) digest.highlights.push({ asset: item.asset, verdict: v[1] });
+      item = null;
+    };
+    for (let i = start + 1; i < end; i++) {
+      const l = lines[i];
+      const top = l.match(/^[-*]\s+\*\*([^*]+?)\*\*/);
+      if (top) { flush(); item = { asset: top[1].replace(/[:\s]+$/, "").trim(), text: l }; continue; }
+      if (item && /^\s+\S/.test(l) && !/^\s+[-*]\s/.test(l)) item.text += " " + l.trim();
+      else if (item) flush();
+    }
+    flush();
+  }
+  return digest;
+}
+
 // Compact summary of a weekly checkup from its header lines.
 async function summariseWeekly(filePath) {
-  const summary = { title: "", date: "", baseline: "", scanner: "", stats: {} };
+  const summary = { title: WEEKLY_NAME, h1: "", date: "", baseline: "", scanner: "", stats: {} };
   const head = await readHead(filePath, 2048);
   if (!head) return summary;
 
   for (const line of head.split(/\r?\n/)) {
+    // The report's own H1 is kept as h1. The page shows one name for every week (older H1s say
+    // "Collateral Integrity Checkup"), with the date beside it, never "<name>:" with a dangling colon.
     const titleM = line.match(/^#\s+(.*\S)/);
-    // Normalise the title separator: source H1s use either " — " (em-dash) or
-    // " -- " before the date. Collapse both to one consistent en-dash for display.
-    if (titleM && !summary.title) summary.title = titleM[1].trim().replace(/\s+(?:--|—|–)\s+/g, " – ");
+    if (titleM && !summary.h1) summary.h1 = titleM[1].trim();
 
     if (/observed\s+\d+\s*\|/i.test(line)) {
-      const pairs = line.match(/([a-z][a-z-]*)\s+(\d+)/gi) || [];
-      for (const p of pairs) {
-        const m = p.match(/([a-z][a-z-]*)\s+(\d+)/i);
+      // One "<word> <number>" per "|" segment; "Baseline accepted 2026-12-14" is not a count.
+      for (const seg of line.split("|")) {
+        const m = seg.trim().match(/^([a-z][a-z-]*)\s+(\d+)$/i);
         if (m) summary.stats[m[1].toLowerCase()] = Number(m[2]);
       }
     }
@@ -184,6 +284,10 @@ async function summariseWeekly(filePath) {
     if (scanM && !summary.scanner) summary.scanner = scanM[1].trim();
   }
   return summary;
+}
+
+async function exists(filePath) {
+  try { return (await fs.stat(filePath)).isFile(); } catch (_) { return false; }
 }
 
 module.exports = async (req, res) => {
@@ -212,9 +316,10 @@ module.exports = async (req, res) => {
     }
 
     const collateral = await Promise.all([...byBase.entries()].map(async ([base, filename]) => {
-      const meta = manifest.collateral[base] || null;
       const realMd = collMdByLower.get(`${base}.md`.toLowerCase());
       const report = realMd ? await parseReportHead(path.join(collateralDir, realMd)) : null;
+      const meta = manifest.collateral[base]
+        || (realMd ? await metaFromReport(path.join(collateralDir, realMd), report) : null);
       return {
         basename: base,
         filename,
@@ -249,6 +354,15 @@ module.exports = async (req, res) => {
       });
     }
     weekly.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.basename.localeCompare(b.basename)));
+
+    // The newest week carries its digest (Net paragraph, changed assets and verdicts) and, when
+    // reports/weekly/<date>.png exists, its cover.
+    if (weekly.length) {
+      const w = weekly[0];
+      w.digest = await digestWeekly(path.join(weeklyDir, w.filename));
+      const png = `${w.basename}.png`;
+      w.cover = (await exists(path.join(weeklyDir, png))) ? `/reports/weekly/${encodeURIComponent(png)}` : null;
+    }
 
     // ---- Markdown source files (secondary; AI inputs) ----
     const markdown = [...collMdList].sort((a, b) =>

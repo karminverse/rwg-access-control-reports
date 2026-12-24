@@ -1,0 +1,23 @@
+{
+  "_note": "Fallback list for the Risk Assessments & Pre-screenings section, used only when the visitor's browser cannot read the repository through GitHub's API. Built from the repository tree (main) as read on 2026-12-23. The page derives each card from these paths exactly as it does from the live answer.",
+  "repo": "InverseFinance/Risk-Assessments",
+  "branch": "main",
+  "as_of": "2026-12-23",
+  "paths": [
+    "Monolith_sSwanUSD/FiRM_Risk_Assessment_sSwanUSD_Monolith.md",
+    "Monolith_sinvUSD/FiRM_Risk_Assessment_sinvUSD_Monolith.md",
+    "Monolith_sinvUSD/sinvUSD_Reassessment_Mitigation_Log_and_Conclusion.md",
+    "Pendle_PT-USDe/PT-USDe_Relisting_Risk_Assessment_Addendum.md",
+    "Resupply_reUSD/FiRM_Assessment_reUSD__Resupply.md",
+    "Resupply_reUSD/FiRM_Prescreening_reUSD_Resupply.md",
+    "Resupply_reUSD/feed_stress_summary.md",
+    "crvUSD-Risk-Refresh-Assessment/crvUSD-Risk-Refresh-Assessment.md",
+    "crvUSD-Risk-Refresh-Assessment/scrvUSD-sDOLA_Parameter_Refresh_Assessment.md",
+    "frxUSD_sfrxUSD_pre_screening.md",
+    "reUSD_protocol/reUSD_FiRM_collateral_prescreening/reUSD_FiRM_collateral_prescreening.md",
+    "reUSD_protocol/reUSD_protocol_change_2026-05-19.md",
+    "sUSDe-Risk-Refresh-Assessment/sUSDe-Risk-Refresh-Assessment.md",
+    "yvyBOLD/FiRM_Prescreening_yvyBOLD_Yearn.md",
+    "yvyBOLD/FiRM_Risk_Assessment_yvyBOLD_Yearn.md"
+  ]
+}

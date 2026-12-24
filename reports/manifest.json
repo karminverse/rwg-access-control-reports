@@ -1,33 +1,37 @@
 {
-  "_note": "Per-report PROSE overlay for the RWG directory, keyed by file basename (no extension). Entirely OPTIONAL and now intentionally minimal: every factual stat on a card (contracts, privileged fns, EOA holders, critical roles, control surface, proxy/upgradability, scan date) is read live from the report's own Markdown header by api/reports.js, so it never needs hand-maintaining here. This file only carries the analyst-authored prose the report does not contain: protocol, a one-line summary, the analyst review 'status' (reviewed | in-review | monitoring | parked), display name overrides (asset/subtitle), and 'order'. A report with no entry still appears, named from its own header.",
+  "_note": "Per-report PROSE overlay for the RWG directory, keyed by file basename (no extension). Entirely OPTIONAL and now intentionally minimal: every factual stat on a card (contracts, privileged fns, EOA holders, critical roles, control surface, proxy/upgradability, scan date) is read live from the report's own Markdown header by api/reports.js, so it never needs hand-maintaining here. This file only carries the analyst-authored prose the report does not contain: protocol, a one-line summary, the analyst review 'status' (reviewed | in-review | monitoring | parked), display name overrides (asset/subtitle), and 'order'. A report with no entry still gets a full card, filled from its own text by api/reports.js (see the README). Display names follow the shared name table: '<protocol> <short>', never a bare reUSD.",
   "collateral": {
     "DOLA": {
-      "protocol": "Inverse Finance",
+      "asset": "Inverse DOLA",
+      "protocol": "Inverse",
       "summary": "Debt-backed USD stablecoin minted by FiRM Feds against collateral.",
       "status": "reviewed",
       "order": 1
     },
     "crvUSD": {
-      "protocol": "Curve Finance",
+      "asset": "Curve crvUSD",
+      "protocol": "Curve",
       "summary": "Crypto-collateralized USD stablecoin with LLAMMA soft-liquidation.",
       "status": "reviewed",
       "order": 2
     },
     "scrvUSD": {
+      "asset": "Curve scrvUSD",
       "subtitle": "Savings crvUSD (Yearn V3 Vault)",
-      "protocol": "Curve Finance",
+      "protocol": "Curve",
       "summary": "Savings crvUSD: an unmodified Yearn V3 vault accruing crvUSD yield.",
       "status": "reviewed",
       "order": 3
     },
     "USDe": {
+      "asset": "Ethena USDe",
       "protocol": "Ethena",
       "summary": "Synthetic dollar backed by a delta-neutral, off-chain-custodied basis position.",
       "status": "reviewed",
       "order": 4
     },
     "StakedUSDeV2": {
-      "asset": "sUSDe",
+      "asset": "Ethena sUSDe",
       "subtitle": "StakedUSDeV2",
       "protocol": "Ethena",
       "summary": "Staked USDe: an ERC-4626 vault distributing USDe protocol yield.",
@@ -35,20 +39,23 @@
       "order": 5
     },
     "reUSD": {
-      "subtitle": "Re Protocol deposit token",
-      "protocol": "Re Protocol",
+      "asset": "re.xyz reUSD",
+      "subtitle": "re.xyz deposit token (senior tranche)",
+      "protocol": "re.xyz",
       "summary": "Yield-bearing deposit token backed by off-chain reinsurance and a delta-neutral basis, priced by a daily NAV feed.",
       "status": "reviewed",
       "order": 6
     },
     "frxUSD": {
-      "protocol": "Frax Finance",
+      "asset": "Frax frxUSD",
+      "protocol": "Frax",
       "summary": "Frax USD stablecoin backed by off-chain RWA custodians plus on-chain reserves.",
       "status": "reviewed",
       "order": 7
     },
     "sfrxUSD": {
-      "protocol": "Frax Finance",
+      "asset": "Frax sfrxUSD",
+      "protocol": "Frax",
       "summary": "Staked frxUSD: an ERC-4626 vault distributing Frax yield.",
       "status": "reviewed",
       "order": 8
@@ -62,15 +69,15 @@
       "order": 9
     },
     "Resupply_reUSD": {
-      "asset": "reUSD",
-      "subtitle": "Resupply Finance CDP stablecoin",
-      "protocol": "Resupply Finance",
+      "asset": "Resupply reUSD",
+      "subtitle": "Resupply CDP stablecoin",
+      "protocol": "Resupply",
       "summary": "CDP stablecoin minted against yield-bearing CurveLend and Fraxlend vault collateral.",
       "status": "reviewed",
       "order": 10
     },
     "Monolith_invUSD": {
-      "asset": "invUSD",
+      "asset": "Monolith invUSD",
       "subtitle": "Monolith deployment #0",
       "protocol": "Monolith",
       "summary": "CDP stablecoin minted against staked INV, with a USDS peg stability module.",
@@ -78,11 +85,36 @@
       "order": 11
     },
     "BOLD": {
+      "asset": "Liquity BOLD",
       "subtitle": "Liquity V2, backing for ysyBOLD",
-      "protocol": "Liquity V2",
-      "summary": "Immutable CDP stablecoin over WETH, wstETH and rETH branches. Assessed as the backing of ysyBOLD, the Yearn vault proposed as collateral.",
+      "protocol": "Liquity",
+      "summary": "CDP stablecoin over WETH, wstETH and rETH branches; its contracts are not upgradable. Assessed as the backing of ysyBOLD, the Yearn vault that is live FiRM collateral.",
       "status": "reviewed",
       "order": 12
+    },
+    "ysyBOLD": {
+      "asset": "Yearn ysyBOLD",
+      "subtitle": "Staked yBOLD (Yearn V3 staking vault)",
+      "protocol": "Yearn",
+      "summary": "The staked tier of a Yearn vault that deposits BOLD into Liquity V2's three Stability Pools; the yield accrues to this tier. Live FiRM collateral since proposal 378 (12 October 2026).",
+      "status": "reviewed",
+      "order": 13
+    },
+    "fxUSD": {
+      "asset": "f(x) Protocol fxUSD",
+      "subtitle": "f(x) Protocol stablecoin, backing for fxSAVE",
+      "protocol": "f(x) Protocol",
+      "summary": "Stablecoin minted as debt against wstETH and WBTC in f(x)'s lending pools. Assessed as the backing of fxSAVE, the savings vault proposed as collateral.",
+      "status": "reviewed",
+      "order": 14
+    },
+    "fxSAVE": {
+      "asset": "f(x) Protocol fxSAVE",
+      "subtitle": "f(x) USD Saving (ERC-4626 vault)",
+      "protocol": "f(x) Protocol",
+      "summary": "Savings vault over the f(x) Stability Pool, which holds fxUSD and USDC and repays the debt of liquidated f(x) borrowers. The asset proposed as FiRM collateral.",
+      "status": "reviewed",
+      "order": 15
     }
   },
   "weekly": {}

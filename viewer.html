@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Report Viewer — RWG Access Control</title>
+  <title>Report Viewer · RWG Reports</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style>
     :root{
@@ -29,7 +29,10 @@
       flex-wrap:wrap;padding:12px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px;
     }
     .crumb{font-family:'Consolas','Courier New',monospace;font-size:.85rem;color:var(--soft)}
-    .crumb code{color:var(--cyan)}
+    .crumb span{color:var(--cyan)}
+    .skip-link{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--cyan);color:#050816;padding:.5rem .9rem;border-radius:8px;font-weight:700}
+    .skip-link:focus{left:12px}
+    .doc pre.raw{white-space:pre-wrap;word-break:break-word}
     .actions{display:flex;gap:10px;align-items:center}
     .btn{
       display:inline-flex;align-items:center;gap:6px;padding:.45rem .8rem;border-radius:9px;
@@ -53,7 +56,11 @@
     .doc code{font-family:'SF Mono','Consolas','Courier New',monospace;font-size:.85em;background:#0d1728;border:1px solid rgba(103,232,249,.12);border-radius:4px;padding:.12em .4em;word-break:break-word}
     .doc pre{background:#0a1220;border:1px solid rgba(103,232,249,.12);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:.8rem 0;font-size:.85rem;line-height:1.5}
     .doc pre code{background:none;border:none;padding:0;word-break:normal}
-    .doc table{width:100%;border-collapse:collapse;margin:.9rem 0;font-size:.88rem}
+    .doc h1,.doc h2,.doc h3,.doc h4,.doc p,.doc li{overflow-wrap:anywhere}
+    .doc table{width:100%;border-collapse:collapse;margin:0;font-size:.88rem}
+    /* Wide tables scroll sideways inside their own box on phones; the page itself never does. */
+    .doc .table-wrap{overflow-x:auto;margin:.9rem 0;-webkit-overflow-scrolling:touch}
+    .doc .table-wrap:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
     .doc th{text-align:left;padding:8px 12px;background:rgba(103,232,249,.08);border:1px solid var(--border);color:var(--cyan);font-weight:700;font-family:'Consolas','Courier New',monospace;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
     .doc td{padding:8px 12px;border:1px solid var(--border);color:var(--soft)}
     .doc tr:nth-child(even){background:rgba(11,18,32,.5)}
@@ -65,19 +72,20 @@
     .footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;text-align:center}
     .footer p{margin:0}
     .footer .disclaimer{max-width:760px;margin:10px auto 0;font-size:.72rem;line-height:1.5;color:#647a99}
-    @media (max-width:768px){.wrap{padding:16px}}
+    @media (max-width:768px){.wrap{padding:16px}.topbar{align-items:flex-start}}
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the report</a>
   <div class="wrap">
     <div class="topbar">
-      <div class="crumb"><a href="/">RWG Reports</a> &nbsp;/&nbsp; <code id="crumb-file">…</code></div>
+      <div class="crumb"><a href="/">RWG Reports</a> &nbsp;/&nbsp; <span id="crumb-file">…</span></div>
       <div class="actions">
         <a class="btn" id="raw-link" href="#" target="_blank" rel="noopener">Raw Markdown</a>
         <a class="btn" href="/">← Directory</a>
       </div>
     </div>
-    <main id="main"><article id="doc" class="doc"></article></main>
+    <main id="main"><article id="doc" class="doc" aria-live="polite"></article></main>
     <footer class="footer">
       <p>Inverse Finance, Risk Working Group · rendered Markdown</p>
       <p class="disclaimer">For informational purposes only. Not an audit, endorsement, recommendation, or
@@ -126,6 +134,15 @@
         const id = n ? base + "-" + n : base;
         if (!document.getElementById(id)) h.id = id;
       });
+      docEl.querySelectorAll("table").forEach((t) => {
+        const box = document.createElement("div");
+        box.className = "table-wrap";
+        box.tabIndex = 0;                     // a keyboard user can scroll a wide table too
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", "Table, scrolls sideways");
+        t.parentNode.insertBefore(box, t);
+        box.appendChild(t);
+      });
       docEl.querySelectorAll('a[href^="http"]').forEach((a) => {
         a.target = "_blank";
         a.rel = "noopener noreferrer";
@@ -135,7 +152,16 @@
     function goToHash() {
       let id = location.hash.slice(1);
       try { id = decodeURIComponent(id); } catch (_) { return; }
-      const el = id ? document.getElementById(id) : null;
+      let el = id ? document.getElementById(id) : null;
+      // Some report contents lists link a heading by its plain words (#scan-integrity) while the heading carries
+      // an emoji or a status ("## ✅ Scan Integrity", "## Analyst Focus Areas ☑ Profile reviewed"): take the
+      // heading whose id, trimmed of hyphens, is that slug or starts with it.
+      if (id && (!el || !docEl.contains(el))) {
+        el = [...docEl.querySelectorAll("h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]")].find((h) => {
+          const t = h.id.replace(/^-+|-+$/g, "");
+          return t === id || t.startsWith(id + "-");
+        }) || null;
+      }
       if (el && docEl.contains(el)) el.scrollIntoView();
     }
     window.addEventListener("hashchange", goToHash);
@@ -146,6 +172,14 @@
     function fileFromPath(pathname) {
       const m = /^\/(weekly|collateral)\/([A-Za-z0-9._-]+?)(?:\.md)?\/?$/.exec(pathname || "");
       return m ? "/reports/" + m[1] + "/" + m[2] + ".md" : null;
+    }
+
+    function showRaw(text) {
+      const pre = document.createElement("pre");
+      pre.className = "raw";
+      pre.textContent = text;
+      docEl.textContent = "";
+      docEl.appendChild(pre);
     }
 
     (async function () {
@@ -159,7 +193,7 @@
       crumbEl.textContent = file.replace(/^\//, "");
       rawEl.href = file;
       const title = file.split("/").pop();
-      document.title = title + " — RWG Access Control";
+      document.title = title + " · RWG Reports";
 
       try {
         const resp = await fetch(file, { cache: "no-store" });
@@ -171,14 +205,20 @@
           // Sanitize the rendered HTML (defense-in-depth, even though reports are first-party).
           // The report Markdown only uses <a>/<details>/<summary>/<code>/<strong> + tables, all
           // covered by DOMPurify's default allowlist; ADD_ATTR keeps <details open> expanded.
-          docEl.innerHTML = (typeof DOMPurify !== "undefined")
-            ? DOMPurify.sanitize(rawHtml, { ADD_TAGS: ["details", "summary"], ADD_ATTR: ["open"] })
-            : rawHtml;
-          linkHeadings();
+          // Without DOMPurify (it failed to load) the report is shown as plain text, never as unsanitised HTML.
+          if (typeof DOMPurify !== "undefined") {
+            docEl.innerHTML = DOMPurify.sanitize(rawHtml, { ADD_TAGS: ["details", "summary"], ADD_ATTR: ["open"] });
+            linkHeadings();
+            // The tab title and the breadcrumb come from the report's own H1.
+            const h1 = docEl.querySelector("h1");
+            const heading = h1 ? h1.textContent.replace(/\s+/g, " ").trim() : "";
+            if (heading) {
+              document.title = heading + " · RWG Reports";
+              crumbEl.textContent = heading;
+            }
+          } else showRaw(text);
         } else {
-          const pre = document.createElement("pre");
-          pre.textContent = text;
-          docEl.appendChild(pre);
+          showRaw(text);
         }
       } catch (e) {
         docEl.innerHTML = '<div class="state err">Could not load <code>' +
