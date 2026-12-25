@@ -4,11 +4,13 @@ The public directory of the **Inverse Finance Risk Working Group** (RWG). One pa
 
 - **The opening**: the hero (who the RWG is, what the page holds, the four totals), then directly under it, with no
   heading of its own, one chart of how that coverage came about: the weekly checkups (assets watched, how many
-  changed), the risk assessments & pre-screenings (upload dates) and the access control reports (the scan date of
-  each asset's earlier report, or of its only report) on one month axis, with four milestones.
+  changed), the risk assessments & pre-screenings (upload dates) and the access control reports (each asset's
+  study date) on one month axis, with DeFi exploits per month (DefiLlama) and their 3-month average as context,
+  two milestones (a third in "Show the data" only) and the RWG's four tools.
 - **Weekly Access Control Checkups**: the newest checkup first, its card filled from the report itself
   (review window, counts, the "Net:" lead, the changed assets and their verdicts), then every week by month.
-- **Access Control Reports**: one Trustfall report per asset; each card read from the report's own header.
+- **Access Control Reports**: one Trustfall report per asset; each card read from the report's own header. The
+  cards follow the timeline: by study date, the newest first.
 - **Risk Assessments & Pre-screenings** (counted as "assessments & pre-screenings"): the RWG's documents in the public
   [InverseFinance/Risk-Assessments](https://github.com/InverseFinance/Risk-Assessments) repository, listed live.
 - **About**.
@@ -69,21 +71,21 @@ the saved list is showing: check the browser console for a CSP message about `co
 
 ## Pre-flight audit
 
-Re-run on 2026-12-23 against the build that adds the new page (all green). Re-run the equivalent checks after
-any structural change.
+Re-run on 2026-12-23 against the build that adds the new page, and on 2026-12-24 after the DeFi average line and
+the cards' order were added (all green). Re-run the equivalent checks after any structural change.
 
 | Check | Result |
 |---|---|
-| File tree (incl. hidden) | ✅ Only intended files; no strays (`app.js`, `site.css`, `reports/assessments_fallback.json` are new) |
+| File tree (incl. hidden) | ✅ Only intended files; no strays (`app.js`, `site.css`, `timeline.js`, `timeline.css`, `reports/assessments_fallback.json`, `reports/defi_exploits.json` are new) |
 | Stray artifacts (`node_modules` / `.vercel` / `__pycache__` / build tooling) | ✅ None |
-| JSON validity (`vercel.json`, `package.json`, `reports/manifest.json`, `reports/assessments_fallback.json`) | ✅ All valid |
+| JSON validity (`vercel.json`, `package.json`, `reports/manifest.json`, `reports/assessments_fallback.json`, `reports/defi_exploits.json`) | ✅ All valid |
 | Stale references (old paths, removed files, external CDNs) | ✅ None; the page loads only same-origin files |
 | Local / absolute path leaks (`C:\`, `file://`, `localhost`) | ✅ None |
 | Report HTML CSP-safety (no external scripts / styles / fonts) | ✅ Self-contained |
 | Viewer libraries wired (marked + DOMPurify sanitize; plain text if DOMPurify is missing) | ✅ Yes |
 | Function output (`/api/reports` run over `reports/`: every card has name, protocol, summary, subtitle, status; no bare reUSD; ysyBOLD not upgradable; weekly titles clean; newest week's Net and verdicts present) | ✅ Tested |
 | Network allowance (CSP `connect-src 'self' https://api.github.com`, nothing more) | ✅ Yes |
-| Links on the page (every href a file here, an id on the page, or github.com/InverseFinance/Risk-Assessments) | ✅ 142 of 142 (the 2026-12-24 build, with the chart) |
+| Links on the page (every href a file here, an id on the page, github.com/InverseFinance/Risk-Assessments, or the chart's one source link, defillama.com/hacks) | ✅ 113 of 113 (the 2026-12-24 preview, with the DeFi exploits row and the tools key) |
 | `index.html` / `viewer.html` tag balance | ✅ Balanced |
 | `.gitignore` present + correct | ✅ Yes |
 
@@ -105,13 +107,9 @@ unchanged, same name, in `reports/collateral/assessed/`; its card links it ("Ear
 becomes a card itself.
 
 **Liquity BOLD is scanned each week** since 2026-12-24 (its first weekly scan; its 2026-09-10 report is now its
-earlier report). Before that, from the first weekly checkup that included Yearn ysyBOLD (2026-10-19), BOLD was
-watched through Yearn ysyBOLD (the vault holds BOLD), and the reports of the weeks 2026-10-19 to 2026-12-21 do not
-count it. For those weeks only the page adds 1 to the report's observed count (13 watched) and shows no unchanged
-count (those reports give BOLD no verdict of its own); from 2026-12-28 the reports count BOLD themselves. The page
-shows plain counts, with no BOLD wording. This is a display rule in `app.js` (`VIA` and `counts()`, the one place
-it is applied); `/api/reports` and the report files keep each report's own observed count. The only assets not
-scanned each week are f(x) Protocol fxUSD and f(x) Protocol fxSAVE: their cards show their only report.
+earlier report); the weekly reports count it from 2026-12-28. The page shows each report's own counts and adds
+nothing: no asset is counted through another. The only assets not scanned each week are f(x) Protocol fxUSD and
+f(x) Protocol fxSAVE: their cards show their only report.
 
 **The card fills itself.** The function reads every report on each request:
 
@@ -127,6 +125,11 @@ scanned each week are f(x) Protocol fxUSD and f(x) Protocol fxSAVE: their cards 
 
   Such a card is marked `"source": "report"` in `/api/reports` and sorts after the ordered cards. Add a manifest
   entry only to word a card differently; an entry replaces all of that, so give it every field you want shown.
+
+  **The cards' order.** The timeline's order (the analyst, 2026-12-24: "just follow the timeline we've already
+  built"): by study date, the newest first, from the `STUDY` constant in `app.js` that also places each asset
+  on the chart. No card carries a mark. An asset missing from `STUDY` comes last; add a new asset's date there
+  with its report. Equal dates keep the order `/api/reports` gives (the manifest's `order`, then the name).
 - **Weekly checkup.** The newest week is the "Latest" card: the review window (baseline to date) and the counts
   from the header line, the key points from the report's bold **Net:** paragraph, and the changed assets with
   their verdicts (WATCH / NOTE / LENDER-NEUTRAL) from its Risk Highlights list. Nothing is hand-written.
@@ -162,16 +165,46 @@ to the saved list, add their dates to `uploaded` too.
 the same in the name table (exact match, so Resupply reUSD and re.xyz reUSD never cross). The report card's link
 reads "Risk assessments: <name> (n)", or "No linked risk assessment yet".
 
-**The chart under the hero.** It complements the hero instead of repeating it: the hero holds the totals, the chart
-only time and growth, under one headline computed from the data ("Since April 2026: coverage grew from 9 to 13
-watched assets", with Liquity BOLD counted as above), with a colour mark beside each row title
+**The chart under the hero.** It complements the hero instead of repeating it: the hero holds the totals and
+introduces the chart, which has no headline of its own and shows only time and growth, with a colour mark beside each row title
 instead of a legend and one key entry ("changed") for the solid part of the weekly columns. `timeline.js` draws it from the data
-the page already loads, with no fetch of its own and nothing hand-written: the weekly checkups and the access control reports from `/api/reports`, the documents and
-their upload dates from the assessments list. It is drawn once the saved upload dates are known, and again only if
-GitHub adds a date. The milestones are computed (the first upload, the first weekly checkup, the first week with
-the most assets watched), except the landing page's launch, one constant in `app.js` (`LAUNCH`: the day of the
-first commit of this site's public repository). A new week, report or document appears on the chart by itself.
-"Show the data" under the chart lists every value as tables.
+the page already loads, with no fetch of its own: the weekly checkups and the access control reports from `/api/reports`, the documents and
+their upload dates from the assessments list, the DeFi exploits from a file saved on this site. It is drawn once the
+saved upload dates are known, and again only if GitHub adds a date. The access control row plots each asset at its study date, one constant in `app.js` (`STUDY`,
+keyed by report basename): the day its review was signed off as its profile records it, else the Trustfall pin of
+its pre-screening, else of its risk assessment; an asset not listed there shows at the scan date of its earlier or
+only report until its date is added. A new week or document appears on the chart by itself. A document the RWG has finished but not yet put on GitHub can be plotted from `PENDING_DOCS` in
+`app.js` (date as the document gives it; no card, no link) until a repository path matches it; then the
+repository's entry replaces it (today: the ysyBOLD parameter refresh, 2026-12-10). "Show the data" under the chart lists every value as tables.
+
+**Milestones and the RWG's tools.** Both are diamonds on the month axis, each with a dashed line and a tooltip.
+An event is an outline diamond with its label under the axis: the first weekly checkup (computed) and the landing
+page's launch (the first commit of this site's public
+repository). A tool is a filled diamond: Trustfall (2026-03-25, the first commit of the scanner's repository),
+the A.I. Audit bench (2026-09-02), the Production Integrity Checklist (2026-10-13) and the Parameter refresh
+(2026-11-06). On wide screens a tool's short name sits under the axis; on phones (or wherever the names do not
+fit) the tools are numbered in a strip above the chart. The "RWG tools" key under the chart has one row per tool
+(name, date, one line of description; numbered where the chart is). All of it is the `MILESTONES` constant in
+`app.js`: `tool: true` marks a tool (`short` = the label under the axis, `name` and `detail` = its key row);
+`axis: false` keeps an entry in "Show the data" only (the first published assessment built on Trustfall reports,
+2026-04-27, which the Trustfall key row tells).
+
+**DeFi exploits (context).** The last row of the chart: one bar per month standing on the month axis, the month's
+count on top of every bar, one tone (a warm grey, apart from the three series colours). Its only visible text is
+the row title and "Source: DefiLlama" (a link to https://defillama.com/hacks, the page's one link outside this
+site and the RWG's GitHub repository; a link only, nothing is loaded from it). A month's tooltip gives its count,
+the USD lost and the month; the month the file was read in is a part month and says so ("1 to 24 December 2026").
+One thin line runs over the bars: the 3-month average (the mean of the three whole months ending with each
+month; months before the axis count too), ending with a small point at the last whole month, since the part
+month has no average. It has no visible name (the analyst, 2026-12-24): each month's tooltip and "Show the data"
+give the figure, and the drawing's own label reads its first and last value. `trend: 3` in `app.js` sets the
+months; without it there is no line.
+The figures are DefiLlama's, saved in `reports/defi_exploits.json` (`read_utc`, and `months`: `month`, `count`,
+`usd`); only the months the chart's axis already shows are drawn. To refresh it, replace that file with a newer
+copy of the same shape and push. If the file is missing or unreadable, the chart is drawn without this row.
+
+**Weekly links.** A checkup opens in the viewer (`/weekly/<date>`), with the page header, a way back and the
+viewer's own "Raw Markdown" link; the page links no raw `.md` file directly.
 
 ---
 
@@ -194,6 +227,7 @@ first commit of this site's public repository). A new week, report or document a
 └── reports/
     ├── manifest.json       # Optional per-report PROSE overlay (name, subtitle, protocol, summary, status, order)
     ├── assessments_fallback.json  # Saved GitHub file list (used when GitHub cannot be reached) + upload dates
+    ├── defi_exploits.json  # DeFi exploits per month, saved from DefiLlama (the chart's context row)
     ├── collateral/         # Access control reports  →  drop <Asset>.html + <Asset>.md
     │   └── assessed/       # The earlier report, kept unchanged (same <Asset> names)
     └── weekly/             # Weekly checkups          →  drop YYYY-MM-DD.md (and optionally YYYY-MM-DD.png)
@@ -231,7 +265,7 @@ f(x) Protocol); never a bare "reUSD".
       "protocol": "Curve",
       "summary":  "One-line description of the asset.",
       "status":   "reviewed",          // reviewed | in-review | monitoring | parked
-      "order":    2                    // sort order (ascending; unset → alphabetical)
+      "order":    2                    // the function's order (the page then orders by `STUDY` in app.js; this breaks a tie)
     }
   },
   "weekly": {}

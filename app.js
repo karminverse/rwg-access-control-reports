@@ -11,8 +11,7 @@
    The chart under the hero (timeline.js, the "Scope over time" chart: the second half of the page's opening) is drawn
    from the same data, with no fetch of its own: the weekly checkups and access control reports from /api/reports, the
    documents and their upload dates from the list above. The hero holds the totals; the chart shows time and growth.
-   Watched counts: for the weeks 2026-10-19 to 2026-12-21 the page adds Liquity BOLD (VIA and counts() below, the one
-   place this is done); from 2026-12-28 the reports count it themselves. /api/reports keeps each report's own count. */
+   Watched counts are each report's own count: the page adds nothing (no asset is counted through another). */
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -47,19 +46,11 @@
   /* ======================= Weekly ======================= */
   function stat(s, k) { const v = s && s.stats ? s.stats[k] : undefined; return Number.isFinite(v) ? v : null; }
 
-  // Liquity BOLD was watched through Yearn ysyBOLD (the vault holds BOLD) from the first weekly checkup that included
-  // Yearn ysyBOLD (2026-10-19) until it joined the weekly scan itself (2026-12-24). The reports of the weeks
-  // 2026-10-19 to 2026-12-21 do not count it, so the page adds 1 to those weeks; from 2026-12-28 the reports count
-  // BOLD themselves. Those weeks give BOLD no verdict of its own, so they show no unchanged count. A display rule
-  // only, applied here and nowhere else: /api/reports and the report files keep the report's own observed count.
-  const VIA = { from: "2026-10-19", to: "2026-12-21" };
-  // { watched, changed, unchanged (null when it cannot be said) } for one weekly item.
+  // { watched, changed, unchanged } for one weekly item: the report's own counts (null where the report has none).
+  // No asset is counted through another (the analyst, 2026-12-24: no pairing anywhere).
   function counts(item) {
     const s = item.summary || {};
-    const obs = stat(s, "observed"), ch = stat(s, "changed"), nc = stat(s, "no-change");
-    const d = String(item.date || "");
-    const plus = obs != null && d >= VIA.from && d <= VIA.to;
-    return { watched: obs == null ? null : obs + (plus ? 1 : 0), changed: ch, unchanged: plus ? null : nc };
+    return { watched: stat(s, "observed"), changed: stat(s, "changed"), unchanged: stat(s, "no-change") };
   }
 
   // A verdict names the asset as the report writes it ("USDe", "sUSDe (StakedUSDeV2)", "Resupply reUSD");
@@ -112,8 +103,8 @@
       + '<div class="date"><time datetime="' + esc(item.date) + '">' + esc(item.date) + "</time></div>"
       + '<div class="meta">' + meta.join("") + "</div></div>"
       + '<div class="hero-body' + (cover ? "" : " no-cover") + '"><div>' + dev + ver + unch
-      + '<div class="actions"><a class="btn primary lg" href="' + esc(viewerHref(item.href)) + '">Read the report</a>'
-      + '<a class="btn lg" href="' + esc(item.href) + '">Markdown</a></div></div>'
+      // One button: the viewer shows the report with the page header, a way back, and its own "Raw Markdown" link.
+      + '<div class="actions"><a class="btn primary lg" href="' + esc(viewerHref(item.href)) + '">Read the report</a></div></div>'
       + cover + "</div></article>";
   }
 
@@ -125,8 +116,7 @@
       + '<a class="wk-main" href="' + esc(viewerHref(item.href)) + '" aria-label="' + esc(label) + '">'
       + '<span class="wk-date">' + esc(item.date) + "</span>" + (latest ? '<span class="wk-latest">Latest</span>' : "")
       + '<span class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span></a>'
-      + '<div class="wk-foot"><span aria-hidden="true">' + (ch != null && obs != null ? ch + " of " + obs + " changed" : "") + "</span>"
-      + '<a class="wk-md" href="' + esc(item.href) + '" aria-label="Markdown of the ' + esc(item.date) + ' checkup">MD</a></div></li>';
+      + '<div class="wk-foot"><span aria-hidden="true">' + (ch != null && obs != null ? ch + " of " + obs + " changed" : "") + "</span></div></li>";
   }
 
   function monthGroups(items) {
@@ -395,6 +385,7 @@
   // and stops at a rate limit.
   async function loadDates(paths) {
     const saved = await fallbackP;
+    await exploitsP;
     uploaded = Object.assign({}, uploaded, cleanDates(saved && saved.uploaded));
     fillDates();
     drawChart();
@@ -412,10 +403,47 @@
   }
 
   /* ======================= Scope over time (timeline.js) ======================= */
-  // The one milestone the data cannot compute: the day the landing page went live, the first commit of the
-  // site's public repository (rwg-access-control-reports). The other milestones are computed by timeline.js.
-  const LAUNCH = { date: "2026-06-29", label: "Landing page launched", detail: "The report site went live with its first access control reports" };
-  let apiData = null, chart = null, chartKey = "", savedList = null;
+  // The milestones the data cannot compute (timeline.js computes the other one: the first weekly checkup).
+  // tool: true = one of the RWG's tools (short =
+  // its label under the axis, name and detail = its row in the "RWG tools" key under the chart). axis: false = listed
+  // in "Show the data" only. Trustfall: the first commit of the scanner's repository (its first scan, USDe, ran that
+  // same evening); its first published assessment (the Ethena sUSDe Risk Refresh, uploaded to GitHub on
+  // 2026-04-27) is told in its key row. Launch: the first commit of this site's repository.
+  const MILESTONES = [
+    { date: "2026-03-25", label: "Tool: Trustfall", short: "Trustfall", name: "Trustfall", tool: true,
+      detail: "The RWG's access control scanner; its first scan, that same evening, was Ethena USDe; first used in a published assessment on 2026-04-27." },
+    { date: "2026-04-27", label: "Trustfall in assessments", detail: "The first published assessment built on Trustfall reports: the Ethena sUSDe Risk Refresh", axis: false },
+    { date: "2026-06-29", label: "Landing page launched", detail: "The report site went live, with the weekly checkups and the access control reports in one place." },
+    { date: "2026-09-02", label: "Tool: A.I. Audit bench", short: "Audit bench", name: "A.I. Audit bench", tool: true,
+      detail: "A.I.-assisted pre-production code audits, each reviewed by the RWG; the first finished on 2026-09-02." },
+    { date: "2026-10-13", label: "Tool: Production Integrity Checklist", short: "Integrity checklist", name: "Production Integrity Checklist", tool: true,
+      detail: "Checks each new FiRM market once it is live (contracts, parameters, fork tests, price feed); first run on Yearn ysyBOLD." },
+    { date: "2026-11-06", label: "Tool: Parameter refresh", short: "Parameter refresh", name: "Parameter refresh", tool: true,
+      detail: "Reviews a live market's parameters against its risk assessment; the first was Curve scrvUSD-sDOLA." }
+  ];
+  // Each asset's access control study date (approved by the analyst 2026-12-24): the day its review was signed off
+  // as its profile records it (reviewed set to true; the block where one was kept, converted on chain), else the
+  // Trustfall pin of its pre-screening, else of its risk assessment. Keyed by report basename. An asset not listed
+  // here is plotted at the scan date of its earlier or only report until its date is added.
+  const STUDY = {
+    DOLA: "2026-04-16", frxUSD: "2026-04-16", sfrxUSD: "2026-04-17", USDe: "2026-04-19", StakedUSDeV2: "2026-04-19",
+    rewardVault: "2026-05-16", crvUSD: "2026-05-28", scrvUSD: "2026-06-03", reUSD: "2026-07-01",
+    Resupply_reUSD: "2026-07-27", Monolith_invUSD: "2026-08-13", BOLD: "2026-09-10", ysyBOLD: "2026-09-13",
+    fxUSD: "2026-10-11", fxSAVE: "2026-11-13"
+  };
+  // The Access Control Reports cards follow the same timeline: by STUDY date, the newest first (the analyst,
+  // 2026-12-24). An asset missing from STUDY comes last; equal dates keep the order /api/reports gives.
+  function byStudy(a, b) { const x = STUDY[a.basename] || "", y = STUDY[b.basename] || ""; return x === y ? 0 : x > y ? -1 : 1; }
+  // Documents the RWG has finished but not yet put on GitHub, plotted on the chart only (no card, no link) at the
+  // date the document itself gives, until a path in the repository matches; then the repository's entry replaces it.
+  // The ysyBOLD parameter refresh (a Google Doc for now) cites its data as of 10 December 2026.
+  const PENDING_DOCS = [
+    { date: "2026-12-10", name: "Yearn ysyBOLD", label: "Parameter Refresh: ysyBOLD", match: (p) => /(ysy|yvy)BOLD/i.test(p) && /(Parameter|Risk)[ _-]?Refresh/i.test(p) }
+  ];
+  // DeFi exploits per month, saved from DefiLlama (https://defillama.com/hacks) and loaded from this site: context
+  // for the chart's own rows. The chart is drawn without that row if the file is missing or cannot be read.
+  const EXPLOITS_URL = "reports/defi_exploits.json";
+  let apiData = null, chart = null, chartKey = "", savedList = null, exploitsData = null;
 
   // Drawn as soon as /api/reports and the saved list (same site) are in, so nothing waits for GitHub: until
   // GitHub's list arrives the documents come from the saved list. Drawn again, without animation, only if the
@@ -433,15 +461,18 @@
         return { date: w.date, observed: k.watched, changed: k.changed, unchanged: k.unchanged };
       }),
       collateral: Array.isArray(apiData.collateral) ? apiData.collateral : [],
-      documents: docs.map((d) => ({ date: uploaded[d.path], name: d.title, label: d.label })),
-      launch: LAUNCH
+      studies: STUDY,
+      documents: docs.map((d) => ({ date: uploaded[d.path], name: d.title, label: d.label }))
+        .concat(PENDING_DOCS.filter((p) => !docs.some((d) => p.match(d.path))).map((p) => ({ date: p.date, name: p.name, label: p.label, pending: true }))),
+      milestones: MILESTONES,
+      exploits: exploitsData
     });
     const key = JSON.stringify(data);
     if (chart && key === chartKey) return;
     const redraw = !!chart;
     chartKey = key;
     if (chart) chart.destroy();
-    chart = window.renderScopeTimeline(el, data, { animate: !redraw });
+    chart = window.renderScopeTimeline(el, data, { animate: !redraw, tools: "auto", trend: 3 });
   }
 
   /* ======================= Find an asset ======================= */
@@ -483,6 +514,8 @@
       const byName = new Map();
       groups.forEach((g) => { g.reports = []; namesOf(g).forEach((n) => { if (!byName.has(n)) byName.set(n, []); byName.get(n).push(g); }); });
       cards.forEach((c) => { c.related = byName.get(c.name) || []; c.related.forEach((g) => g.reports.push(c)); });
+      // The back-links in the name order the assessment cards use (the cards' study-date order put Frax sfrxUSD first).
+      groups.forEach((g) => g.reports.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" })));
     } else cards.forEach((c) => { c.related = null; });
 
     // If /api/reports failed, the Access Control Reports section keeps its error and its "–" counts:
@@ -543,12 +576,15 @@
   const fallbackP = fetch(FALLBACK_URL, { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error("fallback " + r.status); return r.json(); }).catch(() => null);
   const raP = loadAssessmentPaths();
+  const exploitsP = fetch(EXPLOITS_URL, { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error("exploits " + r.status); return r.json(); })
+    .then((j) => { exploitsData = j; }).catch(() => null);
 
   // Settles only after the reports are drawn (or the error is shown), so the assessments step below always
   // knows whether the reports failed.
   const reportsDone = reportsP.then((d) => {
     apiData = d;
-    cards = (Array.isArray(d.collateral) ? d.collateral : []).map(cardModel);
+    cards = (Array.isArray(d.collateral) ? d.collateral : []).map(cardModel).sort(byStudy);   // by study date, the newest first
     renderWeekly(Array.isArray(d.weekly) ? d.weekly : [], nameResolver(cards));
     renderCards();
   }).catch(() => {
@@ -559,7 +595,7 @@
   });
 
   // The chart needs nothing from GitHub to start: the reports and the saved list (its paths and upload dates).
-  Promise.all([reportsDone, fallbackP]).then(([, saved]) => {
+  Promise.all([reportsDone, fallbackP, exploitsP]).then(([, saved]) => {
     savedList = saved;
     uploaded = Object.assign({}, uploaded, cleanDates(saved && saved.uploaded));
     drawChart();

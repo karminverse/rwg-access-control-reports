@@ -10,6 +10,7 @@
   --line-2:#343f78;
   --rule:#c0392b;      /* cover red rule: decoration only, never text */
   --accent:#cfe0ff;    /* cover light accent */
+  --inv:#4299e1;       /* Inverse blue: the nav's current-section bar (6.1:1 on the header) */
   --text:#eef3ff;
   --soft:#c0cbe0;
   --muted:#93a1bd;     /* 5.9:1 on --panel */
@@ -37,41 +38,65 @@ a:hover{text-decoration-thickness:2px}
 .mono{font-family:var(--mono)}
 
 /* ---------- Navigation ---------- */
-.nav{position:sticky;top:0;z-index:30;background:rgba(11,18,32,.95);backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line)}
-.nav::after{content:"";display:block;height:2px;background:var(--rule)}
+/* The header carries ONE line: a hairline on its bottom edge, the cover red fading into the line colour at both ends.
+   The current section's bar (Inverse blue) lies on that hairline: --drop is the space under the links, and the bar
+   drops by the same amount. Hover is the soft pill, keyboard focus the ring inside the link's box. */
+.nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(8px);
+  background:linear-gradient(90deg,rgba(192,57,43,0),var(--rule) 12%,var(--rule) 88%,rgba(192,57,43,0)) bottom/100% 1px no-repeat,
+    linear-gradient(var(--line),var(--line)) bottom/100% 1px no-repeat,rgba(11,18,32,.95)}
 .nav-inner{display:flex;align-items:center;gap:28px;min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;flex-shrink:0}
 .brand img{width:32px;height:32px;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 .brand b{display:block;font-size:.95rem;line-height:1.15}
 .brand small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.04em;line-height:1.2}
-.mainnav{margin-left:auto;min-width:0}
-.mainnav ul{list-style:none;display:flex;gap:4px}
-.mainnav a{display:block;padding:.45rem .75rem;border-radius:8px;color:var(--soft);text-decoration:none;
+.mainnav{--px:.75rem;--drop:12px;margin-left:auto;min-width:0;align-self:flex-end}
+.mainnav ul{list-style:none;display:flex;gap:4px;padding-bottom:var(--drop)}
+.mainnav a{position:relative;display:block;padding:.45rem var(--px);border-radius:8px;color:var(--soft);text-decoration:none;
   font-size:.9rem;font-weight:600;white-space:nowrap}
-.mainnav a:hover{color:var(--text);background:var(--panel)}
-.mainnav a[aria-current]{color:var(--text);background:var(--panel-2);box-shadow:inset 0 -2px 0 var(--accent)}
+@media (hover:hover){.mainnav a:hover{color:var(--text);background:var(--panel)}}
+.mainnav a:focus-visible{outline-offset:-2px}
+.mainnav a[aria-current]{color:var(--text)}
+.mainnav a[aria-current]::after{content:"";position:absolute;left:var(--px);right:var(--px);bottom:calc(-1*var(--drop));
+  height:2px;border-radius:1px 1px 0 0;background:var(--inv)}
 .mainnav .ns{display:none}
 
 /* ---------- Intro ---------- */
-.intro{padding:34px 0 8px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:2rem;line-height:1.15;margin:.3rem 0 .4rem;letter-spacing:-.01em}
-.intro-text{max-width:700px}
-.lede{color:var(--soft)}
-.lede-list{list-style:none;display:grid;gap:6px;margin-top:10px;color:var(--soft);font-size:.95rem}
-.lede-list li{position:relative;padding-left:16px}
-.lede-list li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--rule)}
-.lede-list b{color:var(--text);font-weight:600}
-.counts{display:grid;grid-template-columns:repeat(4,auto);gap:10px;list-style:none}
-/* The chart under the hero is the opening's second half: the same page surface, no rule or heading between them. */
-.intro-chart{padding:26px 0 6px}
-.counts li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.55rem .9rem;min-width:118px}
+/* The opening sits on one grid, so nothing floats. Wide (>= 1200 px): three equal columns; the title and lede span two,
+   the four counts fill the third at the same height, and the three kinds of document take one column each beneath.
+   Narrower: one column in the same reading order (title, kinds, counts), every block the full width. */
+.intro{padding:36px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.intro-text{max-width:760px}
+.eyebrow{font-size:.75rem;line-height:1.2;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:2.4rem;line-height:1.1;margin:.5rem 0 .8rem;letter-spacing:-.02em;text-wrap:balance}
+.lede{color:var(--soft);font-size:1.1rem;line-height:1.5;text-wrap:pretty}
+/* The three kinds: a hairline with a short red tab over each (the red rule: decoration only), the name, one description. */
+.intro .kinds{display:grid;grid-template-columns:minmax(0,1fr)}
+.intro .kinds>div{position:relative;border-top:1px solid var(--line-2);padding:11px 0 13px}
+.intro .kinds>div:last-child{padding-bottom:0}
+.intro .kinds>div::before{content:"";position:absolute;left:0;top:-1px;width:28px;height:2px;background:var(--rule)}
+.intro .kinds dt{color:var(--text);font-weight:600;line-height:1.3}
+.intro .kinds dd{color:var(--soft);font-size:.95rem;line-height:1.5;margin-top:4px;text-wrap:pretty}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none}
+/* The chart under the hero is the opening's second half: the same page surface, no rule or heading between them.
+   With no headline above the chart (2026-12-24), a slightly larger top space keeps a small gap, not a big one. */
+.intro-chart{padding:40px 0 6px}
+.counts li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.6rem .9rem;min-width:0}
 .counts b{display:block;font-size:1.35rem;line-height:1.1;font-family:var(--mono);white-space:nowrap}
 .counts b a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-2)}
 .counts b a:hover{text-decoration-color:var(--accent)}
+.counts b a:focus-visible{outline-offset:1px}
 .d-short{display:none}
-.counts li>span{font-size:.75rem;color:var(--muted)}
+.counts li>span{display:block;font-size:.78rem;line-height:1.3;color:var(--muted);margin-top:3px}
+/* 600-899 px: each kind is a row, the name beside its description. 900 px and up: one column per kind. */
+@media (min-width:600px){
+  .intro .kinds>div{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:24px;padding:12px 0}
+  .intro .kinds dd{margin-top:0}
+}
+@media (min-width:900px){
+  .intro .kinds{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+  .intro .kinds>div{display:block;padding:14px 0 0}
+  .intro .kinds dd{margin-top:5px}
+}
 
 /* ---------- Sections ---------- */
 .section{padding:34px 0 10px}
@@ -86,14 +111,19 @@ h3.sub{font-size:1.05rem;margin:30px 0 12px;color:var(--soft);font-weight:600}
 /* ---------- Hero: the latest checkup ---------- */
 .hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
   box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.hero-head{background:var(--page);padding:20px 26px 16px;border-bottom:3px solid var(--rule);
-  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.hero-head .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--page);background:var(--accent);border-radius:5px;padding:.1rem .5rem;margin-bottom:6px}
-.hero-head h3{font-size:1.6rem;line-height:1.2}
-.hero-head .date{font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--text)}
-.hero-head .meta{flex-basis:100%;color:var(--soft);font-size:.92rem;display:flex;gap:6px 18px;flex-wrap:wrap}
-.hero-head .meta b{color:var(--text);font-family:var(--mono);font-weight:600}
+/* The head is the card's own surface with a soft indigo-blue lift that fades out (toward inverse.finance's panels; no
+   dark band, no bar). A hairline with a short red tab closes it: the same mark as the three kinds in the opening.
+   The date sits on the title's baseline where both fit on one row. */
+.hero-head{position:relative;padding:22px 26px 18px;border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(66,153,225,.13),rgba(66,153,225,0) 58%),linear-gradient(180deg,var(--panel-2),var(--panel));
+  display:flex;justify-content:space-between;align-items:flex-end;align-items:last baseline;gap:8px 16px;flex-wrap:wrap}
+.hero-head::after{content:"";position:absolute;left:26px;bottom:-1px;width:36px;height:2px;background:var(--rule)}
+.hero-head .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);background:rgba(207,224,255,.12);border-radius:999px;padding:.16rem .6rem;margin-bottom:8px}
+.hero-head h3{font-size:1.35rem;line-height:1.25;font-weight:600}
+.hero-head .date{font-family:var(--mono);font-size:1.15rem;line-height:1.25;font-weight:600;color:var(--accent)}
+.hero-head .meta{flex-basis:100%;color:var(--soft);font-size:.9rem;display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:2px}
+.hero-head .meta b{color:var(--text);font-family:var(--mono);font-weight:500;white-space:nowrap}
 .hero-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;padding:22px 26px 26px}
 .hero-body.no-cover{grid-template-columns:minmax(0,1fr)}
 .hero-body.no-cover>div{max-width:900px}
@@ -141,15 +171,13 @@ h3.sub{font-size:1.05rem;margin:30px 0 12px;color:var(--soft);font-weight:600}
 .wk-main{color:var(--text);text-decoration:none;display:block}
 .wk-main::after{content:"";position:absolute;inset:0;border-radius:10px}
 .wk-main:focus-visible{outline:none}
+.wk-main:focus-visible::after{outline:2px solid var(--accent);outline-offset:2px}
 .wk-date{font-family:var(--mono);font-weight:700;font-size:.98rem;white-space:nowrap}
 .wk-latest{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--page);
   background:var(--accent);border-radius:4px;padding:0 .35rem;margin-left:6px;vertical-align:2px}
 .bar{display:block;height:6px;border-radius:3px;background:var(--line);margin:9px 0 6px;overflow:hidden}
 .bar i{display:block;height:100%;background:#8fb0e8;border-radius:3px}
 .wk-foot{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:.78rem;color:var(--muted);white-space:nowrap}
-.wk-md{position:relative;z-index:1;color:var(--muted);font-size:.76rem;text-decoration:underline;text-decoration-color:var(--line-2);
-  display:inline-block;padding:6px 8px;margin:-6px -8px}
-.wk-md:hover{color:var(--accent)}
 details.older{margin-top:4px}
 details.older>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;color:var(--accent);
   font-weight:600;font-size:.92rem;padding:8px 2px;border-radius:8px}
@@ -256,7 +284,8 @@ button.btn{cursor:pointer;font-family:inherit}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1180px){
-  .mainnav a{padding:.45rem .55rem;font-size:.85rem}
+  .mainnav{--px:.55rem}
+  .mainnav a{font-size:.85rem}
   .brand small{display:none}
 }
 @media (max-width:1080px){
@@ -269,10 +298,10 @@ button.btn{cursor:pointer;font-family:inherit}
   html{scroll-padding-top:104px}
   .nav-inner{display:block;min-height:0;padding:8px 0 0}
   .brand small{display:inline;margin-left:0}
-  .mainnav{margin:6px -16px 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mainnav{--px:.7rem;--drop:6px;margin:6px -16px 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .mainnav::-webkit-scrollbar{display:none}
-  .mainnav ul{padding:0 10px 6px;gap:2px}
-  .mainnav a{padding:.45rem .7rem;font-size:.88rem}
+  .mainnav ul{padding:0 10px var(--drop);gap:2px}
+  .mainnav a{font-size:.88rem}
   .mainnav .nl{display:none}
   .mainnav .ns{display:inline}
 }
@@ -282,13 +311,13 @@ button.btn{cursor:pointer;font-family:inherit}
   .month{grid-template-columns:1fr;gap:6px}
   .month h4{padding-top:4px}
   .month h4 span{display:inline;margin-left:6px}
-  .counts{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
-  .counts li{min-width:0}
 }
 @media (max-width:640px){
   .wrap{padding:0 16px}
-  .intro{padding-top:20px}
-  h1{font-size:1.6rem}
+  .intro{padding-top:22px;gap:20px}
+  h1{font-size:1.6rem;margin:.4rem 0 .6rem}
+  .lede{font-size:1rem}
+  .intro-chart{padding-top:32px}
   .counts{gap:6px}
   .counts li{padding:.45rem .5rem}
   .counts b{font-size:1.05rem}
@@ -297,7 +326,10 @@ button.btn{cursor:pointer;font-family:inherit}
   .grid,.agrid{grid-template-columns:1fr}
   .weeks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-head,.hero-body{padding-left:16px;padding-right:16px}
-  .hero-head h3,.hero-head .date{font-size:1.3rem}
+  .hero-head{padding-top:18px;padding-bottom:16px}
+  .hero-head::after{left:16px}
+  .hero-head h3{font-size:1.2rem}
+  .hero-head .date{font-size:1rem}
   .about{padding:18px}
   .btn.lg{flex:1;justify-content:center}
   .wk-latest{display:none}
@@ -307,22 +339,29 @@ button.btn{cursor:pointer;font-family:inherit}
   .finder{padding:12px 14px;margin-top:30px}
 }
 @media (forced-colors:active){
+  .nav{border-bottom:1px solid CanvasText}
+  .mainnav a[aria-current]::after{background:LinkText}
   .flag{border:1px solid CanvasText}
   .bar i{background:CanvasText}
 }
 
 /* audit 2026-12-24 (P1, P3): header and footer padding below 900 px; the one-row nav on 360-380 px phones */
 .footer{padding:30px 28px 40px}
-@media (max-width:900px){.nav-inner{padding:8px 28px 0}.mainnav{margin:6px -28px 0}.mainnav ul{padding:0 22px 6px}}
-@media (max-width:640px){.nav-inner{padding:8px 16px 0}.mainnav{margin:6px -16px 0}.mainnav ul{padding:0 10px 6px}.footer{padding:24px 16px 32px}}
-@media (max-width:380px){h1{font-size:1.5rem}.mainnav ul{padding:0 8px 6px}.mainnav a{padding:.45rem .42rem;font-size:.84rem}}
+@media (max-width:900px){.nav-inner{padding:8px 28px 0}.mainnav{margin:6px -28px 0}.mainnav ul{padding:0 22px var(--drop)}}
+@media (max-width:640px){.nav-inner{padding:8px 16px 0}.mainnav{margin:6px -16px 0}.mainnav ul{padding:0 10px var(--drop)}.footer{padding:24px 16px 32px}}
+@media (max-width:380px){h1{font-size:1.5rem}.mainnav{--px:.42rem}.mainnav ul{padding:0 8px var(--drop)}.mainnav a{font-size:.84rem}}
 
-/* 2026-12-24: wide screens use the space beside the intro: the four counts as a 2 x 2 block on the right */
+/* Wide screens: the opening's three-column grid. The counts (2 x 2) are the third column and stretch to the title
+   block's height, so the two share their top and bottom edges; the kinds line up under the same three columns. */
 @media (min-width:1200px){
-  .intro{display:grid;grid-template-columns:minmax(0,700px) minmax(0,1fr);align-items:center;gap:40px;padding:40px 0 8px}
-  .intro-chart{padding-top:30px}
-  .counts{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;justify-self:end;width:100%;max-width:440px}
-  .counts li{padding:1rem 1.15rem;min-width:0}
-  .counts b{font-size:1.7rem}
-  .counts li>span{font-size:.82rem;display:block;line-height:1.3}
+  .intro{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-top:40px}
+  .intro-text{grid-column:1 / 3;grid-row:1;max-width:none;display:flex;flex-direction:column}
+  h1{font-size:3rem}
+  .lede{font-size:1.25rem;max-width:34em;margin-top:auto}
+  .intro .kinds{grid-column:1 / -1;grid-row:2}
+  .counts{grid-column:3;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
+  .counts li{padding:.8rem 1rem}
+  .counts b{font-size:1.5rem}
+  .counts li>span{font-size:.8rem}
+  .intro-chart{padding-top:36px}   /* the three text columns end unevenly here, so the space reads larger than it measures */
 }
