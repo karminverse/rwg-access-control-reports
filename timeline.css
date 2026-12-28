@@ -1,17 +1,35 @@
 /* RWG scope timeline (timeline.js). Uses the site's variables (site.css); the fallbacks are the same values.
    The chart is the second half of the page's opening: it sits on the page's own surface, with no box, border or rule
    of its own, so the hero above reads straight into it. Series colours (contrast checked on the panel #141b3f and
-   higher still on the page #060a24): assessments & pre-screenings blue, reports orange, weekly checkups aqua.
-   Text always uses the text inks, never a series colour. */
+   higher still on the page #060a24): assessments & pre-screenings blue, reports orange, weekly checkups aqua, FiRM
+   market adjustments violet (6.6:1 on the page; its row sits under the orange one only: violet beside the blue fails
+   the colour-vision check). Text always uses the text inks, never a series colour. */
 .st{
-  --st-documents:#338ced; --st-reports:#e76624; --st-weekly:#00a888; --st-surface:var(--page,#060a24);
-  /* DeFi exploits (context, not an RWG series): one warm grey, apart from the three series colours (5.0:1 on the page). */
-  --st-exploits:#8a7d8c;
-  /* Their rolling average: one thin line in the text ink (17.6:1 on the page, 3.5:1 on a bar), a hairline of the page
+  --st-documents:#338ced; --st-reports:#e76624; --st-weekly:#00a888; --st-adjustments:#9887ef; --st-surface:var(--page,#060a24);
+  /* DeFi exploits (context, not an RWG series): one muted red, the chart's one warning colour, apart from every series colour
+     (4.6:1 on the page). */
+  --st-exploits:#c9545c;
+  /* Their rolling average: one thin line in the text ink (17.6:1 on the page, 3.9:1 on a bar), a hairline of the page
      beside it where it crosses a bar. */
   --st-trend:var(--text,#eef3ff);
+  /* The internal rows (dates only): three further colours, apart from the four series colours and from each other. */
+  --st-checklists:#e2b23c; --st-audits:#e86aa3; --st-launches:#3fc0dc; --st-refreshes:#a3d65c;
   margin:0;padding:0;color:var(--text,#eef3ff);position:relative;
 }
+/* The range: one small segmented control, right-aligned above the drawing. Native radio buttons laid under their
+   labels: Tab reaches the group, the arrow keys move. Chosen = the accent fill with dark ink (14.6:1); the fill is the
+   state mark (13:1 against the control's own ground), so the state does not rest on a hue. */
+.st-bar{display:flex;justify-content:flex-end;margin:0 0 8px}
+.st-range{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line-2,#343f78);border-radius:9px;background:var(--panel-3,#0f1636)}
+.st-range label{position:relative;display:block;cursor:pointer}
+.st-range input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.st-range span{display:block;padding:3px 11px;border-radius:6px;font-size:12px;line-height:18px;color:var(--soft,#c0cbe0);white-space:nowrap;text-align:center}
+.st-range span::after{content:attr(data-t);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:600}   /* the bold width, kept: no shift on change */
+.st-range input:checked+span{background:var(--accent,#cfe0ff);color:var(--page,#060a24);font-weight:600}
+.st-range input:focus-visible+span{outline:2px solid var(--accent,#cfe0ff);outline-offset:2px}
+@media (hover:hover){.st-range label:hover input:not(:checked)+span{color:var(--text,#eef3ff);background:var(--panel-2,#1b2452)}}
+.st-narrow .st-range span{padding:5px 12px}
+@media (forced-colors:active){.st-range input:checked+span{background:Highlight;color:HighlightText;forced-color-adjust:none}}
 .st-plot{position:relative;outline:none;border-radius:8px}
 .st-plot:focus-visible{box-shadow:0 0 0 2px var(--accent,#cfe0ff)}
 .st-svg{display:block;overflow:visible;font-family:var(--sans,system-ui,sans-serif)}
@@ -20,11 +38,15 @@
 .st-svg .st-ls{font-size:12px;fill:var(--muted,#93a1bd)}
 .st-svg .st-tick{font-family:var(--mono,monospace);font-size:11px;fill:var(--muted,#93a1bd);font-variant-numeric:tabular-nums}
 .st-svg .st-month{font-size:12px;fill:var(--muted,#93a1bd)}
+.st-svg .st-year{fill:var(--soft,#c0cbe0);font-variant-numeric:tabular-nums}
 .st-svg .st-step{font-size:12px;font-weight:700;fill:var(--text,#eef3ff)}
 .st-svg .st-ml{font-size:12px;fill:var(--soft,#c0cbe0)}
 .st-grid{stroke:var(--line,#262f5c);stroke-width:1;shape-rendering:crispEdges}
 .st-base,.st-axis{stroke:var(--line-2,#343f78);stroke-width:1;shape-rendering:crispEdges}
 .st-mline{stroke:var(--muted,#93a1bd);stroke-opacity:.5;stroke-width:1.5;stroke-dasharray:6 4}
+.st-lead{stroke:var(--muted,#93a1bd);stroke-opacity:.75;stroke-width:1.25;stroke-linecap:round}   /* a moved number's short line to its date */
+.st-pin{fill:var(--accent,#cfe0ff)}
+.st-yline{stroke:var(--line,#262f5c);stroke-width:1;shape-rendering:crispEdges}                  /* an overview: each year's start */
 .st-mdot{fill:var(--accent,#cfe0ff)}
 /* Milestones. An event: an outline diamond. A tool: a filled one, a little larger, with a thin ring
    of the page so it stays whole beside a close neighbour. Numbered: the number in dark ink on the accent (15:1). */
@@ -39,10 +61,14 @@
 .st-cap{fill:none;stroke:var(--st-weekly);stroke-width:2}
 .st-f-documents{fill:var(--st-documents)}
 .st-f-reports{fill:var(--st-reports)}
+.st-f-adjustments{fill:var(--st-adjustments)}
 .st-ring{stroke:var(--st-surface);stroke-width:2}
 .st-f-exploits{fill:var(--st-exploits)}
+.st-f-refreshes{fill:var(--st-refreshes)}.st-f-checklists{fill:var(--st-checklists)}.st-f-audits{fill:var(--st-audits)}.st-f-launches{fill:var(--st-launches)}
 .st-trend-line{fill:none;stroke:var(--st-trend);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .st-trend-end{fill:var(--st-trend);stroke:var(--st-surface);stroke-width:1}
+.st-trend-part{stroke-dasharray:4 4}                                    /* the month in progress: dashed, to an open point */
+.st-trend-open{fill:var(--st-surface);stroke:var(--st-trend);stroke-width:1.25}
 .st-trend-case{fill:none;stroke:var(--st-surface);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-opacity:.7}
 .st-svg .st-xl{font-family:var(--mono,monospace);font-size:11px;fill:var(--soft,#c0cbe0);font-variant-numeric:tabular-nums}
 .st-src{position:absolute;z-index:2;font-size:12px;line-height:16px;color:var(--muted,#93a1bd);white-space:nowrap}
@@ -50,6 +76,7 @@
 .st-src a:hover{color:var(--text,#eef3ff);text-decoration-color:var(--accent,#cfe0ff)}
 .st-hit{fill:transparent}
 .st-mark{cursor:default}
+.st-plot.st-go,.st-plot.st-go .st-mark{cursor:pointer}   /* the tooltip shows a proposal: a click opens it */
 .st-col.is-hot{filter:brightness(1.3)}
 .st-dot.is-hot .st-ring{stroke:var(--accent,#cfe0ff)}
 .st-ml.is-hot{fill:var(--text,#eef3ff);text-decoration:underline}
@@ -64,6 +91,7 @@
 .st-tip{position:absolute;z-index:5;pointer-events:none;max-width:min(280px,100%);background:var(--panel-2,#1b2452);
   border:1px solid var(--line-2,#343f78);border-radius:9px;padding:8px 11px;box-shadow:0 10px 28px rgba(0,0,0,.45);
   display:flex;flex-direction:column;gap:3px;font-size:.82rem;line-height:1.35}
+.st-tip.st-tip-go{pointer-events:auto;cursor:pointer}   /* a proposal's tooltip: a click or a tap on it opens the proposal */
 .st-tip strong{font-size:.95rem;color:var(--text,#eef3ff)}
 .st-tip-row{display:flex;align-items:center;gap:7px;color:var(--soft,#c0cbe0)}
 .st-tip-key{flex:0 0 14px;height:3px;border-radius:2px;background:var(--k)}
@@ -73,6 +101,7 @@
 /* The tools key. Wide: its title sits in the row-title column and the rows start where the plot starts (name, date and
    description in columns). Narrow: the title above, each row's description under its name and date. */
 .st-tools{margin-top:16px;display:grid;grid-template-columns:204px minmax(0,1fr);align-items:start}
+.st-tools[hidden]{display:none}
 .st-th{display:flex;align-items:center;font-size:14px;line-height:20px;font-weight:600;color:var(--text,#eef3ff);padding-top:8px}
 .st-td{flex:0 0 8px;width:8px;height:8px;margin:0 7.5px 0 1.5px;background:var(--accent,#cfe0ff);transform:rotate(45deg);border-radius:1px}
 .st-tl{list-style:none;margin-right:14px;display:grid;grid-template-columns:max-content max-content minmax(0,1fr);column-gap:20px}
@@ -89,6 +118,8 @@
 .st-mid .st-tl,.st-narrow .st-tl{display:block;margin-right:0}
 .st-mid .st-tl li,.st-narrow .st-tl li{display:flex;flex-wrap:wrap;gap:0 12px}
 .st-mid .st-tx,.st-narrow .st-tx{flex-basis:100%}
+.st-tnote{grid-column:2;margin-right:14px;padding-top:8px;border-top:1px solid var(--line,#262f5c);font-size:13px;line-height:20px;color:var(--muted,#93a1bd)}
+.st-mid .st-tnote,.st-narrow .st-tnote{margin-right:0}
 .st-narrow .st-tools{display:block}
 .st-narrow .st-th{padding:0 0 6px}
 .st-narrow .st-tl li{padding-left:17px}
@@ -103,13 +134,16 @@
 .st-table th,.st-table td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line,#262f5c);vertical-align:top}
 .st-table thead th{color:var(--muted,#93a1bd);font-weight:600;font-size:.76rem}
 .st-table tbody th{font-family:var(--mono,monospace);font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st-table tbody th.st-wrap{white-space:normal}   /* a date with a note ("Defeated"): the note may go under the date */
 .st-table td{color:var(--soft,#c0cbe0)}
+.st-table td a{color:var(--accent,#cfe0ff)}
 
 @media print{.st-pre .st-col{transform:none}.st-pre .st-dot,.st-pre .st-fade{opacity:1}}
 @media (forced-colors:active){
   .st-cap,.st-trend-line{stroke:CanvasText}
   .st-trend-case{stroke:Canvas;stroke-opacity:1}
   .st-trend-end{fill:CanvasText;stroke:Canvas}
-  .st-f-weekly,.st-f-documents,.st-f-reports{fill:CanvasText}
+  .st-trend-open{fill:Canvas;stroke:CanvasText}
+  .st-f-weekly,.st-f-documents,.st-f-reports,.st-f-adjustments,.st-f-refreshes,.st-f-checklists,.st-f-audits,.st-f-launches{fill:CanvasText}
   .st-f-weekly-soft,.st-f-exploits{fill:GrayText;fill-opacity:1}
 }

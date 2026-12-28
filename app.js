@@ -5,12 +5,16 @@
    - GitHub's API, called by the visitor's browser (each visitor has their own rate limit): the file list of
      InverseFinance/Risk-Assessments. Cached in sessionStorage for an hour. If GitHub cannot be reached the
      page uses reports/assessments_fallback.json, a saved copy of the same list.
-     Each document's upload date (the day of the first commit that touched its path) comes from the saved list's
-     "uploaded" dates, then from this browser's localStorage, and only for a document neither of them knows, from
+     Each document shows its publication date, from the saved list's "published" dates. A document not listed there
+     shows its upload date instead (the day of the first commit that touched its path): from the saved list's
+     "uploaded" dates, then from this browser's localStorage, and only for a document none of them knows, from
      GitHub's commits API (the result is kept in localStorage: an upload date never changes).
    The chart under the hero (timeline.js, the "Scope over time" chart: the second half of the page's opening) is drawn
    from the same data, with no fetch of its own: the weekly checkups and access control reports from /api/reports, the
-   documents and their upload dates from the list above. The hero holds the totals; the chart shows time and growth.
+   documents and their dates from the list above (its RWG proposals on their own row, FiRM Market Adjustments, and
+   in no card, each with its on-chain title from the saved list), the internal rows and the DeFi exploits from two
+   files saved on this site. The hero holds the totals;
+   the chart shows time and growth.
    Watched counts are each report's own count: the page adds nothing (no asset is counted through another). */
 (function () {
   "use strict";
@@ -221,7 +225,9 @@
   }
 
   /* ======================= Risk Assessments & Pre-screenings ======================= */
-  // Folder (or file) -> the name table's "<protocol> <short>". A file entry wins over its folder.
+  // Folder (or file) -> the name table's "<protocol> <short>". A file entry wins over its folder. A document in
+  // Archive/ (the back-filled documents, the analyst's layout of 2026-12-24) is named from its folder under
+  // Archive/, so an asset's documents at the root and in Archive/ share one card.
   const FOLDERS = {
     "Monolith_sSwanUSD": ["Monolith", "sSwanUSD"],
     "Monolith_sinvUSD": ["Monolith", "sinvUSD"],
@@ -230,7 +236,46 @@
     "crvUSD-Risk-Refresh-Assessment": ["Curve", "crvUSD"],
     "sUSDe-Risk-Refresh-Assessment": ["Ethena", "sUSDe"],
     "yvyBOLD": ["Yearn", "ysyBOLD"],
-    "Pendle_PT-USDe": ["Pendle", "PT-USDe"]
+    "Pendle_PT-USDe": ["Pendle", "PT-USDe"],
+    // The back-fill's house folders (Archive/<folder>/).
+    "Aladdin_aCVX": ["Aladdin", "aCVX"],
+    "BitGo_wBTC": ["BitGo", "wBTC"],
+    "Coinbase_cbBTC": ["Coinbase", "cbBTC"],
+    "Compound_COMP": ["Compound", "COMP"],
+    "Convex_CVX": ["Convex", "CVX"],
+    "Convex_cvxCRV": ["Convex", "cvxCRV"],
+    "Convex_cvxFXS": ["Convex", "cvxFXS"],
+    "Curve_CRV": ["Curve", "CRV"],
+    "Curve_crvUSD": ["Curve", "crvUSD"],
+    "Curve_DOLA-FRAXBP-LP": ["Curve", "DOLA/FRAXBP LP"],
+    "Curve_DOLA-FRAXpyUSD-LP": ["Curve", "DOLA/FRAXpyUSD LP"],
+    "Curve_DOLA-sUSDS-LP": ["Curve", "DOLA/sUSDS LP"],
+    "Elixir_deUSD": ["Elixir", "deUSD"],
+    "Ethena_sUSDe": ["Ethena", "sUSDe"],
+    "EtherFi_eETH": ["ether.fi", "eETH"],
+    "Frax_sFRAX": ["Frax", "sFRAX"],
+    "Inverse_Anchor": ["Inverse", "Anchor"],
+    "Inverse_Bridges": ["Inverse", "Bridges"],
+    "Inverse_Counterparties": ["Inverse", "Counterparties"],
+    "Inverse_DBR": ["Inverse", "DBR"],
+    "Inverse_DOLA-Feds": ["Inverse", "DOLA Feds"],
+    "Inverse_FiRM-Markets": ["Inverse", "FiRM Markets"],
+    "Inverse_Fuse-Pools": ["Inverse", "Fuse Pools"],
+    "Inverse_INV": ["Inverse", "INV"],
+    "Inverse_Methodology": ["Inverse", "Methodology"],
+    "Inverse_Protocol-Reviews": ["Inverse", "Protocol Reviews"],
+    "Lido_stETH": ["Lido", "stETH"],
+    "Maker_DAI": ["Maker/Sky", "DAI"],
+    "Olympus_gOHM": ["Olympus", "gOHM"],
+    "OpenEden_USDO": ["OpenEden", "USDO"],
+    "Paxos_PYUSD": ["Paxos", "PYUSD"],
+    "Pendle_PT-sUSDe": ["Pendle", "PT-sUSDe"],
+    "Resolv_USR": ["Resolv", "USR"],
+    "StakeDAO_sdCRV": ["Stake DAO", "sdCRV"],
+    "Synthetix_sUSD": ["Synthetix", "sUSD"],
+    "Uniswap_UNI": ["Uniswap", "UNI"],
+    "Yearn_yCRV": ["Yearn", "yCRV"],
+    "Yearn_yETH": ["Yearn", "yETH"]
   };
   const FILES = {
     "scrvUSD-sDOLA_Parameter_Refresh_Assessment.md": ["Curve", "scrvUSD"],
@@ -239,17 +284,25 @@
   const ALIASES = { "ysyBOLD": ["yvyBOLD"] };
   const KINDS = {
     "Pre-screening": { cls: "k-pre", rank: 1 }, "Assessment": { cls: "k-ass", rank: 2 }, "Refresh": { cls: "k-ref", rank: 3 },
-    "Addendum": { cls: "k-add", rank: 4 }, "Memo": { cls: "k-memo", rank: 5 }, "Log": { cls: "k-log", rank: 6 }, "Document": { cls: "", rank: 7 }
+    "Addendum": { cls: "k-add", rank: 4 }, "Memo": { cls: "k-memo", rank: 5 }, "Log": { cls: "k-log", rank: 6 }, "Document": { cls: "k-doc", rank: 7 },
+    "Proposal": { cls: "k-prop", rank: 8 }, "Blog post": { cls: "k-blog", rank: 9 }
   };
+  // The RWG's posts on the Inverse blog, by file name.
+  const BLOG_POSTS = new Set(["October_10th_Stress_Test_FiRM_Performance_Analysis.md"]);
+  // The RWG's proposals as the chain records them, by number: { title, state }, from the saved list's "proposals"
+  // (laid in when the list arrives, before any proposal is labelled).
+  let onChain = {};
 
   function cleanName(s) { return String(s).replace(/\.md$/i, "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim(); }
   function kindOf(file) {
+    if (/^Proposal_\d+_/.test(file)) return "Proposal";
+    if (BLOG_POSTS.has(file)) return "Blog post";
     if (/addendum/i.test(file)) return "Addendum";
     if (/mitigation[_-]?log|[_-]log[_.-]/i.test(file)) return "Log";
-    if (/refresh/i.test(file)) return "Refresh";
+    if (/refresh|^revised[_-]/i.test(file)) return "Refresh";
     if (/pre[_-]?screening/i.test(file)) return "Pre-screening";
     if (/protocol[_-]change|memo|summary/i.test(file)) return "Memo";
-    if (/assessment/i.test(file)) return "Assessment";
+    if (/assessment|^assessing[_-]risk/i.test(file)) return "Assessment";
     return "Document";
   }
   // Words of a file name as a sentence, without the asset's own name (it is the card's title).
@@ -259,44 +312,92 @@
     const s = w.join(" ");
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
+  // Is this the card's own asset? ("yvyBOLD" on the Yearn ysyBOLD card, "DOLA-FRAXBP-LP" on Curve DOLA/FRAXBP LP.)
+  function ownAsset(x, short) {
+    return [short, ...(ALIASES[short] || [])].join(" & ").split(/\s*&\s*/).some((n) => norm(n) === norm(x));
+  }
+  // A document's own title: its file name in words, as written, without the card's asset name in front.
+  function titleOf(stem, short) {
+    const w = stem.split(/_+/).filter(Boolean);
+    return (w.length > 2 && ownAsset(w[0], short) ? w.slice(1) : w).join(" ");
+  }
+  // A label never repeats the row's date: a file name's own date ("_2026-05-19") is left out, as the row shows the date
+  // on its "Published" line.
   function labelOf(kind, file, short) {
-    const stem = file.replace(/\.md$/i, "");
-    const date = (/(\d{4}-\d{2}-\d{2})/.exec(stem) || [])[1] || "";
+    const stem = file.replace(/\.md$/i, "").replace(/[_-]\d{4}-\d{2}-\d{2}$/, "");
     const drop = new Set([short, ...(ALIASES[short] || [])].join(" & ").split(/\s*&\s*/).map((x) => x.toLowerCase()));
     let label;
-    if (kind === "Assessment") label = "Risk Assessment";
-    else if (kind === "Pre-screening") label = "Pre-screening";
+    if (kind === "Assessment") {
+      // "FiRM_Risk_Assessment_<asset>_<protocol>": the usual name. Another asset than the card's own is named
+      // ("Risk Assessment: DOLA-crvUSD-LP"); a file named any other way shows its own title.
+      const m = /^FiRM_(?:Risk_)?Assessment_(.+?)_+[A-Za-z.]+$/.exec(stem);
+      label = !m ? titleOf(stem, short) : ownAsset(m[1], short) ? "Risk Assessment" : "Risk Assessment: " + m[1];
+    } else if (kind === "Pre-screening") label = "Pre-screening";
     else if (kind === "Refresh") {
       const p = /^(.*?)[_-]Parameter[_-]Refresh/i.exec(stem);
-      label = p ? "Parameter Refresh: " + p[1] : "Risk Refresh Assessment";
+      // "Revised_Risk_Assessment_of_<assets>_FiRM_Market(s)_<month>_<year>": the assets are named unless they are
+      // the card's own; the month is the row's own date.
+      const r = /^Revised_Risk_Assessment_of_(.+?)_FiRM_Markets?(?:_|$)/.exec(stem);
+      label = p ? "Parameter Refresh: " + p[1]
+        : r ? "Revised Risk Assessment" + (ownAsset(r[1], short) ? "" : ": " + r[1].replace(/_+/g, " "))
+          : /^Revised[_-]/i.test(stem) ? titleOf(stem, short) : "Risk Refresh Assessment";
     } else if (kind === "Addendum") label = /relisting/i.test(stem) ? "Relisting addendum" : "Addendum";
     else if (kind === "Memo" && /protocol[_-]change/i.test(stem)) label = "Protocol change memo";
+    else if (kind === "Proposal") label = stem.replace(/^Proposal_(\d+)_+(.*)$/, (m, id, t) => {
+      // "Proposal 259: Update Price Feed ...", never "Proposal 259: Proposal to Update ...": its on-chain title,
+      // punctuation kept. One the saved list does not know reads its title from its file name, which holds no
+      // colon: "RWG Housekeeping: <title>" gets it back, as the proposal's heading reads.
+      if (onChain[id]) return "Proposal " + id + ": " + onChain[id].title.replace(/^Proposal to /i, "");
+      const s = t.replace(/_+/g, " ").replace(/^Proposal to /i, "").replace(/^RWG Housekeeping /, "RWG Housekeeping: ");
+      return "Proposal " + id + ": " + s.charAt(0).toUpperCase() + s.slice(1);
+    });
+    else if (kind === "Document" || kind === "Blog post") label = titleOf(stem, short);
     else label = words(stem.replace(/[_-]?\d{4}-\d{2}-\d{2}/, ""), drop) || cleanName(stem);
-    return date ? label + ", " + date : label;
+    return label;
   }
 
+  // A file in Archive/ ends in its publication date (<name>_<YYYY-MM-DD>.md): its kind and label read the name
+  // without that date (the row shows the date as its publication date); "file" stays the name on GitHub.
+  const ARCHIVE = "Archive";
   function docFromPath(p) {
-    const parts = p.split("/"), file = parts[parts.length - 1], folder = parts.length > 1 ? parts[0] : "";
-    const hit = FILES[file] || FOLDERS[folder] || null;
+    const all = p.split("/"), file = all[all.length - 1], archived = all.length > 1 && all[0] === ARCHIVE;
+    const parts = archived ? all.slice(1) : all, folder = parts.length > 1 ? parts[0] : "";
+    const name = archived ? file.replace(/_\d{4}-\d{2}-\d{2}(\.md)$/i, "$1") : file;
+    const hit = FILES[name] || FOLDERS[folder] || null;
     const protocol = hit ? hit[0] : "";
-    const short = hit ? hit[1] : cleanName(folder || file);
-    const kind = kindOf(file);
+    const short = hit ? hit[1] : cleanName(folder || name);
+    const kind = kindOf(name);
+    const num = kind === "Proposal" ? /^Proposal_(\d+)_/.exec(name)[1] : "";
     return {
-      path: p, file, protocol, short, title: protocol ? protocol + " " + short : short, kind,
-      label: labelOf(kind, file, short),
+      path: p, file, name, protocol, short, title: protocol ? protocol + " " + short : short, kind,
+      label: labelOf(kind, name, short),
+      // A proposal the governance site records as defeated: the chart says so after its date.
+      defeated: !!(num && onChain[num] && onChain[num].state === "Defeated"),
       url: REPO_URL + "/blob/main/" + p.split("/").map(encodeURIComponent).join("/")
     };
   }
+  // Not documents: the README files, and the root INDEX.md (the repository's list of every document).
+  function isDoc(p) { return /\.md$/i.test(p) && !/(^|\/)readme\.md$/i.test(p) && !/^index\.md$/i.test(p); }
+  // The RWG's proposals (Proposal_<id>_...) are in no card: the chart shows them on their own row, FiRM Market
+  // Adjustments (the analyst, 2026-12-24).
+  function proposalsOf(paths) { return paths.filter(isDoc).map(docFromPath).filter((d) => d.kind === "Proposal"); }
+  // One card per name; its documents newest first (a document with no date yet comes first: it is new to the list).
   function groupDocs(paths) {
     const byTitle = new Map();
-    paths.filter((p) => /\.md$/i.test(p) && !/(^|\/)readme\.md$/i.test(p)).map(docFromPath).forEach((d) => {
+    paths.filter(isDoc).map(docFromPath).filter((d) => d.kind !== "Proposal").forEach((d) => {
       if (!byTitle.has(d.title)) byTitle.set(d.title, { title: d.title, protocol: d.protocol, short: d.short, id: "ra-" + slug(d.title), docs: [], reports: [] });
       byTitle.get(d.title).docs.push(d);
     });
     const groups = [...byTitle.values()].sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }));
-    groups.forEach((g) => g.docs.sort((p, q) => (KINDS[p.kind].rank - KINDS[q.kind].rank) || p.file.localeCompare(q.file)));
+    groups.forEach(sortDocs);
     return groups;
   }
+  // Newest first; on one day the later step first (a log before its assessment), then by name.
+  function sortDocs(g) {
+    g.docs.sort((p, q) => (dateOf(q.path) || "9").localeCompare(dateOf(p.path) || "9") || (KINDS[q.kind].rank - KINDS[p.kind].rank) || p.name.localeCompare(q.name));
+  }
+  // The year of a card's newest document ("" while none of its documents has a date).
+  function yearOf(g) { return g.docs.reduce((y, d) => { const v = dateOf(d.path).slice(0, 4); return v > y ? v : y; }, ""); }
   // "Frax frxUSD & sfrxUSD" answers to "Frax frxUSD" and "Frax sfrxUSD". Exact names only, so Resupply reUSD
   // and re.xyz reUSD never cross.
   function namesOf(g) { return g.short.split(/\s*&\s*/).map((s) => (g.protocol ? g.protocol + " " : "") + s); }
@@ -304,11 +405,12 @@
   function raCard(g) {
     const list = g.docs.map((d) => {
       const k = KINDS[d.kind];
-      const kindWord = new RegExp(d.kind.replace("-", "[- ]?"), "i").test(d.label) ? "" : d.kind + " · ";
+      // The kind, where the label does not say it; on a narrow phone it stands above "GitHub" (site.css).
+      const kindWord = new RegExp(d.kind.replace("-", "[- ]?"), "i").test(d.label) ? "" : '<span class="gk">' + esc(d.kind) + '<span class="gd"> · </span></span>';
       return '<li><a href="' + esc(d.url) + '" rel="noopener" title="' + esc(d.file) + '">'
         + '<span class="doc-l"><span class="kind ' + k.cls + '"><span>' + esc(d.label).replace(/(\S*-\S*)/g, '<span class="nw">$1</span>') + "</span></span>"
-        + '<span class="up" data-path="' + esc(d.path) + '">' + upHtml(uploaded[d.path]) + "</span></span>"
-        + '<span class="go">' + esc(kindWord) + 'GitHub<span aria-hidden="true"> &#8599;</span></span>'
+        + '<span class="up" data-path="' + esc(d.path) + '">' + upHtml(d.path) + "</span></span>"
+        + '<span class="go">' + kindWord + 'GitHub<span aria-hidden="true"> &#8599;</span></span>'
         + '<span class="sr-only"> (file ' + esc(d.file) + ", opens on GitHub)</span></a></li>";
     }).join("");
     const back = g.reports.length ? '<p class="xref">Access control report: ' + g.reports.map((c) =>
@@ -336,15 +438,35 @@
     }
   }
 
-  /* ----- Upload dates ----- */
-  // path -> "YYYY-MM-DD". Starts from this browser's cache; the saved list's dates are laid over it when it arrives.
+  /* ----- Publication dates, else upload dates ----- */
+  // path -> "YYYY-MM-DD". published: the saved list's publication dates. uploaded: starts from this browser's cache;
+  // the saved list's upload dates are laid over it when it arrives. A document shows its publication date; one the
+  // saved list does not know shows its upload date.
+  let published = {};
+  // path -> "YYYY-MM-DD": a document the chart plots at its own date (the saved list's "dated"); its row keeps its publication date.
+  let dated = {};
   let uploaded = readUploadedCache();
 
-  function upHtml(d) { return d ? 'Uploaded <time datetime="' + esc(d) + '">' + esc(d) + "</time>" : ""; }
+  function dateOf(path) { return published[path] || uploaded[path] || ""; }
+  function upHtml(path) {
+    const d = dateOf(path);
+    return d ? (published[path] ? "Published" : "Uploaded") + ' <time datetime="' + esc(d) + '">' + esc(d) + "</time>" : "";
+  }
   function cleanDates(o) {
     const out = {};
     if (o && typeof o === "object" && !Array.isArray(o)) {
       Object.keys(o).forEach((k) => { if (typeof o[k] === "string" && ISO_DAY.test(o[k])) out[k] = o[k]; });
+    }
+    return out;
+  }
+  // The saved list's proposals: "<number>": { title, state? }; anything else is left out.
+  function cleanChain(o) {
+    const out = {};
+    if (o && typeof o === "object" && !Array.isArray(o)) {
+      Object.keys(o).forEach((k) => {
+        const v = o[k];
+        if (/^\d+$/.test(k) && v && typeof v.title === "string" && v.title.trim()) out[k] = { title: v.title.trim(), state: typeof v.state === "string" ? v.state : "" };
+      });
     }
     return out;
   }
@@ -360,8 +482,7 @@
   // Writes the known dates into the rows on the page (renderCards may have redrawn them).
   function fillDates() {
     document.querySelectorAll("#ra .up[data-path]").forEach((el) => {
-      const d = uploaded[el.getAttribute("data-path")];
-      if (d && !el.firstChild) el.innerHTML = upHtml(d);
+      if (!el.firstChild) el.innerHTML = upHtml(el.getAttribute("data-path"));
     });
   }
   // The oldest commit that touched the path: the last item of the last page (GitHub lists newest first).
@@ -381,17 +502,13 @@
     const d = String((last && last.commit && last.commit.committer && last.commit.committer.date) || "").slice(0, 10);
     return ISO_DAY.test(d) ? d : "";
   }
-  // Called once the rows are on the page. Asks GitHub only for shown paths with no date yet, one at a time,
-  // and stops at a rate limit.
+  // Called once the rows are on the page (the saved list's dates are in by then). Asks GitHub only for shown
+  // paths with no date yet, one at a time, and stops at a rate limit. A date found this way can move its card to
+  // another year, so the cards are drawn again at the end.
   async function loadDates(paths) {
-    const saved = await fallbackP;
-    await exploitsP;
-    uploaded = Object.assign({}, uploaded, cleanDates(saved && saved.uploaded));
-    fillDates();
-    drawChart();
     let added = false;
     for (const p of paths) {
-      if (uploaded[p]) continue;
+      if (dateOf(p)) continue;
       try {
         const d = await lookupUploaded(p);
         if (d) { uploaded[p] = d; saveUploaded(p, d); fillDates(); added = true; }
@@ -399,27 +516,31 @@
         if (e.status === 403 || e.status === 429) break;
       }
     }
-    if (added) drawChart();
+    if (added) { groups.forEach(sortDocs); renderCards(); drawChart(); }
   }
 
   /* ======================= Scope over time (timeline.js) ======================= */
-  // The milestones the data cannot compute (timeline.js computes the other one: the first weekly checkup).
-  // tool: true = one of the RWG's tools (short =
-  // its label under the axis, name and detail = its row in the "RWG tools" key under the chart). axis: false = listed
-  // in "Show the data" only. Trustfall: the first commit of the scanner's repository (its first scan, USDe, ran that
-  // same evening); its first published assessment (the Ethena sUSDe Risk Refresh, uploaded to GitHub on
-  // 2026-04-27) is told in its key row. Launch: the first commit of this site's repository.
+  // The chart's milestones: the RWG's tools and one event (timeline.js computes none).
+  // tool: true = one of the RWG's tools (short = its label under the axis, name and detail = its row in the
+  // "RWG A.I. tools" key under the chart), each at the day of its first output. axis: false = listed in "Show the
+  // data" only. Trustfall: its first scan (Ethena USDe) and the first commit of the scanner's repository came the
+  // same evening; its first published assessment (the frxUSD and sfrxUSD pre-screening, posted on the Inverse forum
+  // on 2026-04-30) is told in its key row. Launch: the first commit of this site's repository.
   const MILESTONES = [
     { date: "2026-03-25", label: "Tool: Trustfall", short: "Trustfall", name: "Trustfall", tool: true,
-      detail: "The RWG's access control scanner; its first scan, that same evening, was Ethena USDe; first used in a published assessment on 2026-04-27." },
-    { date: "2026-04-27", label: "Trustfall in assessments", detail: "The first published assessment built on Trustfall reports: the Ethena sUSDe Risk Refresh", axis: false },
+      detail: "The RWG's access control scanner; first scan that evening, on Ethena USDe; first used in a published assessment on 2026-04-30." },
+    { date: "2026-04-30", label: "Trustfall in assessments", detail: "The first published assessment built on Trustfall reports: the Frax frxUSD and sfrxUSD pre-screening.", axis: false },
+    { date: "2026-06-08", label: "Tool: Weekly Access Control Checkup", short: "Weekly Access Control Checkup", name: "Weekly Access Control Checkup", tool: true,
+      detail: "Every Monday: what changed in each asset's access controls, from the week's Trustfall scans, curated by the RWG; first checkup on 9 assets." },
     { date: "2026-06-29", label: "Landing page launched", detail: "The report site went live, with the weekly checkups and the access control reports in one place." },
-    { date: "2026-09-02", label: "Tool: A.I. Audit bench", short: "Audit bench", name: "A.I. Audit bench", tool: true,
-      detail: "A.I.-assisted pre-production code audits, each reviewed by the RWG; the first finished on 2026-09-02." },
-    { date: "2026-10-13", label: "Tool: Production Integrity Checklist", short: "Integrity checklist", name: "Production Integrity Checklist", tool: true,
+    { date: "2026-09-02", label: "Tool: A.I. Audit Bench", short: "A.I. Audit Bench", name: "A.I. Audit Bench", tool: true,
+      detail: "A.I.-assisted pre-production code audits, each reviewed by the RWG; first audit finished that day." },
+    { date: "2026-10-13", label: "Tool: Production Integrity Checklist", short: "Production Integrity Checklist", name: "Production Integrity Checklist", tool: true,
       detail: "Checks each new FiRM market once it is live (contracts, parameters, fork tests, price feed); first run on Yearn ysyBOLD." },
-    { date: "2026-11-06", label: "Tool: Parameter refresh", short: "Parameter refresh", name: "Parameter refresh", tool: true,
-      detail: "Reviews a live market's parameters against its risk assessment; the first was Curve scrvUSD-sDOLA." }
+    { date: "2026-11-06", label: "Tool: Parameter Refresh Assessment", short: "Parameter Refresh Assessment", name: "Parameter Refresh Assessment", tool: true,
+      detail: "Reviews a live market's parameters against its risk assessment; first refresh on Curve scrvUSD-sDOLA." },
+    { date: "2026-12-21", label: "Tool: Weekly Market Risk Checklist", short: "Weekly Market Risk Checklist", name: "Weekly Market Risk Checklist", tool: true,
+      detail: "The upgraded Risk Observer Checklist: a wider weekly read of DOLA and FiRM's collateral, values audited before posting; first edition that day." }
   ];
   // Each asset's access control study date (approved by the analyst 2026-12-24): the day its review was signed off
   // as its profile records it (reviewed set to true; the block where one was kept, converted on chain), else the
@@ -443,7 +564,11 @@
   // DeFi exploits per month, saved from DefiLlama (https://defillama.com/hacks) and loaded from this site: context
   // for the chart's own rows. The chart is drawn without that row if the file is missing or cannot be read.
   const EXPLOITS_URL = "reports/defi_exploits.json";
-  let apiData = null, chart = null, chartKey = "", savedList = null, exploitsData = null;
+  // The RWG's internal work, dates only (the documents themselves are not published): three rows of the chart,
+  // each marked "Internal". The chart is drawn without them if the file is missing or cannot be read.
+  const INTERNAL_URL = "reports/timeline_internal.json";
+  let apiData = null, chart = null, chartKey = "", savedList = null, exploitsData = null, internalData = null;
+  let chartRange = "all";                  // 6m | 1y | all: the visitor's choice, kept when the chart is drawn again
 
   // Drawn as soon as /api/reports and the saved list (same site) are in, so nothing waits for GitHub: until
   // GitHub's list arrives the documents come from the saved list. Drawn again, without animation, only if the
@@ -453,8 +578,16 @@
     if (!el) return;
     if (typeof window.renderScopeTimeline !== "function") { el.innerHTML = '<p class="note">The timeline could not be drawn.</p>'; return; }
     if (reportsFailed || !apiData) { el.innerHTML = '<p class="note">The timeline could not be drawn: the report directory did not load.</p>'; return; }
-    const docGroups = groups || groupDocs(savedList && Array.isArray(savedList.paths) ? savedList.paths : []);
+    const savedPaths = savedList && Array.isArray(savedList.paths) ? savedList.paths : [];
+    const docGroups = groups || groupDocs(savedPaths);
     const docs = docGroups.reduce((a, g) => a.concat(g.docs), []);
+    const props = proposals || proposalsOf(savedPaths);
+    // A document or proposal the saved list dates but GitHub's list does not hold yet: on the chart only, at its
+    // publication date, with no link.
+    const have = new Set(docs.concat(props).map((d) => d.path));
+    const later = savedPaths.filter((p) => isDoc(p) && published[p] && !have.has(p)).map(docFromPath);
+    const laterDocs = later.filter((d) => d.kind !== "Proposal"), laterProps = later.filter((d) => d.kind === "Proposal");
+    const known = docs.concat(laterDocs);
     const data = window.buildScopeTimelineData({
       weekly: (Array.isArray(apiData.weekly) ? apiData.weekly : []).map((w) => {
         const k = counts(w);
@@ -462,21 +595,37 @@
       }),
       collateral: Array.isArray(apiData.collateral) ? apiData.collateral : [],
       studies: STUDY,
-      documents: docs.map((d) => ({ date: uploaded[d.path], name: d.title, label: d.label }))
-        .concat(PENDING_DOCS.filter((p) => !docs.some((d) => p.match(d.path))).map((p) => ({ date: p.date, name: p.name, label: p.label, pending: true }))),
+      documents: docs.map((d) => ({ date: dated[d.path] || dateOf(d.path), name: d.title, label: d.label, published: !!published[d.path], own: !!dated[d.path], publishedOn: dated[d.path] ? published[d.path] || "" : "" }))
+        .concat(laterDocs.map((d) => ({ date: dated[d.path] || published[d.path], name: d.title, label: d.label, published: true, pending: true, own: !!dated[d.path], publishedOn: dated[d.path] ? published[d.path] : "" })))
+        .concat(PENDING_DOCS.filter((p) => !known.some((d) => p.match(d.path))).map((p) => ({ date: p.date, name: p.name, label: p.label, pending: true }))),
+      // The FiRM Market Adjustments row: each mark opens its proposal on GitHub.
+      adjustments: props.map((d) => ({ date: dateOf(d.path), label: d.label, href: d.url, published: !!published[d.path], defeated: d.defeated }))
+        .concat(laterProps.map((d) => ({ date: published[d.path], label: d.label, published: true, pending: true, defeated: d.defeated }))),
       milestones: MILESTONES,
-      exploits: exploitsData
+      exploits: exploitsData,
+      internal: internalData
+    });
+    // The tiles for the work the chart shows beside the cards: the RWG's proposals and the three internal rows
+    // (what the chart plots, so from January 2025). A tile with nothing to count stays hidden.
+    const dates = (a) => (Array.isArray(a) ? a.filter((d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)).length : 0);
+    const inl = internalData || {}, cl = inl.checklists || {};
+    // plus: a count the page starts in January 2025 (the work itself began earlier) reads "33+".
+    [["n-adj", props.length + laterProps.length, true], ["n-audits", dates(inl.audit_bench)], ["n-launches", dates(inl.launch_checklists)],
+      ["n-checklists", dates(cl.weekly) + dates(cl.eom), true]].forEach(([id, n, plus]) => {
+      const b = $(id);
+      if (b) { b.textContent = n + (plus ? "+" : ""); b.parentNode.hidden = !n; }
     });
     const key = JSON.stringify(data);
     if (chart && key === chartKey) return;
     const redraw = !!chart;
     chartKey = key;
     if (chart) chart.destroy();
-    chart = window.renderScopeTimeline(el, data, { animate: !redraw, tools: "auto", trend: 3 });
+    chart = window.renderScopeTimeline(el, data, { animate: !redraw, tools: "number", toolsTitle: "RWG A.I. tools", toolsNote: "Showcase articles on these tools are coming soon.",
+      range: chartRange, onRange: (r) => { chartRange = r; }, trend: 3 });
   }
 
   /* ======================= Find an asset ======================= */
-  let cards = [], groups = null, query = "", reportsFailed = false;
+  let cards = [], groups = null, proposals = null, query = "", reportsFailed = false;
 
   function hit(hay, q) {
     const toks = q.split(/\s+/).map(norm).filter(Boolean);
@@ -497,6 +646,12 @@
       const el = document.getElementById(g.id); if (!el) return;
       const ok = hit([g.title, g.protocol], q);
       el.hidden = !ok; if (ok) shownG++;
+    });
+    // The year groups: one with no match is hidden; while a search is on, the others are open (and go back after).
+    document.querySelectorAll("#ra details.yr").forEach((d) => {
+      d.hidden = !!q && !d.querySelector(".acard:not([hidden])");
+      if (q) { if (!d.dataset.was) d.dataset.was = d.open ? "open" : "shut"; d.open = true; }
+      else if (d.dataset.was) { d.open = d.dataset.was === "open"; delete d.dataset.was; }
     });
     const emptyMsg = (what) => "No " + what + " matches \u201c" + esc(q) + '\u201d. <button type="button" class="btn sm" data-clear>Clear the search</button>';
     const ae = $("acr-empty"), re = $("ra-empty");
@@ -531,10 +686,26 @@
     if (groups) {
       const n = groups.reduce((a, g) => a + g.docs.length, 0);
       $("pill-ra").textContent = plural(n, "document");
-      $("n-ra").textContent = n;
-      $("ra").innerHTML = groups.length ? '<div class="agrid">' + groups.map(raCard).join("") + "</div>" : '<p class="note">No documents could be listed.</p>';
+      // The hero counts assessments & pre-screenings only: a blog post is listed in the section, not counted there.
+      // "+": the list starts in January 2025; the RWG's earlier assessments are not in it.
+      const nRa = groups.reduce((a, g) => a + g.docs.filter((d) => d.kind !== "Blog post").length, 0);
+      $("n-ra").textContent = nRa ? nRa + "+" : "0";
+      $("ra").innerHTML = groups.length ? raYears(groups) : '<p class="note">No documents could be listed.</p>';
     }
     applyFilter();
+  }
+
+  // The cards by the year of each card's newest document, newest year first and open; an earlier year opens on
+  // its own line (the year). One year only: the cards with no line above them. A card with no dated document yet
+  // stays with the newest year.
+  function raYears(list) {
+    const grid = (gs) => '<div class="agrid">' + gs.map(raCard).join("") + "</div>";
+    const newest = list.reduce((y, g) => { const v = yearOf(g); return v > y ? v : y; }, "");
+    const years = new Map();
+    list.forEach((g) => { const y = yearOf(g) || newest; if (!years.has(y)) years.set(y, []); years.get(y).push(g); });
+    if (years.size < 2) return grid(list);
+    return [...years.keys()].sort().reverse().map((y) =>
+      '<details class="older yr"' + (y === newest ? " open" : "") + "><summary>" + esc(y) + "</summary>" + grid(years.get(y)) + "</details>").join("");
   }
 
   /* ======================= Nav: mark the section in view ======================= */
@@ -567,18 +738,31 @@
     if (t.hasAttribute("data-clear")) { clearSearch(); $("q").focus(); return; }
     const target = document.getElementById(t.getAttribute("data-xref"));
     if (target && target.hidden) clearSearch();          // a link into a filtered-out card: show it first
+    const year = target && target.closest ? target.closest("details") : null;
+    if (year) year.open = true;                           // a link into a closed year: open it, then the jump lands
     if (target) setTimeout(() => target.focus({ preventScroll: true }), 0);
   });
   trackNav();
 
   const reportsP = fetch("/api/reports", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  // The saved list: its paths when GitHub cannot be reached, its upload dates always. null if it cannot be read.
+  // The saved list: its paths when GitHub cannot be reached, its dates always. null if it cannot be read.
   const fallbackP = fetch(FALLBACK_URL, { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error("fallback " + r.status); return r.json(); }).catch(() => null);
   const raP = loadAssessmentPaths();
   const exploitsP = fetch(EXPLOITS_URL, { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error("exploits " + r.status); return r.json(); })
     .then((j) => { exploitsData = j; }).catch(() => null);
+  const internalP = fetch(INTERNAL_URL, { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error("internal " + r.status); return r.json(); })
+    .then((j) => { internalData = j; }).catch(() => null);
+  // The saved list's dates, laid in once: the cards and the chart both read them.
+  const datesP = fallbackP.then((saved) => {
+    savedList = saved;
+    published = cleanDates(saved && saved.published);
+    dated = cleanDates(saved && saved.dated);
+    uploaded = Object.assign({}, uploaded, cleanDates(saved && saved.uploaded));
+    onChain = cleanChain(saved && saved.proposals);
+  });
 
   // Settles only after the reports are drawn (or the error is shown), so the assessments step below always
   // knows whether the reports failed.
@@ -594,19 +778,18 @@
     $("acr").innerHTML = '<p class="error">Could not load the access control reports. Try the page again in a moment.</p>';
   });
 
-  // The chart needs nothing from GitHub to start: the reports and the saved list (its paths and upload dates).
-  Promise.all([reportsDone, fallbackP, exploitsP]).then(([, saved]) => {
-    savedList = saved;
-    uploaded = Object.assign({}, uploaded, cleanDates(saved && saved.uploaded));
-    drawChart();
-  });
+  // The chart needs nothing from GitHub to start: the reports, the saved list (its paths and dates) and the two
+  // saved files.
+  const chartP = Promise.all([reportsDone, datesP, exploitsP, internalP]).then(drawChart);
 
-  raP.then((res) => {
+  Promise.all([raP, datesP]).then(([res]) => {
     groups = groupDocs(res.paths);
+    proposals = proposalsOf(res.paths);
     $("ra-note").innerHTML = res.failed
       ? 'The list could not be loaded. <a href="' + REPO_URL + '" rel="noopener">Browse the repository on GitHub</a>.'
       : res.live ? "Listed live from the repository on GitHub."
         : "GitHub could not be reached, so this is the list saved on " + '<span class="nw">' + esc(res.asOf) + "</span>" + '. <a href="' + REPO_URL + '" rel="noopener">The repository</a> may hold newer documents.';
-    return reportsDone.then(renderCards).then(() => loadDates(groups.reduce((a, g) => a.concat(g.docs.map((d) => d.path)), [])));
+    return reportsDone.then(renderCards).then(() => chartP).then(drawChart)
+      .then(() => loadDates(groups.reduce((a, g) => a.concat(g.docs.map((d) => d.path)), []).concat(proposals.map((d) => d.path))));
   });
 })();

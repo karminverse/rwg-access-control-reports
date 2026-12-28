@@ -1,40 +1,282 @@
 {
-  "_note": "Saved copy of the Risk Assessments & Pre-screenings list. The paths (repository tree, main, read on 2026-12-23) are used only when the visitor's browser cannot read the repository through GitHub's API; the page derives each card from them exactly as it does from the live answer. \"uploaded\" gives each document's upload date: the committer date (UTC day) of the first commit that touched its path, read from GitHub's commits API on 2026-12-24 (UTC). The page always uses these dates and asks GitHub only for a document not listed here.",
-  "repo": "InverseFinance/Risk-Assessments",
-  "branch": "main",
-  "as_of": "2026-12-23",
-  "paths": [
-    "Monolith_sSwanUSD/FiRM_Risk_Assessment_sSwanUSD_Monolith.md",
-    "Monolith_sinvUSD/FiRM_Risk_Assessment_sinvUSD_Monolith.md",
-    "Monolith_sinvUSD/sinvUSD_Reassessment_Mitigation_Log_and_Conclusion.md",
-    "Pendle_PT-USDe/PT-USDe_Relisting_Risk_Assessment_Addendum.md",
-    "Resupply_reUSD/FiRM_Assessment_reUSD__Resupply.md",
-    "Resupply_reUSD/FiRM_Prescreening_reUSD_Resupply.md",
-    "Resupply_reUSD/feed_stress_summary.md",
-    "crvUSD-Risk-Refresh-Assessment/crvUSD-Risk-Refresh-Assessment.md",
-    "crvUSD-Risk-Refresh-Assessment/scrvUSD-sDOLA_Parameter_Refresh_Assessment.md",
-    "frxUSD_sfrxUSD_pre_screening.md",
-    "reUSD_protocol/reUSD_FiRM_collateral_prescreening/reUSD_FiRM_collateral_prescreening.md",
-    "reUSD_protocol/reUSD_protocol_change_2026-05-19.md",
-    "sUSDe-Risk-Refresh-Assessment/sUSDe-Risk-Refresh-Assessment.md",
-    "yvyBOLD/FiRM_Prescreening_yvyBOLD_Yearn.md",
-    "yvyBOLD/FiRM_Risk_Assessment_yvyBOLD_Yearn.md"
-  ],
-  "uploaded": {
-    "Monolith_sSwanUSD/FiRM_Risk_Assessment_sSwanUSD_Monolith.md": "2026-10-29",
-    "Monolith_sinvUSD/FiRM_Risk_Assessment_sinvUSD_Monolith.md": "2026-10-01",
-    "Monolith_sinvUSD/sinvUSD_Reassessment_Mitigation_Log_and_Conclusion.md": "2026-10-01",
-    "Pendle_PT-USDe/PT-USDe_Relisting_Risk_Assessment_Addendum.md": "2026-11-25",
-    "Resupply_reUSD/FiRM_Assessment_reUSD__Resupply.md": "2026-08-10",
-    "Resupply_reUSD/FiRM_Prescreening_reUSD_Resupply.md": "2026-07-30",
-    "Resupply_reUSD/feed_stress_summary.md": "2026-08-06",
-    "crvUSD-Risk-Refresh-Assessment/crvUSD-Risk-Refresh-Assessment.md": "2026-06-24",
-    "crvUSD-Risk-Refresh-Assessment/scrvUSD-sDOLA_Parameter_Refresh_Assessment.md": "2026-11-06",
-    "frxUSD_sfrxUSD_pre_screening.md": "2026-04-30",
-    "reUSD_protocol/reUSD_FiRM_collateral_prescreening/reUSD_FiRM_collateral_prescreening.md": "2026-07-14",
-    "reUSD_protocol/reUSD_protocol_change_2026-05-19.md": "2026-05-19",
-    "sUSDe-Risk-Refresh-Assessment/sUSDe-Risk-Refresh-Assessment.md": "2026-04-27",
-    "yvyBOLD/FiRM_Prescreening_yvyBOLD_Yearn.md": "2026-09-22",
-    "yvyBOLD/FiRM_Risk_Assessment_yvyBOLD_Yearn.md": "2026-10-05"
+ "_note": "Saved copy of the Risk Assessments & Pre-screenings list. \"paths\": the repository's documents (the 15 read from the repository tree, main, on 2026-12-23, and the 44 back-filled items in Archive/, published 2025 to 2026, that join them); used only when the visitor's browser cannot read the repository through GitHub's API; the page derives each card, and the chart's FiRM Market Adjustments row (the proposals), from them exactly as it does from the live answer. \"published\": each document's publication date, as the RWG recorded it; the page shows it on the document's row and plots the timeline with it. \"uploaded\": the upload date of a document (the committer date, UTC day, of the first commit that touched its path, read from GitHub's commits API on 2026-12-24); shown only for a document with no publication date here. The page asks GitHub for a date only when a document is in neither list. \"proposals\": the on-chain title (the description's first line, punctuation kept) and the governance site's state of each RWG proposal, by proposal number; the chart labels a proposal \"Proposal N: <title>\" (a leading \"Proposal to\" left out) and writes \"Defeated\" after the date of a defeated one. \"dated\": a document the timeline plots at the date the document itself gives, where that is well before its publication (the sinvUSD risk assessment: dated 19 August 2026, published 1 October 2026 together with its reassessment); its row still shows its publication date.",
+ "repo": "InverseFinance/Risk-Assessments",
+ "branch": "main",
+ "as_of": "2026-12-24",
+ "paths": [
+  "Archive/BitGo_wBTC/Proposal_353_wBTC_Market_Oracle_Update_Unpause_2026-03-09.md",
+  "Archive/Convex_CVX/October_10th_Stress_Test_FiRM_Performance_Analysis_2025-10-16.md",
+  "Archive/Convex_CVX/Proposal_261_Proposal_to_Increase_FiRM_Staked_CVX_Market_Parameters_2025-01-14.md",
+  "Archive/Convex_CVX/Proposal_331_Adjust_CVX_Market_Parameters_on_FiRM_2025-11-12.md",
+  "Archive/Curve_CRV/Proposal_304_Proposal_to_Adjust_Liquidation_Factor_in_cvxCRV_and_st-yCRV_FiRM_Markets_2025-07-17.md",
+  "Archive/Curve_crvUSD/Proposal_324_Pause_crvUSD_LP_Markets_on_FiRM_During_Observation_Period_2025-10-13.md",
+  "Archive/Curve_crvUSD/Proposal_350_Proposal_to_Sunset_crvUSD-LP_FiRM_Markets_Pending_Demonstrated_crvUSD_Stability_Under_Yield_Basis_2026-02-13.md",
+  "Archive/Curve_crvUSD/Proposal_381_Adjust_scrvUSD-sDOLA_FiRM_Market_Parameters_2026-11-09.md",
+  "Archive/Elixir_deUSD/FiRM_Risk_Assessment_deUSD_Elixir_2025-02-14.md",
+  "Archive/Elixir_deUSD/Proposal_310_Sunset_PT-sUSDe-31JUL25_and_deUSD-DOLA_LP_Markets_2025-08-20.md",
+  "Archive/Ethena_sUSDe/Proposal_344_sUSDe_LP_FiRM_Markets_Feed_Switch_Implementation_Parameter_Updates_2026-01-26.md",
+  "Archive/Ethena_sUSDe/Proposal_358_sUSDe_Market_Consolidation_and_First_Collateral_Factor_Reduction_2026-05-19.md",
+  "Archive/Inverse_Bridges/Risk_Assessment_LayerZero_OFT_2025-04-28.md",
+  "Archive/Inverse_Bridges/Risk_Assessment_SonicGateway_DOLA_2025-04-28.md",
+  "Archive/Inverse_DOLA-Feds/Gearbox_Fed_Risk_Assessment_2025-02-25.md",
+  "Archive/Inverse_DOLA-Feds/Proposal_303_Decommission_Unused_and_Outdated_DOLA_AMM_Feds_2025-07-10.md",
+  "Archive/Inverse_DOLA-Feds/Proposal_311_Activate_the_DOLA_Peg_Stability_Module_2025-08-27.md",
+  "Archive/Inverse_DOLA-Feds/Proposal_343_Redeploy_DOLA_Peg_Stability_Module_2025-12-15.md",
+  "Archive/Inverse_DOLA-Feds/Proposal_365_RWG_Housekeeping_Minter_and_Governance_Cleanup_2026-07-29.md",
+  "Archive/Inverse_FiRM-Markets/Proposal_266_Increase_Daily_Borrow_Limits_to_2000000_DOLA_for_Select_FiRM_LP_Markets_2025-02-05.md",
+  "Archive/Inverse_FiRM-Markets/Proposal_277_Sunset_the_FRAX_LP_and_cvxFXS_Markets_2025-03-20.md",
+  "Archive/Inverse_FiRM-Markets/Proposal_278_Update_wBTC_and_wETH_FiRM_Market_Price_Feeds_2025-03-20.md",
+  "Archive/Inverse_FiRM-Markets/Proposal_295_FiRM_Spring_Cleaning_-_Sunset_Underutilized_and_Expired_Markets_2025-05-30.md",
+  "Archive/Inverse_FiRM-Markets/Proposal_309_Increase_Collateral_Factors_for_Blue-Chip_Markets_2025-08-18.md",
+  "Archive/Inverse_FiRM-Markets/Proposal_319_Sunset_PT-sUSDe-25SEP25_and_PT-USDe-25SEP25_Markets_2025-09-30.md",
+  "Archive/Inverse_FiRM-Markets/Proposal_339_FiRM_Liquidation_Factor_Adjustment_for_Select_Volatile_Collateral_Markets_2025-12-01.md",
+  "Archive/Inverse_FiRM-Markets/Proposal_366_RWG_Housekeeping_FiRM_Market_Deprecations_2026-07-29.md",
+  "Archive/Inverse_INV/Proposal_360_Proposal_to_Pause_Borrows_on_FiRM_INV_Market_2026-06-19.md",
+  "Archive/Monolith_sinvUSD/Proposal_384_Update_the_sinvUSD_FiRM_Market_Parameters_and_Price_Feed_2026-11-20.md",
+  "Archive/Monolith_sSwanUSD/Proposal_383_Increase_the_sSwanUSD_FiRM_Market_Supply_Ceiling_2026-11-19.md",
+  "Archive/OpenEden_USDO/FiRM_Risk_Assessment_USDO_OpenEden_2025-10-24.md",
+  "Archive/Pendle_PT-sUSDe/Proposal_259_Proposal_to_Update_Price_Feed_and_Liquidation_Incentive_for_PT-sUSDe-27MAR25_FiRM_Market_2025-01-12.md",
+  "Archive/Pendle_PT-sUSDe/Proposal_283_Update_PT-sUSDe-29MAY2025_to_Newly_Deployed_Discount_to_NAV_Feed_2025-04-02.md",
+  "Archive/Pendle_PT-sUSDe/PT-sUSDe-25SEP2025_Risk_Assessment_Addendum_2025-06-10.md",
+  "Archive/Pendle_PT-sUSDe/PT_Oracle_Design_Choice_for_FiRM_2025-03-11.md",
+  "Archive/Pendle_PT-sUSDe/Risk_Assessment_PT-sUSDe-31JUL25_Collateral_on_FiRM_2025-05-30.md",
+  "Archive/Resolv_USR/FiRM_Risk_Assessment_USR_Resolv_2025-03-12.md",
+  "Archive/Resolv_USR/Proposal_282_Increase_Market_Supply_Ceiling_for_DOLA-USR_LP_Markets_on_FiRM_2025-04-01.md",
+  "Archive/Resolv_USR/Proposal_354_Increase_sUSDe_LP_Daily_Borrow_Limits_and_Reduce_wstUSR_LP_Market_Ceilings_on_FiRM_2026-03-20.md",
+  "Archive/Resupply_reUSD/FiRM_Risk_Assessment_reUSD-sDOLA-LP_Resupply_2025-05-02.md",
+  "Archive/Resupply_reUSD/Proposal_373_Proposal_to_Increase_reUSD_LP_Market_Supply_Ceilings_on_FiRM_2026-09-01.md",
+  "Archive/Resupply_reUSD/Proposal_377_Proposal_to_Increase_reUSD_LP_FiRM_Market_Ceilings_and_Upgrade_the_reUSD_Price_Feed_2026-10-06.md",
+  "Archive/Yearn_yETH/Proposal_260_Proposal_to_Increase_st-yETH_Market_Parameters_2025-01-14.md",
+  "Archive/Yearn_yETH/Proposal_335_Offboard_the_st-yETH_Market_on_FiRM_2025-11-20.md",
+  "crvUSD-Risk-Refresh-Assessment/crvUSD-Risk-Refresh-Assessment.md",
+  "crvUSD-Risk-Refresh-Assessment/scrvUSD-sDOLA_Parameter_Refresh_Assessment.md",
+  "frxUSD_sfrxUSD_pre_screening.md",
+  "Monolith_sinvUSD/FiRM_Risk_Assessment_sinvUSD_Monolith.md",
+  "Monolith_sinvUSD/sinvUSD_Reassessment_Mitigation_Log_and_Conclusion.md",
+  "Monolith_sSwanUSD/FiRM_Risk_Assessment_sSwanUSD_Monolith.md",
+  "Pendle_PT-USDe/PT-USDe_Relisting_Risk_Assessment_Addendum.md",
+  "Resupply_reUSD/feed_stress_summary.md",
+  "Resupply_reUSD/FiRM_Assessment_reUSD__Resupply.md",
+  "Resupply_reUSD/FiRM_Prescreening_reUSD_Resupply.md",
+  "reUSD_protocol/reUSD_FiRM_collateral_prescreening/reUSD_FiRM_collateral_prescreening.md",
+  "reUSD_protocol/reUSD_protocol_change_2026-05-19.md",
+  "sUSDe-Risk-Refresh-Assessment/sUSDe-Risk-Refresh-Assessment.md",
+  "yvyBOLD/FiRM_Prescreening_yvyBOLD_Yearn.md",
+  "yvyBOLD/FiRM_Risk_Assessment_yvyBOLD_Yearn.md"
+ ],
+ "published": {
+  "Archive/BitGo_wBTC/Proposal_353_wBTC_Market_Oracle_Update_Unpause_2026-03-09.md": "2026-03-09",
+  "Archive/Convex_CVX/October_10th_Stress_Test_FiRM_Performance_Analysis_2025-10-16.md": "2025-10-16",
+  "Archive/Convex_CVX/Proposal_261_Proposal_to_Increase_FiRM_Staked_CVX_Market_Parameters_2025-01-14.md": "2025-01-14",
+  "Archive/Convex_CVX/Proposal_331_Adjust_CVX_Market_Parameters_on_FiRM_2025-11-12.md": "2025-11-12",
+  "Archive/Curve_CRV/Proposal_304_Proposal_to_Adjust_Liquidation_Factor_in_cvxCRV_and_st-yCRV_FiRM_Markets_2025-07-17.md": "2025-07-17",
+  "Archive/Curve_crvUSD/Proposal_324_Pause_crvUSD_LP_Markets_on_FiRM_During_Observation_Period_2025-10-13.md": "2025-10-13",
+  "Archive/Curve_crvUSD/Proposal_350_Proposal_to_Sunset_crvUSD-LP_FiRM_Markets_Pending_Demonstrated_crvUSD_Stability_Under_Yield_Basis_2026-02-13.md": "2026-02-13",
+  "Archive/Curve_crvUSD/Proposal_381_Adjust_scrvUSD-sDOLA_FiRM_Market_Parameters_2026-11-09.md": "2026-11-09",
+  "Archive/Elixir_deUSD/FiRM_Risk_Assessment_deUSD_Elixir_2025-02-14.md": "2025-02-14",
+  "Archive/Elixir_deUSD/Proposal_310_Sunset_PT-sUSDe-31JUL25_and_deUSD-DOLA_LP_Markets_2025-08-20.md": "2025-08-20",
+  "Archive/Ethena_sUSDe/Proposal_344_sUSDe_LP_FiRM_Markets_Feed_Switch_Implementation_Parameter_Updates_2026-01-26.md": "2026-01-26",
+  "Archive/Ethena_sUSDe/Proposal_358_sUSDe_Market_Consolidation_and_First_Collateral_Factor_Reduction_2026-05-19.md": "2026-05-19",
+  "Archive/Inverse_Bridges/Risk_Assessment_LayerZero_OFT_2025-04-28.md": "2025-04-28",
+  "Archive/Inverse_Bridges/Risk_Assessment_SonicGateway_DOLA_2025-04-28.md": "2025-04-28",
+  "Archive/Inverse_DOLA-Feds/Gearbox_Fed_Risk_Assessment_2025-02-25.md": "2025-02-25",
+  "Archive/Inverse_DOLA-Feds/Proposal_303_Decommission_Unused_and_Outdated_DOLA_AMM_Feds_2025-07-10.md": "2025-07-10",
+  "Archive/Inverse_DOLA-Feds/Proposal_311_Activate_the_DOLA_Peg_Stability_Module_2025-08-27.md": "2025-08-27",
+  "Archive/Inverse_DOLA-Feds/Proposal_343_Redeploy_DOLA_Peg_Stability_Module_2025-12-15.md": "2025-12-15",
+  "Archive/Inverse_DOLA-Feds/Proposal_365_RWG_Housekeeping_Minter_and_Governance_Cleanup_2026-07-29.md": "2026-07-29",
+  "Archive/Inverse_FiRM-Markets/Proposal_266_Increase_Daily_Borrow_Limits_to_2000000_DOLA_for_Select_FiRM_LP_Markets_2025-02-05.md": "2025-02-05",
+  "Archive/Inverse_FiRM-Markets/Proposal_277_Sunset_the_FRAX_LP_and_cvxFXS_Markets_2025-03-20.md": "2025-03-20",
+  "Archive/Inverse_FiRM-Markets/Proposal_278_Update_wBTC_and_wETH_FiRM_Market_Price_Feeds_2025-03-20.md": "2025-03-20",
+  "Archive/Inverse_FiRM-Markets/Proposal_295_FiRM_Spring_Cleaning_-_Sunset_Underutilized_and_Expired_Markets_2025-05-30.md": "2025-05-30",
+  "Archive/Inverse_FiRM-Markets/Proposal_309_Increase_Collateral_Factors_for_Blue-Chip_Markets_2025-08-18.md": "2025-08-18",
+  "Archive/Inverse_FiRM-Markets/Proposal_319_Sunset_PT-sUSDe-25SEP25_and_PT-USDe-25SEP25_Markets_2025-09-30.md": "2025-09-30",
+  "Archive/Inverse_FiRM-Markets/Proposal_339_FiRM_Liquidation_Factor_Adjustment_for_Select_Volatile_Collateral_Markets_2025-12-01.md": "2025-12-01",
+  "Archive/Inverse_FiRM-Markets/Proposal_366_RWG_Housekeeping_FiRM_Market_Deprecations_2026-07-29.md": "2026-07-29",
+  "Archive/Inverse_INV/Proposal_360_Proposal_to_Pause_Borrows_on_FiRM_INV_Market_2026-06-19.md": "2026-06-19",
+  "Archive/Monolith_sinvUSD/Proposal_384_Update_the_sinvUSD_FiRM_Market_Parameters_and_Price_Feed_2026-11-20.md": "2026-11-20",
+  "Archive/Monolith_sSwanUSD/Proposal_383_Increase_the_sSwanUSD_FiRM_Market_Supply_Ceiling_2026-11-19.md": "2026-11-19",
+  "Archive/OpenEden_USDO/FiRM_Risk_Assessment_USDO_OpenEden_2025-10-24.md": "2025-10-24",
+  "Archive/Pendle_PT-sUSDe/Proposal_259_Proposal_to_Update_Price_Feed_and_Liquidation_Incentive_for_PT-sUSDe-27MAR25_FiRM_Market_2025-01-12.md": "2025-01-12",
+  "Archive/Pendle_PT-sUSDe/Proposal_283_Update_PT-sUSDe-29MAY2025_to_Newly_Deployed_Discount_to_NAV_Feed_2025-04-02.md": "2025-04-02",
+  "Archive/Pendle_PT-sUSDe/PT-sUSDe-25SEP2025_Risk_Assessment_Addendum_2025-06-10.md": "2025-06-10",
+  "Archive/Pendle_PT-sUSDe/PT_Oracle_Design_Choice_for_FiRM_2025-03-11.md": "2025-03-11",
+  "Archive/Pendle_PT-sUSDe/Risk_Assessment_PT-sUSDe-31JUL25_Collateral_on_FiRM_2025-05-30.md": "2025-05-30",
+  "Archive/Resolv_USR/FiRM_Risk_Assessment_USR_Resolv_2025-03-12.md": "2025-03-12",
+  "Archive/Resolv_USR/Proposal_282_Increase_Market_Supply_Ceiling_for_DOLA-USR_LP_Markets_on_FiRM_2025-04-01.md": "2025-04-01",
+  "Archive/Resolv_USR/Proposal_354_Increase_sUSDe_LP_Daily_Borrow_Limits_and_Reduce_wstUSR_LP_Market_Ceilings_on_FiRM_2026-03-20.md": "2026-03-20",
+  "Archive/Resupply_reUSD/FiRM_Risk_Assessment_reUSD-sDOLA-LP_Resupply_2025-05-02.md": "2025-05-02",
+  "Archive/Resupply_reUSD/Proposal_373_Proposal_to_Increase_reUSD_LP_Market_Supply_Ceilings_on_FiRM_2026-09-01.md": "2026-09-01",
+  "Archive/Resupply_reUSD/Proposal_377_Proposal_to_Increase_reUSD_LP_FiRM_Market_Ceilings_and_Upgrade_the_reUSD_Price_Feed_2026-10-06.md": "2026-10-06",
+  "Archive/Yearn_yETH/Proposal_260_Proposal_to_Increase_st-yETH_Market_Parameters_2025-01-14.md": "2025-01-14",
+  "Archive/Yearn_yETH/Proposal_335_Offboard_the_st-yETH_Market_on_FiRM_2025-11-20.md": "2025-11-20",
+  "crvUSD-Risk-Refresh-Assessment/crvUSD-Risk-Refresh-Assessment.md": "2026-06-29",
+  "crvUSD-Risk-Refresh-Assessment/scrvUSD-sDOLA_Parameter_Refresh_Assessment.md": "2026-11-06",
+  "frxUSD_sfrxUSD_pre_screening.md": "2026-04-30",
+  "Monolith_sinvUSD/FiRM_Risk_Assessment_sinvUSD_Monolith.md": "2026-10-01",
+  "Monolith_sinvUSD/sinvUSD_Reassessment_Mitigation_Log_and_Conclusion.md": "2026-10-01",
+  "Monolith_sSwanUSD/FiRM_Risk_Assessment_sSwanUSD_Monolith.md": "2026-10-29",
+  "Pendle_PT-USDe/PT-USDe_Relisting_Risk_Assessment_Addendum.md": "2026-11-25",
+  "Resupply_reUSD/feed_stress_summary.md": "2026-08-06",
+  "Resupply_reUSD/FiRM_Assessment_reUSD__Resupply.md": "2026-08-10",
+  "Resupply_reUSD/FiRM_Prescreening_reUSD_Resupply.md": "2026-07-30",
+  "reUSD_protocol/reUSD_FiRM_collateral_prescreening/reUSD_FiRM_collateral_prescreening.md": "2026-07-14",
+  "reUSD_protocol/reUSD_protocol_change_2026-05-19.md": "2026-05-19",
+  "sUSDe-Risk-Refresh-Assessment/sUSDe-Risk-Refresh-Assessment.md": "2026-05-01",
+  "yvyBOLD/FiRM_Prescreening_yvyBOLD_Yearn.md": "2026-09-22",
+  "yvyBOLD/FiRM_Risk_Assessment_yvyBOLD_Yearn.md": "2026-10-05"
+ },
+ "uploaded": {
+  "Monolith_sSwanUSD/FiRM_Risk_Assessment_sSwanUSD_Monolith.md": "2026-10-29",
+  "Monolith_sinvUSD/FiRM_Risk_Assessment_sinvUSD_Monolith.md": "2026-10-01",
+  "Monolith_sinvUSD/sinvUSD_Reassessment_Mitigation_Log_and_Conclusion.md": "2026-10-01",
+  "Pendle_PT-USDe/PT-USDe_Relisting_Risk_Assessment_Addendum.md": "2026-11-25",
+  "Resupply_reUSD/FiRM_Assessment_reUSD__Resupply.md": "2026-08-10",
+  "Resupply_reUSD/FiRM_Prescreening_reUSD_Resupply.md": "2026-07-30",
+  "Resupply_reUSD/feed_stress_summary.md": "2026-08-06",
+  "crvUSD-Risk-Refresh-Assessment/crvUSD-Risk-Refresh-Assessment.md": "2026-06-24",
+  "crvUSD-Risk-Refresh-Assessment/scrvUSD-sDOLA_Parameter_Refresh_Assessment.md": "2026-11-06",
+  "frxUSD_sfrxUSD_pre_screening.md": "2026-04-30",
+  "reUSD_protocol/reUSD_FiRM_collateral_prescreening/reUSD_FiRM_collateral_prescreening.md": "2026-07-14",
+  "reUSD_protocol/reUSD_protocol_change_2026-05-19.md": "2026-05-19",
+  "sUSDe-Risk-Refresh-Assessment/sUSDe-Risk-Refresh-Assessment.md": "2026-04-27",
+  "yvyBOLD/FiRM_Prescreening_yvyBOLD_Yearn.md": "2026-09-22",
+  "yvyBOLD/FiRM_Risk_Assessment_yvyBOLD_Yearn.md": "2026-10-05"
+ },
+ "dated": {
+  "Monolith_sinvUSD/FiRM_Risk_Assessment_sinvUSD_Monolith.md": "2026-08-19"
+ },
+ "proposals": {
+  "259": {
+   "title": "Proposal to Update Price Feed and Liquidation Incentive for PT-sUSDe-27MAR25 FiRM Market",
+   "state": "Executed"
+  },
+  "260": {
+   "title": "Proposal to Increase st-yETH Market Parameters",
+   "state": "Executed"
+  },
+  "261": {
+   "title": "Proposal to Increase FiRM Staked CVX Market Parameters",
+   "state": "Executed"
+  },
+  "266": {
+   "title": "Increase Daily Borrow Limits to 2,000,000 DOLA for Select FiRM LP Markets",
+   "state": "Executed"
+  },
+  "277": {
+   "title": "Sunset the FRAX LP and cvxFXS Markets",
+   "state": "Executed"
+  },
+  "278": {
+   "title": "Update wBTC and wETH FiRM Market Price Feeds",
+   "state": "Executed"
+  },
+  "282": {
+   "title": "Increase Market Supply Ceiling for DOLA/USR LP Markets on FiRM",
+   "state": "Executed"
+  },
+  "283": {
+   "title": "Update PT-sUSDe-29MAY2025 to Newly Deployed Discount to NAV Feed",
+   "state": "Executed"
+  },
+  "295": {
+   "title": "FiRM Spring Cleaning - Sunset Underutilized and Expired Markets",
+   "state": "Executed"
+  },
+  "303": {
+   "title": "Decommission Unused and Outdated DOLA AMM Feds",
+   "state": "Executed"
+  },
+  "304": {
+   "title": "Proposal to Adjust Liquidation Factor in cvxCRV and st-yCRV FiRM Markets",
+   "state": "Executed"
+  },
+  "309": {
+   "title": "Increase Collateral Factors for Blue-Chip Markets",
+   "state": "Executed"
+  },
+  "310": {
+   "title": "Sunset PT-sUSDe-31JUL25 and deUSD-DOLA LP Markets",
+   "state": "Executed"
+  },
+  "311": {
+   "title": "Activate the DOLA Peg Stability Module",
+   "state": "Executed"
+  },
+  "319": {
+   "title": "Sunset PT-sUSDe-25SEP25 and PT-USDe-25SEP25 Markets",
+   "state": "Executed"
+  },
+  "324": {
+   "title": "Pause crvUSD LP Markets on FiRM During Observation Period",
+   "state": "Defeated"
+  },
+  "331": {
+   "title": "Adjust CVX Market Parameters on FiRM",
+   "state": "Executed"
+  },
+  "335": {
+   "title": "Offboard the st-yETH Market on FiRM",
+   "state": "Executed"
+  },
+  "339": {
+   "title": "FiRM Liquidation Factor Adjustment for Select Volatile Collateral Markets",
+   "state": "Executed"
+  },
+  "343": {
+   "title": "Redeploy DOLA Peg Stability Module",
+   "state": "Executed"
+  },
+  "344": {
+   "title": "sUSDe LP FiRM Markets Feed Switch Implementation & Parameter Updates",
+   "state": "Executed"
+  },
+  "350": {
+   "title": "Proposal to Sunset crvUSD-LP FiRM Markets Pending Demonstrated crvUSD Stability Under Yield Basis",
+   "state": "Executed"
+  },
+  "353": {
+   "title": "wBTC Market Oracle Update & Unpause",
+   "state": "Executed"
+  },
+  "354": {
+   "title": "Increase sUSDe LP Daily Borrow Limits and Reduce wstUSR LP Market Ceilings on FiRM",
+   "state": "Executed"
+  },
+  "358": {
+   "title": "sUSDe Market Consolidation and First Collateral Factor Reduction",
+   "state": "Defeated"
+  },
+  "360": {
+   "title": "Proposal to Pause Borrows on FiRM INV Market",
+   "state": "Executed"
+  },
+  "365": {
+   "title": "RWG Housekeeping: Minter and Governance Cleanup",
+   "state": "Executed"
+  },
+  "366": {
+   "title": "RWG Housekeeping: FiRM Market Deprecations",
+   "state": "Executed"
+  },
+  "373": {
+   "title": "Proposal to Increase reUSD LP Market Supply Ceilings on FiRM",
+   "state": "Executed"
+  },
+  "377": {
+   "title": "Proposal to Increase reUSD LP FiRM Market Ceilings and Upgrade the reUSD Price Feed",
+   "state": "Executed"
+  },
+  "381": {
+   "title": "Adjust scrvUSD-sDOLA FiRM Market Parameters",
+   "state": "Executed"
+  },
+  "383": {
+   "title": "Increase the sSwanUSD FiRM Market Supply Ceiling",
+   "state": "Executed"
+  },
+  "384": {
+   "title": "Update the sinvUSD FiRM Market Parameters and Price Feed",
+   "state": "Executed"
   }
+ }
 }
