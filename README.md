@@ -310,8 +310,8 @@ form. The older `/viewer.html?file=/reports/weekly/2026-12-21.md` still works, s
 working. The viewer takes the tab title and the breadcrumb from the report's own H1, and wide tables scroll
 sideways inside their own box on phones.
 
-**Research prompts.** A code block inside a `<details>` fold is a research prompt, made to be pasted into the
-reader's own LLM. The viewer wraps its long lines, scrolls it in its own box and gives it a **Copy prompt** button. Without
+**Populate Agent Context.** A code block inside a `<details>` fold is a context pack: the facts, addresses and sources of one
+change, with no conclusion, made to be pasted into the reader's own agent. The viewer wraps its long lines, scrolls it in its own box and gives it a **Copy context** button. Without
 clipboard access the button selects the text instead. The fold is closed when the page opens, and stands out from
 other folds by its cyan bar, icon and hint; the report's Markdown holds none of that.
 

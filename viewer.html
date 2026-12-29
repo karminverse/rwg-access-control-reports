@@ -67,7 +67,7 @@
     .doc details{background:rgba(11,18,32,.65);border:1px solid var(--border);border-radius:10px;margin:.8rem 0;overflow:hidden}
     .doc summary{padding:10px 14px;cursor:pointer;color:var(--text);font-weight:600;background:rgba(103,232,249,.05)}
     .doc details>*:not(summary){padding:0 14px}
-    /* A research prompt (a text block inside a fold): the fold stands out, with an icon, a hint and its own arrow. */
+    /* A context pack (a text block inside a fold): the fold stands out, with an icon, a hint and its own arrow. */
     .doc details.research{border-color:rgba(103,232,249,.45);border-left:4px solid var(--cyan);background:rgba(103,232,249,.04)}
     .doc .research>summary{display:flex;align-items:center;gap:10px;list-style:none;color:var(--cyan);background:rgba(103,232,249,.1)}
     .doc .research>summary::-webkit-details-marker{display:none}
@@ -78,7 +78,7 @@
     .doc .research>summary .arrow{transition:transform .15s}
     .doc .research[open]>summary .arrow{transform:rotate(180deg)}
     @media (max-width:560px){.doc .research>summary .hint{display:none}.doc .research>summary .arrow{margin-left:auto}}
-    /* The prompt: wrapped, scrolls in its own box, with a copy button. */
+    /* The pack: wrapped, scrolls in its own box, with a copy button. */
     .doc details>.prompt{position:relative;padding:0;margin:.8rem 14px}
     .doc .prompt pre{margin:0;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding-top:46px}
     .doc .prompt button{position:absolute;top:8px;right:18px;font:600 .82rem system-ui,sans-serif;color:#06202a;background:var(--cyan);border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
@@ -159,7 +159,7 @@
         t.parentNode.insertBefore(box, t);
         box.appendChild(t);
       });
-      // The research prompt under an asset is made to be pasted into the reader's own LLM: one button copies it.
+      // The context pack under an asset is made to be pasted into the reader's own agent: one button copies it.
       docEl.querySelectorAll("details > pre").forEach((pre) => {
         const box = document.createElement("div"), btn = document.createElement("button");
         const fold = pre.parentNode, head = fold.querySelector("summary");
@@ -168,12 +168,12 @@
           // a magnifier with a spark before the title; after it a hint and the arrow
           const svg = (cls, size, d) => '<svg class="' + cls + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
           head.insertAdjacentHTML("afterbegin", svg("icon", 22, '<circle cx="10" cy="11" r="6.5"/><path d="M15 16l5.5 5.5"/><path d="M19 1.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="currentColor" stroke="none"/>'));
-          head.insertAdjacentHTML("beforeend", '<span class="hint">copy it into your own AI</span>' + svg("arrow", 18, '<path d="M6 9l6 6 6-6"/>'));
+          head.insertAdjacentHTML("beforeend", '<span class="hint">copy into your own agent</span>' + svg("arrow", 18, '<path d="M6 9l6 6 6-6"/>'));
         }
         box.className = "prompt";
         pre.tabIndex = 0;                     // a keyboard user can scroll it
         btn.type = "button";
-        btn.textContent = "Copy prompt";
+        btn.textContent = "Copy context";
         btn.addEventListener("click", async () => {
           try { await navigator.clipboard.writeText(pre.textContent.trim()); btn.textContent = "Copied"; }
           catch (_) {                         // no clipboard access: select the text for Ctrl+C
@@ -181,7 +181,7 @@
             const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
             btn.textContent = "Press Ctrl+C";
           }
-          setTimeout(() => { btn.textContent = "Copy prompt"; }, 2500);
+          setTimeout(() => { btn.textContent = "Copy context"; }, 2500);
         });
         pre.parentNode.insertBefore(box, pre);
         box.append(btn, pre);
