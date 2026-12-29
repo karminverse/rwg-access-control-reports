@@ -143,7 +143,7 @@ f(x) Protocol fxSAVE: their cards show their only report.
 - **Cover image.** Not used (the analyst, 2026-12-24: the cover repeated the card's own lines). The code still shows
   `reports/weekly/<date>.png` on the Latest card if one is dropped in; with no such file the card has no image and no
   gap.
-- **Key developments.** Drop the week's Discord message as `reports/weekly/<date>.message.md`: the Latest card then
+- **Key developments.** Upload the week's Discord message with its report, as `reports/weekly/<date>.message.md`, and again whenever either changes: the Latest card then
   lists its "Key developments" lines (the same lines as the cover). With no such file the card lists the report's
   Net paragraph instead.
 - **Asset logos.** An access control card shows its asset's logo when `reports/logos/<basename>.png` exists (the
@@ -309,6 +309,11 @@ viewer's own "Raw Markdown" link; the page links no raw `.md` file directly.
 form. The older `/viewer.html?file=/reports/weekly/2026-12-21.md` still works, so links already shared keep
 working. The viewer takes the tab title and the breadcrumb from the report's own H1, and wide tables scroll
 sideways inside their own box on phones.
+
+**Research prompts.** A code block inside a `<details>` fold is a research prompt, made to be pasted into the
+reader's own LLM. The viewer wraps its long lines, scrolls it in its own box and gives it a **Copy prompt** button. Without
+clipboard access the button selects the text instead. The fold is closed when the page opens, and stands out from
+other folds by its cyan bar, icon and hint; the report's Markdown holds none of that.
 
 There is **no build step** for Vercel. The page calls `/api/reports` at load time; that function lists
 the folders, pairs each HTML report with its Markdown sibling, reads the **Surface Summary** and
