@@ -310,10 +310,9 @@ form. The older `/viewer.html?file=/reports/weekly/2026-12-21.md` still works, s
 working. The viewer takes the tab title and the breadcrumb from the report's own H1, and wide tables scroll
 sideways inside their own box on phones.
 
-**Populate Agent Context.** A code block inside a `<details>` fold is a context pack: the facts, addresses and sources of one
-change, with no conclusion, made to be pasted into the reader's own agent. The viewer wraps its long lines, scrolls it in its own box and gives it a **Copy context** button. Without
-clipboard access the button selects the text instead. The fold is closed when the page opens, and stands out from
-other folds by its cyan bar, icon and hint; the report's Markdown holds none of that.
+**Ids, blocks and figures.** Each changed asset in a weekly checkup ends in a `<details>` fold, closed when the page opens, with
+its block numbers, figures and addresses, each address linked to Etherscan. The reports offer no text to paste into an AI
+agent, and the viewer has no copy button.
 
 There is **no build step** for Vercel. The page calls `/api/reports` at load time; that function lists
 the folders, pairs each HTML report with its Markdown sibling, reads the **Surface Summary** and

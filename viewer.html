@@ -78,22 +78,6 @@
     .doc details{background:rgba(11,18,32,.65);border:1px solid var(--border);border-radius:10px;margin:.8rem 0;overflow:hidden}
     .doc summary{padding:10px 14px;cursor:pointer;color:var(--text);font-weight:600;background:rgba(103,232,249,.05)}
     .doc details>*:not(summary){padding:0 14px}
-    /* A context pack for the reader's own agent (a text block inside a fold): the fold stands out, with an icon, a hint and its own arrow. */
-    .doc details.research{border-color:rgba(103,232,249,.45);border-left:4px solid var(--cyan);background:rgba(103,232,249,.04)}
-    .doc .research>summary{display:flex;align-items:center;gap:10px;list-style:none;color:var(--cyan);background:rgba(103,232,249,.1)}
-    .doc .research>summary::-webkit-details-marker{display:none}
-    .doc .research>summary:hover{background:rgba(103,232,249,.17)}
-    .doc .research>summary:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
-    .doc .research>summary svg{flex:none}
-    .doc .research>summary .hint{margin-left:auto;font-weight:500;font-size:.82rem;color:var(--soft)}
-    .doc .research>summary .arrow{transition:transform .15s}
-    .doc .research[open]>summary .arrow{transform:rotate(180deg)}
-    @media (max-width:560px){.doc .research>summary .hint{display:none}.doc .research>summary .arrow{margin-left:auto}}
-    /* The pack: wrapped, scrolls in its own box, with a copy button. */
-    .doc details>.prompt{position:relative;padding:0;margin:.8rem 14px}
-    .doc .prompt pre{margin:0;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding-top:46px}
-    .doc .prompt button{position:absolute;top:8px;right:18px;font:600 .82rem system-ui,sans-serif;color:#06202a;background:var(--cyan);border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
-    .doc .prompt button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
     /* ---- The weekly checkup. The report's Markdown carries the structure (GitHub shows it as it is); here the same
        patterns get the site's look. Every rule hangs on a class the script adds only when it finds the pattern, so an
        older report or a collateral report keeps the look it had. ---- */
@@ -207,37 +191,6 @@
         box.setAttribute("aria-label", "Table, scrolls sideways");
         t.parentNode.insertBefore(box, t);
         box.appendChild(t);
-      });
-      // The context pack under an asset ("Populate Agent Context") is made to be pasted into the reader's own agent: one
-      // button copies it. The fold is known by its code block, not by its title.
-      docEl.querySelectorAll("details > pre").forEach((pre) => {
-        const box = document.createElement("div"), btn = document.createElement("button");
-        const fold = pre.parentNode, head = fold.querySelector("summary");
-        fold.classList.add("research");
-        if (head) {
-          // The Markdown carries an icon before the title for GitHub's plain view; here the drawn one takes its place.
-          const lead = head.firstChild;
-          if (lead && lead.nodeType === 3 && !/[A-Za-z0-9]/.test(lead.nodeValue)) lead.remove();
-          // a magnifier with a spark before the title; after it a hint and the arrow
-          const svg = (cls, size, d) => '<svg class="' + cls + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
-          head.insertAdjacentHTML("afterbegin", svg("icon", 22, '<circle cx="10" cy="11" r="6.5"/><path d="M15 16l5.5 5.5"/><path d="M19 1.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="currentColor" stroke="none"/>'));
-          head.insertAdjacentHTML("beforeend", '<span class="hint">copy into your own agent</span>' + svg("arrow", 18, '<path d="M6 9l6 6 6-6"/>'));
-        }
-        box.className = "prompt";
-        pre.tabIndex = 0;                     // a keyboard user can scroll it
-        btn.type = "button";
-        btn.textContent = "Copy context";
-        btn.addEventListener("click", async () => {
-          try { await navigator.clipboard.writeText(pre.textContent.trim()); btn.textContent = "Copied"; }
-          catch (_) {                         // no clipboard access: select the text for Ctrl+C
-            const range = document.createRange(); range.selectNodeContents(pre);
-            const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-            btn.textContent = "Press Ctrl+C";
-          }
-          setTimeout(() => { btn.textContent = "Copy context"; }, 2500);
-        });
-        pre.parentNode.insertBefore(box, pre);
-        box.append(btn, pre);
       });
       docEl.querySelectorAll('a[href^="http"]').forEach((a) => {
         a.target = "_blank";
