@@ -64,10 +64,21 @@
     .doc th{text-align:left;padding:8px 12px;background:rgba(103,232,249,.08);border:1px solid var(--border);color:var(--cyan);font-weight:700;font-family:'Consolas','Courier New',monospace;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
     .doc td{padding:8px 12px;border:1px solid var(--border);color:var(--soft)}
     .doc tr:nth-child(even){background:rgba(11,18,32,.5)}
+    /* The table of changed assets at the top of a weekly checkup: on a phone each row becomes a small card. */
+    @media (max-width:560px){
+      .doc .changes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .doc .changes,.doc .changes tbody{display:block}
+      .doc .changes tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 12px;border:1px solid var(--border);border-top:0;background:none}
+      .doc .changes tbody tr:first-child{border-top:1px solid var(--border)}
+      .doc .changes td{display:block;border:0;padding:0}
+      .doc .changes td:first-child{font-weight:700}
+      .doc .changes td:nth-child(3),.doc .changes td:nth-child(4){grid-column:1/-1}
+      .doc .changes td:nth-child(3){color:var(--muted);font-size:.84rem}
+    }
     .doc details{background:rgba(11,18,32,.65);border:1px solid var(--border);border-radius:10px;margin:.8rem 0;overflow:hidden}
     .doc summary{padding:10px 14px;cursor:pointer;color:var(--text);font-weight:600;background:rgba(103,232,249,.05)}
     .doc details>*:not(summary){padding:0 14px}
-    /* A context pack (a text block inside a fold): the fold stands out, with an icon, a hint and its own arrow. */
+    /* A context pack for the reader's own agent (a text block inside a fold): the fold stands out, with an icon, a hint and its own arrow. */
     .doc details.research{border-color:rgba(103,232,249,.45);border-left:4px solid var(--cyan);background:rgba(103,232,249,.04)}
     .doc .research>summary{display:flex;align-items:center;gap:10px;list-style:none;color:var(--cyan);background:rgba(103,232,249,.1)}
     .doc .research>summary::-webkit-details-marker{display:none}
@@ -83,6 +94,42 @@
     .doc .prompt pre{margin:0;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding-top:46px}
     .doc .prompt button{position:absolute;top:8px;right:18px;font:600 .82rem system-ui,sans-serif;color:#06202a;background:var(--cyan);border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
     .doc .prompt button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+    /* ---- The weekly checkup. The report's Markdown carries the structure (GitHub shows it as it is); here the same
+       patterns get the site's look. Every rule hangs on a class the script adds only when it finds the pattern, so an
+       older report or a collateral report keeps the look it had. ---- */
+    /* A verdict: always a dot AND the word. */
+    .doc .verdict{display:inline-flex;align-items:center;gap:.45em;font:700 .74rem/1 'Consolas','Courier New',monospace;letter-spacing:.08em;
+      padding:.38em .72em .36em;border:1px solid;border-radius:999px;white-space:nowrap;vertical-align:.1em}
+    .doc .verdict::before{content:"";width:.62em;height:.62em;border-radius:50%;background:currentColor;flex:none}
+    .doc .v-watch{color:#ff7d72;border-color:rgba(255,125,114,.5);background:rgba(255,125,114,.09)}
+    .doc .v-note{color:#aab7cd;border-color:rgba(170,183,205,.42);background:rgba(170,183,205,.07)}
+    .doc .v-neutral{color:#9ccf7a;border-color:rgba(156,207,122,.42);background:rgba(156,207,122,.06)}
+    /* The first line under the title: the run's counts. */
+    .doc.weekly p.meta{font-family:'Consolas','Courier New',monospace;font-size:.84rem;color:var(--soft);margin-top:.2rem}
+    /* Risk Highlights: one row per asset, the name, its verdict, its share of FiRM debt; the facts under it. */
+    .doc.weekly ul.hl-list{list-style:none;margin:1rem 0 1.1rem;padding:0;border-top:1px solid var(--border)}
+    .doc.weekly li.hl{margin:0;padding:.8rem 0 .7rem;border-bottom:1px solid var(--border)}
+    .doc.weekly .hl-head{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem;margin:0}
+    .doc.weekly .hl-name{font-size:1.04rem}
+    .doc.weekly .hl-expo{color:var(--muted);font-size:.88rem}
+    .doc.weekly li.hl>ul{margin:.4rem 0 0 1.3rem}
+    /* An asset section: the name with its verdict, the debt line under it, then the text as written. */
+    .doc.weekly .asset{margin:1.5rem 0 0}
+    .doc.weekly .asset>h3{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .85rem;margin:0 0 .2rem;font-size:1.2rem}
+    .doc.weekly .asset>p.expo{margin:0 0 .95rem;color:var(--muted);font-size:.9rem}
+    .doc.weekly .asset.is-watch>p.why>strong:first-child{color:#ff9087}
+    .doc.weekly hr.asset-sep{margin:2.1rem 0 0}
+    /* "Also changed": in sight, and plainly second to the main point. */
+    .doc.weekly blockquote.also{border-left:2px solid #2b3d58;background:none;border-radius:0;padding:.05rem 0 .05rem 1.05rem;margin:1rem 0;color:#8fa3c0;font-size:.93em}
+    .doc.weekly blockquote.also p,.doc.weekly blockquote.also ul,.doc.weekly blockquote.also li{color:inherit}
+    .doc.weekly blockquote.also strong{color:#b4c3d9}
+    .doc.weekly blockquote.also>p:first-child{margin-top:.2rem}
+    .doc.weekly blockquote.also>:last-child{margin-bottom:.2rem}
+    /* Small marks: a supply FLAG, the line that names what was read, the closing lines. */
+    .doc.weekly .flag{color:var(--amber)}
+    .doc.weekly li.src{color:var(--muted);font-size:.9em}
+    .doc.weekly li.src em{color:inherit}
+    .doc.weekly p.colophon{font-size:.8rem;line-height:1.6;color:var(--muted);margin:.45rem 0}
     .state{margin-top:30px;padding:16px;border-radius:10px;border:1px dashed rgba(103,232,249,.25);background:rgba(11,18,32,.6);color:var(--soft)}
     .err{border:1px solid #fb7185;background:rgba(127,29,29,.28);color:#fecaca}
     .footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;text-align:center}
@@ -151,6 +198,8 @@
         if (!document.getElementById(id)) h.id = id;
       });
       docEl.querySelectorAll("table").forEach((t) => {
+        const heads = [...t.querySelectorAll("th")].map((h) => h.textContent.trim());
+        if (heads[0] === "Asset" && heads[1] === "Verdict") t.classList.add("changes");
         const box = document.createElement("div");
         box.className = "table-wrap";
         box.tabIndex = 0;                     // a keyboard user can scroll a wide table too
@@ -159,12 +208,16 @@
         t.parentNode.insertBefore(box, t);
         box.appendChild(t);
       });
-      // The context pack under an asset is made to be pasted into the reader's own agent: one button copies it.
+      // The context pack under an asset ("Populate Agent Context") is made to be pasted into the reader's own agent: one
+      // button copies it. The fold is known by its code block, not by its title.
       docEl.querySelectorAll("details > pre").forEach((pre) => {
         const box = document.createElement("div"), btn = document.createElement("button");
         const fold = pre.parentNode, head = fold.querySelector("summary");
         fold.classList.add("research");
         if (head) {
+          // The Markdown carries an icon before the title for GitHub's plain view; here the drawn one takes its place.
+          const lead = head.firstChild;
+          if (lead && lead.nodeType === 3 && !/[A-Za-z0-9]/.test(lead.nodeValue)) lead.remove();
           // a magnifier with a spark before the title; after it a hint and the arrow
           const svg = (cls, size, d) => '<svg class="' + cls + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
           head.insertAdjacentHTML("afterbegin", svg("icon", 22, '<circle cx="10" cy="11" r="6.5"/><path d="M15 16l5.5 5.5"/><path d="M19 1.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="currentColor" stroke="none"/>'));
@@ -192,6 +245,111 @@
       });
       goToHash();
     }
+    // The weekly checkup's own patterns, drawn in the site's style. Each step looks for one pattern of the report's
+    // Markdown and leaves the page alone when it is not there; older weeks only get their verdict word badged.
+    const VERDICTS = { "WATCH": "watch", "NOTE": "note", "LENDER-NEUTRAL": "neutral", "DE-RISKING": "neutral", "MATERIAL": "watch" };
+    const verdictOf = (el) => (el && el.nodeType === 1 && el.tagName === "STRONG" && VERDICTS[el.textContent.trim()]) || null;
+    const noWords = (node) => !node || (node.nodeType === 3 && !/[A-Za-z0-9]/.test(node.nodeValue));
+    function pill(word, key) {
+      const s = document.createElement("span");
+      s.className = "verdict v-" + key;
+      s.textContent = word;
+      return s;
+    }
+    function untilNextHeading(h, stop) {               // the elements after a heading, up to the next of its kind
+      const out = [];
+      for (let el = h.nextElementSibling; el && !stop.includes(el.tagName); el = el.nextElementSibling) out.push(el);
+      return out;
+    }
+    function decorateCheckup() {
+      const h1 = docEl.querySelector("h1");
+      if (!h1 || !/Checkup/i.test(h1.textContent)) return;
+      docEl.classList.add("weekly");
+
+      // the line of counts under the title
+      const meta = h1.nextElementSibling;
+      if (meta && meta.tagName === "P" && /Observed\s+\d+\s*\|/.test(meta.textContent)) meta.classList.add("meta");
+
+      // Risk Highlights: "**asset** | **VERDICT** | share of FiRM debt", the facts as a list under it
+      const rh = [...docEl.querySelectorAll("h2")].find((h) => /^(Risk Highlights|TL;DR)$/i.test(h.textContent.trim()));
+      if (rh) untilNextHeading(rh, ["H2"]).filter((el) => el.tagName === "UL").forEach((ul) => {
+        [...ul.children].forEach((li) => {
+          const first = li.firstElementChild && li.firstElementChild.tagName === "P" ? li.firstElementChild : li;
+          const k = [...first.childNodes];
+          const key = verdictOf(k[2]);
+          if (k[0] && k[0].nodeType === 1 && k[0].tagName === "STRONG" && k[1] && k[1].nodeType === 3 && /^\s*\|\s*$/.test(k[1].nodeValue) && key) {
+            const head = document.createElement("p"), expo = document.createElement("span");
+            head.className = "hl-head";
+            expo.className = "hl-expo";
+            k[0].classList.add("hl-name");
+            for (const n of k.slice(3)) { if (n.nodeType === 1 && /^(UL|OL)$/.test(n.tagName)) break; expo.appendChild(n); }
+            if (expo.firstChild && expo.firstChild.nodeType === 3) expo.firstChild.nodeValue = expo.firstChild.nodeValue.replace(/^\s*\|\s*/, "");
+            head.append(k[0], pill(k[2].textContent.trim(), key));
+            if (expo.textContent.trim()) head.append(expo);
+            k[1].remove(); k[2].remove();
+            if (first === li) li.insertBefore(head, li.firstChild); else first.replaceWith(head);
+            li.classList.add("hl");
+            ul.classList.add("hl-list");
+          } else {                                     // an older week: "**asset** (kind; vector) **VERDICT**"
+            const old = [...first.children].find((c) => verdictOf(c));
+            if (old) old.classList.add("verdict", "v-" + verdictOf(old));
+          }
+        });
+      });
+
+      // Asset sections: the line under a "### " heading opens with the verdict (older weeks close with it)
+      docEl.querySelectorAll("h3").forEach((h3) => {
+        const p = h3.nextElementSibling;
+        if (!p || p.tagName !== "P") return;
+        const v = p.firstElementChild, key = verdictOf(v);
+        if (key && noWords(v.previousSibling) && (v.previousSibling ? v.previousSibling === p.firstChild : true)) {
+          const box = document.createElement("section");
+          box.className = "asset is-" + key;
+          h3.parentNode.insertBefore(box, h3);
+          const rest = untilNextHeading(h3, ["H2", "H3", "HR"]);
+          box.append(h3, ...rest);
+          if (v.previousSibling) v.previousSibling.remove();          // the icon the Markdown carries for GitHub
+          h3.append(pill(v.textContent.trim(), key));
+          v.remove();
+          if (p.firstChild && p.firstChild.nodeType === 3) p.firstChild.nodeValue = p.firstChild.nodeValue.replace(/^\s*\|\s*/, "");
+          if (p.textContent.trim()) p.classList.add("expo"); else p.remove();
+          box.querySelectorAll(":scope > p").forEach((q) => {
+            const s = q.firstChild;
+            if (s && s.nodeType === 1 && s.tagName === "STRONG" && /^Why it is on /.test(s.textContent)) q.classList.add("why");
+          });
+          box.querySelectorAll(":scope > blockquote").forEach((q) => {
+            const s = q.querySelector("strong");
+            if (s && /^Also changed/.test(s.textContent)) q.classList.add("also");
+          });
+          const sep = box.nextElementSibling;
+          if (sep && sep.tagName === "HR") sep.classList.add("asset-sep");
+        } else {
+          const last = p.lastElementChild, oldKey = verdictOf(last);
+          if (oldKey && last === p.lastChild && last.previousSibling && /\|\s*$/.test(last.previousSibling.textContent)) last.classList.add("verdict", "v-" + oldKey);
+        }
+      });
+
+      // a supply FLAG; the line that names what was read
+      docEl.querySelectorAll("li > strong:first-child").forEach((s) => {
+        const t = s.firstChild;
+        if (s.parentNode.firstChild !== s || !t || t.nodeType !== 3 || !/^FLAG[,:]/.test(t.nodeValue)) return;
+        const f = document.createElement("span");
+        f.className = "flag";
+        f.textContent = "FLAG";
+        t.nodeValue = t.nodeValue.slice(4);
+        s.insertBefore(f, t);
+      });
+      docEl.querySelectorAll("li > em:only-child").forEach((em) => {
+        const li = em.parentNode;
+        if (li.childNodes.length === 1 && /^Read:/.test(em.textContent)) li.classList.add("src");
+      });
+
+      // the closing lines under the last rule
+      const rules = [...docEl.children].filter((el) => el.tagName === "HR");
+      const tail = rules.length ? untilNextHeading(rules[rules.length - 1], []) : [];
+      if (tail.length > 1 && tail.length < 8 && tail.every((el) => el.tagName === "P") && /^Scanner /.test(tail[0].textContent)) tail.forEach((el) => el.classList.add("colophon"));
+    }
+
     function goToHash() {
       let id = location.hash.slice(1);
       try { id = decodeURIComponent(id); } catch (_) { return; }
@@ -252,6 +410,8 @@
           if (typeof DOMPurify !== "undefined") {
             docEl.innerHTML = DOMPurify.sanitize(rawHtml, { ADD_TAGS: ["details", "summary"], ADD_ATTR: ["open"] });
             linkHeadings();
+            try { decorateCheckup(); } catch (_) { /* the report stays as rendered */ }
+            goToHash();                         // the sections have just been re-drawn: go to the linked one again
             // The tab title and the breadcrumb come from the report's own H1.
             const h1 = docEl.querySelector("h1");
             const heading = h1 ? h1.textContent.replace(/\s+/g, " ").trim() : "";
