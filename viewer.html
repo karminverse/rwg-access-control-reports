@@ -78,6 +78,7 @@
     .doc details{background:rgba(11,18,32,.65);border:1px solid var(--border);border-radius:10px;margin:.8rem 0;overflow:hidden}
     .doc summary{padding:10px 14px;cursor:pointer;color:var(--text);font-weight:600;background:rgba(103,232,249,.05)}
     .doc details>*:not(summary){padding:0 14px}
+    @media (max-width:560px){.doc details code{font-size:.78em}}   /* a whole address on one line of a phone */
     /* ---- The weekly checkup. The report's Markdown carries the structure (GitHub shows it as it is); here the same
        patterns get the site's look. Every rule hangs on a class the script adds only when it finds the pattern, so an
        older report or a collateral report keeps the look it had. ---- */
